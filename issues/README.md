@@ -7,6 +7,7 @@ sidebar and added citations. Delete a file in the commit that finishes it.
 - [Links between papers that need judgment](paper-links.md)
 - [Pooled results and reviews](pooled-results.md): stop counting evidence twice
 - [Paper pages](paper-pages.md)
+- [Testing the ratings](testing-the-ratings.md): for later, once there are ratings
 - [Smaller things](smaller-things.md)
 
 Principles the user set for the interface, which apply to all of these:
