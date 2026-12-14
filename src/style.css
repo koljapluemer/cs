@@ -48,8 +48,9 @@
  * One channel, one meaning:
  * - Colour: evidence only. Links, controls and record types stay neutral.
  * - Icon: what a record or stance is (icons.tsx). Colour never says it alone.
- * - Dashed: tentative, so inconclusive findings and possible explanations.
- * - Opacity: left out by the reader.
+ * - Dashed: tentative, so inconclusive findings, possible explanations and disputed links.
+ * - Opacity: left out or filtered out by the reader.
+ * - Size: how many studies a question has, on the map only.
  * - Outline: selected. Halo: the findings a reading relies on.
  * Inconclusive and mixed have no hue: six hues can't be told apart by
  * colour-blind readers. These four can, on both backgrounds.
@@ -94,10 +95,16 @@ li { margin: 0.45rem 0; }
 .off { opacity: 0.45; }
 .off .off { opacity: 1; }
 
-.home { max-width: 46rem; margin: 3rem auto; padding: 0 1rem; }
-.question-card { display: block; margin: 1.2rem 0; padding: 1rem 1.2rem; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; color: inherit; text-decoration: none; }
-.question-card:hover { border-color: var(--quiet); }
-.question-card p { margin: 0; }
+.question-list { max-width: 50rem; margin: 1.5rem auto; padding: 0 1rem; }
+.question-list ul { list-style: none; padding: 0; }
+.question-list ul ul { margin-left: 0.3rem; padding-left: 1.1rem; border-left: 1px solid var(--line); }
+.question-list > ul > li { margin: 2rem 0; }
+.question-list > ul > li > a { font-size: 1.1rem; font-weight: 700; }
+.question-list .quiet { display: flex; gap: 0.8rem; font-size: 0.85rem; }
+.key-mark { display: inline-flex; align-items: center; gap: 0.3em; color: var(--text); font-size: 0.85rem; font-weight: 600; }
+.icon.key-question { fill: currentColor; }
+.search { width: 18rem; margin-right: 1rem; }
+summary { cursor: pointer; }
 
 .page { display: grid; grid-template: auto 1fr / 1fr 26rem; height: 100dvh; }
 header { grid-column: 1 / -1; padding: 0.5rem 1.25rem 0.75rem; border-bottom: 1px solid var(--line); background: var(--panel); }
@@ -164,6 +171,12 @@ blockquote footer { color: var(--quiet); font-size: 0.85rem; margin-top: 0.2rem;
 .record.contradicts { border-color: var(--color-conflict); }
 .record.red-flag { border-color: var(--color-flag); }
 .record.possible-explanation { border-style: dashed; border-color: var(--quiet); }
+.record.map-card { display: block; text-decoration: none; }
+.record.map-card.small { width: 300px; font-size: 16px; }
+.record.map-card.medium { width: 320px; font-size: 19px; }
+.record.map-card.large { width: 350px; font-size: 25px; line-height: 1.25; }
+.record.map-card > .quiet, .record.map-card .key-mark { font-size: 15px; }
+.record.linked { border-color: var(--text); }
 
 .stance-badge { position: absolute; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--bg); font-size: 15px; pointer-events: none; }
 .stance-badge.selected { outline: 2px solid var(--text); }
@@ -172,7 +185,8 @@ blockquote footer { color: var(--quiet); font-size: 0.85rem; margin-top: 0.2rem;
 .react-flow__edge.supports { --xy-edge-stroke: var(--color-supports); --xy-edge-stroke-width: 2; }
 .react-flow__edge.opposes { --xy-edge-stroke: var(--color-opposes); --xy-edge-stroke-width: 2; }
 .react-flow__edge.inconclusive-on { --xy-edge-stroke: var(--quiet); --xy-edge-stroke-width: 2; }
-.react-flow__edge.inconclusive-on path, .react-flow__edge.possible-explanation path { stroke-dasharray: 6 5; }
+.react-flow__edge.inconclusive-on path, .react-flow__edge.possible-explanation path, .react-flow__edge.disputed path { stroke-dasharray: 6 5; }
+.react-flow__edge.related { --xy-edge-stroke: var(--text); --xy-edge-stroke-width: 2; }
 .react-flow__edge.contradicts { --xy-edge-stroke: var(--color-conflict); }
 .react-flow__edge.red-flag { --xy-edge-stroke: var(--color-flag); }
 .react-flow__edge.selected { --xy-edge-stroke-width: 5; }

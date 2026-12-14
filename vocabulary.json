@@ -3,6 +3,7 @@
     "narrows-question": { "subject": ["question"], "object": ["question"], "label": "more specific question" },
     "related-question": { "subject": ["question"], "object": ["question"], "label": "related question" },
     "not-related": { "subject": ["question"], "object": ["question"], "label": "not related" },
+    "key-question": { "subject": ["question"], "label": "key question" },
     "addresses": { "subject": ["claim"], "object": ["question"], "label": "addresses" },
     "supports": { "subject": ["finding"], "object": ["claim"], "label": "supports" },
     "opposes": { "subject": ["finding"], "object": ["claim"], "label": "opposes" },

@@ -40,6 +40,13 @@ add one assertion between them: `narrows-question`, `related-question`, or
 `not-related` if they only sound alike. Either way the pair won't be suggested
 again. Skip pairs you can't judge, and never cite the similarity score as a reason.
 
+### Key questions
+
+A `key-question` assertion marks a question on the homepage because answering it
+would change a lot. Say in the reason what would change. How much it has been
+studied doesn't matter: the map already shows that as size. Keep to about five in
+total, and retract one before adding a sixth.
+
 ### Endorsing and disputing
 
 Use `endorses` or `disputes` on someone else's assertion after checking it

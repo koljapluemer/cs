@@ -26,6 +26,20 @@ export function scope(questionId: string) {
   return { claims, stances, findings, papers }
 }
 
+/** All more specific questions, however far down. */
+export function narrower(questionId: string, seen = new Set<string>()): string[] {
+  for (const a of assertions) {
+    if (a.predicate !== 'narrows-question' || a.object !== questionId || seen.has(a.subject)) continue
+    seen.add(a.subject)
+    narrower(a.subject, seen)
+  }
+  return [...seen]
+}
+
+/** Independent studies on a question or any more specific one. */
+export const studiesUnder = (questionId: string) =>
+  new Set([questionId, ...narrower(questionId)].flatMap((id) => scope(id).findings.map((f) => f.study))).size
+
 /**
  * Studies per stance, not findings: two measures from the same people are one study.
  * A study whose findings point different ways is "mixed".

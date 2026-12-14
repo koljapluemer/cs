@@ -4,7 +4,7 @@
 //   node tools/validate.ts --history   also check every past commit that touched data/ (used by CI)
 import { execFileSync } from 'node:child_process'
 import { globSync, readFileSync } from 'node:fs'
-import { assertionProblems, parseRecord, references, type AnyRecord } from '../src/model.ts'
+import { assertionProblems, currentRecords, parseRecord, references, type AnyRecord } from '../src/model.ts'
 
 const git = (...args: string[]) => execFileSync('git', args, { encoding: 'utf8' })
 const problems: string[] = []
@@ -36,6 +36,12 @@ for (const r of records.values()) {
   if (!['agent', 'person'].includes(r.by.split('/')[0])) problems.push(`${r.id}: "by" must be an agent or a person`)
   if (r.supersedes && r.supersedes.split('/')[0] !== r.type) problems.push(`${r.id}: can only supersede another ${r.type}`)
 }
+
+// A loop would have no broadest question, so the homepage couldn't show it.
+const narrowing = currentRecords([...records.values()]).flatMap((r) => (r.type === 'assertion' && r.predicate === 'narrows-question' ? [r] : []))
+const leadsTo = (from: string, to: string, seen = new Set<string>()): boolean =>
+  narrowing.some((a) => a.subject === from && (a.object === to || (!seen.has(a.object!) && leadsTo(a.object!, to, seen.add(a.object!)))))
+for (const a of narrowing) if (leadsTo(a.subject, a.subject)) problems.push(`${a.id}: ${a.subject} ends up being more specific than itself`)
 
 /** Records are never edited, and their "by" matches the git author. */
 function checkCommit(name: string, author: string, changes: string[]) {
