@@ -1,30 +1,100 @@
+/* React Flow has its own layer, which must come after Tailwind's reset. */
+@layer theme, base, xyflow, components, utilities;
+@import "@xyflow/react/dist/style.css";
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: false;
+}
+@plugin "daisyui/theme" {
+  name: "evidence-light";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #ffffff;
+  --color-base-200: #fafaf8;
+  --color-base-300: #d8dade;
+  --color-base-content: #1d2024;
+  --color-primary: #1d2024;
+  --color-primary-content: #ffffff;
+  --color-neutral: #1d2024;
+  --color-neutral-content: #fafaf8;
+  --radius-selector: 0.375rem;
+  --radius-field: 0.375rem;
+  --radius-box: 0.5rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+@plugin "daisyui/theme" {
+  name: "evidence-dark";
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: #1e2125;
+  --color-base-200: #16181b;
+  --color-base-300: #3a3f46;
+  --color-base-content: #e6e7e9;
+  --color-primary: #e6e7e9;
+  --color-primary-content: #16181b;
+  --color-neutral: #e6e7e9;
+  --color-neutral-content: #16181b;
+  --radius-selector: 0.375rem;
+  --radius-field: 0.375rem;
+  --radius-box: 0.5rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+/*
+ * One channel, one meaning:
+ * - Colour: evidence only. Links, controls and record types stay neutral.
+ * - Icon: what a record or stance is (icons.tsx). Colour never says it alone.
+ * - Dashed: tentative, so inconclusive findings and possible explanations.
+ * - Opacity: left out by the reader.
+ * - Outline: selected. Halo: the findings a reading relies on.
+ * Inconclusive and mixed have no hue: six hues can't be told apart by
+ * colour-blind readers. These four can, on both backgrounds.
+ */
+@theme {
+  --color-supports: light-dark(#0090a8, #1fa8c0);
+  --color-opposes: light-dark(#d07000, #d08428);
+  --color-conflict: light-dark(#6a3fc4, #9468ee);
+  --color-flag: light-dark(#a80f3c, #dc3f62);
+  --color-quiet: light-dark(#62676f, #9ba1a9);
+}
+
 :root {
-  color-scheme: light dark;
-  --bg: light-dark(#fafaf8, #16181b);
-  --panel: light-dark(#fff, #1e2125);
-  --text: light-dark(#1d2024, #e6e7e9);
-  --quiet: light-dark(#62676f, #9ba1a9);
-  --line: light-dark(#d8dade, #3a3f46);
-  --for: light-dark(#0a6f78, #4fc3cd);
-  --against: light-dark(#b34700, #f39a54);
-  --flag: light-dark(#a51c3c, #f58aa0);
-  --conflict: light-dark(#6a43b5, #b79cf0);
+  --bg: var(--color-base-200);
+  --panel: var(--color-base-100);
+  --text: var(--color-base-content);
+  --quiet: var(--color-quiet);
+  --line: var(--color-base-300);
   font: 15px/1.45 system-ui, sans-serif;
 }
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--text); }
-a, .link { color: var(--for); }
-h1 { font-size: 1.35rem; margin: 0; }
-h2 { font-size: 1.05rem; margin: 0.2rem 0 0.5rem; }
-h3 { font-size: 0.95rem; margin: 1.2rem 0 0.3rem; }
-ul { padding-left: 1.1rem; margin: 0.4rem 0; }
+:root, body { background: var(--bg); color: var(--text); }
+a, .text-link { color: inherit; text-decoration: underline; text-decoration-color: var(--quiet); text-underline-offset: 0.15em; }
+a:hover, .text-link:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+h1 { font-size: 1.35rem; font-weight: 700; }
+h2 { font-size: 1.05rem; font-weight: 700; margin: 0.2rem 0 0.5rem; }
+h3 { font-size: 0.95rem; font-weight: 700; margin: 1.2rem 0 0.3rem; }
+p { margin: 1em 0; }
+ul { list-style: disc; padding-left: 1.1rem; margin: 0.4rem 0; }
 li { margin: 0.45rem 0; }
-button, select { font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 0.25rem 0.6rem; cursor: pointer; }
-button:hover, select:hover { border-color: var(--quiet); }
-.link { border: 0; background: none; padding: 0; text-align: left; text-decoration: underline; }
+button:not(.text-link, .react-flow__controls-button), select { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-field); padding: 0.25rem 0.6rem; cursor: pointer; }
+button:not(.text-link, .react-flow__controls-button):hover, select:hover { border-color: var(--quiet); }
+.text-link { text-align: left; cursor: pointer; }
 .quiet { color: var(--quiet); }
-.kind { color: var(--quiet); font-size: 0.8rem; display: block; }
-.kind::first-letter { text-transform: uppercase; }
+.kind { display: flex; align-items: center; gap: 0.35em; color: var(--quiet); font-size: 0.8rem; }
+.kind > span::first-letter, .kind:not(:has(span))::first-letter { text-transform: uppercase; }
+.kind > span { display: block; }
+
+.icon { display: inline-block; flex: none; width: 1.15em; height: 1.15em; vertical-align: -0.2em; }
+.icon.supports { color: var(--color-supports); }
+.icon.opposes { color: var(--color-opposes); }
+.icon.contradicts { color: var(--color-conflict); }
+.icon.red-flag { color: var(--color-flag); }
+.off { opacity: 0.45; }
+.off .off { opacity: 1; }
 
 .home { max-width: 46rem; margin: 3rem auto; padding: 0 1rem; }
 .question-card { display: block; margin: 1.2rem 0; padding: 1rem 1.2rem; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; color: inherit; text-decoration: none; }
@@ -37,13 +107,12 @@ header { grid-column: 1 / -1; padding: 0.7rem 1rem; border-bottom: 1px solid var
 fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; }
 legend { float: left; margin-right: 0.2rem; }
 header select { max-width: 12rem; }
-.chip { border-color: var(--against); }
 .graph { min-width: 0; min-height: 0; }
 aside { border-left: 1px solid var(--line); background: var(--panel); padding: 1rem; overflow-y: auto; overflow-wrap: anywhere; }
 aside article + article { margin-top: 1.5rem; }
 .buttons { display: flex; flex-direction: column; align-items: flex-start; gap: 0.4rem; }
 .buttons button { text-align: left; }
-.notice { color: var(--against); }
+.notice { font-weight: 600; }
 dl { margin: 0.8rem 0; }
 dl div { display: grid; grid-template-columns: 7rem 1fr; padding: 0.2rem 0; }
 dt { color: var(--quiet); }
@@ -52,40 +121,37 @@ blockquote { margin: 0.8rem 0; padding-left: 0.8rem; border-left: 2px solid var(
 blockquote footer { color: var(--quiet); font-size: 0.85rem; margin-top: 0.2rem; }
 
 .tally { display: flex; flex-wrap: wrap; gap: 0 0.8rem; font-size: 0.9rem; color: var(--quiet); }
-.supports { color: var(--for); }
-.opposes { color: var(--against); }
 
-.react-flow { --xy-background-color: var(--bg); }
+.react-flow { --xy-background-color: var(--bg); --xy-controls-button-background-color: var(--panel); --xy-controls-button-background-color-hover: var(--bg); --xy-controls-button-color: var(--text); --xy-controls-button-color-hover: var(--text); --xy-controls-button-border-color: var(--line); }
 .react-flow__handle { opacity: 0; }
 .react-flow__node.measuring { opacity: 0; }
-.react-flow__node.faded { opacity: 0.2; }
-.react-flow__edge.faded { opacity: 0.08; }
-.card { width: 250px; padding: 0.55rem 0.75rem; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; font-size: 14px; line-height: 1.35; cursor: pointer; color: var(--text); }
-.card strong { display: block; font-weight: 600; }
-.card .quiet { display: block; font-size: 12.5px; margin-top: 0.15rem; }
-.card:hover { border-color: var(--quiet); }
-.card.selected { outline: 2px solid var(--text); }
-.card.question { background: var(--text); color: var(--bg); }
-.card.question .kind { color: inherit; opacity: 0.7; }
-.card.claim { border-width: 2px; border-color: var(--quiet); }
-.card.contradicts, .card.possible-explanation { border-color: var(--conflict); }
-.card.possible-explanation, .card.caveat { border-style: dashed; }
-.card.red-flag { border-color: var(--flag); }
-.card.off { opacity: 0.35; }
-.card.unsupported { border-style: dashed; }
-.clamp { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
-.flag-count { display: block; color: var(--flag); font-size: 12.5px; margin-top: 0.15rem; }
-.card .tally { margin-top: 0.25rem; }
+.record { width: 250px; padding: 0.55rem 0.75rem; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-box); font-size: 14px; line-height: 1.35; cursor: pointer; color: var(--text); }
+.record strong { display: block; font-weight: 600; margin-top: 0.1rem; }
+.record > .quiet, .record > .remark { display: block; font-size: 12.5px; margin-top: 0.2rem; }
+.record .tally { margin-top: 0.25rem; }
+.record:hover { border-color: var(--quiet); }
+.record.selected { outline: 3px solid var(--text); outline-offset: 1px; }
+.record.highlighted { box-shadow: 0 0 0 7px color-mix(in srgb, var(--text) 22%, transparent); }
+.record.question { background: var(--color-neutral); color: var(--color-neutral-content); }
+.record.question .kind { color: inherit; opacity: 0.75; }
+.record.claim { border-color: var(--quiet); }
+.record.paper, .record.org, .record.venue { background: var(--bg); }
+.record.paper strong, .record.org strong, .record.venue strong { font-weight: 500; }
+.record.contradicts { border-color: var(--color-conflict); }
+.record.red-flag { border-color: var(--color-flag); }
+.record.possible-explanation { border-style: dashed; border-color: var(--quiet); }
 
-.react-flow__edge { --xy-edge-stroke: color-mix(in srgb, var(--quiet) 55%, transparent); }
-.react-flow__edge.supports { --xy-edge-stroke: var(--for); --xy-edge-stroke-width: 2.5; }
-.react-flow__edge.opposes { --xy-edge-stroke: var(--against); --xy-edge-stroke-width: 2.5; }
+.stance-badge { position: absolute; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--bg); font-size: 15px; pointer-events: none; }
+.stance-badge.selected { outline: 2px solid var(--text); }
+
+.react-flow__edge { --xy-edge-stroke: color-mix(in srgb, var(--quiet) 55%, transparent); --xy-edge-stroke-selected: var(--xy-edge-stroke); }
+.react-flow__edge.supports { --xy-edge-stroke: var(--color-supports); --xy-edge-stroke-width: 2; }
+.react-flow__edge.opposes { --xy-edge-stroke: var(--color-opposes); --xy-edge-stroke-width: 2; }
 .react-flow__edge.inconclusive-on { --xy-edge-stroke: var(--quiet); --xy-edge-stroke-width: 2; }
-.react-flow__edge.inconclusive-on path { stroke-dasharray: 6 5; }
-.react-flow__edge.contradicts, .react-flow__edge.possible-explanation { --xy-edge-stroke: var(--conflict); }
-.react-flow__edge.red-flag { --xy-edge-stroke: var(--flag); }
-.react-flow__edge.selected { --xy-edge-stroke-width: 5; --xy-edge-stroke-selected: currentColor; }
-.react-flow__edge.off { opacity: 0.25; }
+.react-flow__edge.inconclusive-on path, .react-flow__edge.possible-explanation path { stroke-dasharray: 6 5; }
+.react-flow__edge.contradicts { --xy-edge-stroke: var(--color-conflict); }
+.react-flow__edge.red-flag { --xy-edge-stroke: var(--color-flag); }
+.react-flow__edge.selected { --xy-edge-stroke-width: 5; }
 
 @media (max-width: 800px) {
   .page { grid-template: auto 60dvh auto / 1fr; height: auto; }

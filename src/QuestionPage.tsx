@@ -1,8 +1,9 @@
-import { Background, Controls, Handle, Position, ReactFlow, ReactFlowProvider, useReactFlow, type NodeChangeset, type NodeProps } from '@xyflow/react'
+import { Background, BaseEdge, Controls, EdgeLabelRenderer, getBezierPath, Handle, Position, ReactFlow, ReactFlowProvider, useReactFlow, type Edge, type EdgeProps, type NodeChangeset, type NodeProps } from '@xyflow/react'
 import { useEffect, useMemo, useState } from 'react'
 import { build, layout, scope, type GraphNode, type Layers, type Tally } from './graph.ts'
 import { choices, decode, describe, encode, type Rule } from './lens.ts'
-import { flags, NOT_REPORTED, predicates, type RecordOf } from './model.ts'
+import { Icon, Kind } from './icons.tsx'
+import { NOT_REPORTED, type RecordOf } from './model.ts'
 import { Details } from './Details.tsx'
 import { assertions, get, labelOf, ofType, readOf } from './store.ts'
 
@@ -13,8 +14,8 @@ export function TallyLine({ tally }: { tally: Tally }) {
   return (
     <span className="tally">
       {tally.map((t) => (
-        <span key={t.stance} className={t.stance}>
-          {t.counted} {STANCE_LABELS[t.stance]}
+        <span key={t.stance} className={t.counted ? '' : 'off'}>
+          <Icon of={t.stance} /> {t.counted} {STANCE_LABELS[t.stance]}
           {t.counted < t.total && <small> (of {t.total})</small>}
         </span>
       ))}
@@ -23,32 +24,39 @@ export function TallyLine({ tally }: { tally: Tally }) {
 }
 
 function Card({ data, selected }: NodeProps<GraphNode>) {
-  const { record: r, off, flagCount, tally } = data
-  const unsupported = tally?.length && tally.every((t) => t.counted === 0)
+  const { record: r, off, highlighted, flagCount, tally } = data
   const kind = r.type === 'assertion' ? r.predicate : r.type
   return (
-    <div className={`card ${kind} ${off ? 'off' : ''} ${unsupported ? 'unsupported' : ''} ${selected ? 'selected' : ''}`}>
+    <div className={`record ${kind} ${off ? 'off' : ''} ${highlighted ? 'highlighted' : ''} ${selected ? 'selected' : ''}`}>
       <Handle type="target" position={Position.Left} isConnectable={false} />
-      {r.type === 'assertion' ? (
-        <>
-          <span className="kind">{r.flag ? flags[r.flag] : predicates[r.predicate].label}</span>
-          <span className="clamp">{r.reason}</span>
-        </>
-      ) : (
-        <>
-          <span className="kind">{r.type === 'org' ? 'institution or publisher' : r.type}</span>
-          <strong>{labelOf(r.id)}</strong>
-        </>
-      )}
+      <Kind record={r} />
+      {r.type === 'assertion' ? <span className="line-clamp-4">{r.reason}</span> : <strong>{labelOf(r.id)}</strong>}
       {r.type === 'finding' && <span className="quiet">{r.measure} · n {r.n === NOT_REPORTED ? 'not reported' : `= ${r.n}`}</span>}
       {r.type === 'paper' && readOf(r) !== 'full text' && <span className="quiet">{readOf(r)}</span>}
       {tally && <TallyLine tally={tally} />}
-      {flagCount > 0 && <span className="flag-count">{flagCount} red flag{flagCount > 1 ? 's' : ''}</span>}
+      {flagCount > 0 && <span className="remark"><Icon of="red-flag" /> {flagCount} red flag{flagCount > 1 ? 's' : ''}</span>}
+      {off && <span className="remark"><Icon of="left-out" /> Left out</span>}
       <Handle type="source" position={Position.Right} isConnectable={false} />
     </div>
   )
 }
 
+/** The stance icon sits at the finding's end, where edges of the same claim have fanned out. */
+function StanceEdge({ data, selected, ...e }: EdgeProps<Edge<{ kind: string; off: boolean }>>) {
+  const [path] = getBezierPath(e)
+  return (
+    <>
+      <BaseEdge path={path} interactionWidth={e.interactionWidth} />
+      <EdgeLabelRenderer>
+        <span className={`stance-badge ${data?.off ? 'off' : ''} ${selected ? 'selected' : ''}`} style={{ transform: `translate(-50%, -50%) translate(${e.targetX - 16}px, ${e.targetY}px)` }}>
+          <Icon of={data?.kind ?? ''} />
+        </span>
+      </EdgeLabelRenderer>
+    </>
+  )
+}
+
+const edgeTypes = { stance: StanceEdge }
 const nodeTypes = Object.fromEntries(['question', 'claim', 'finding', 'paper', 'org', 'venue', 'assertion'].map((t) => [t, Card]))
 
 function Graph({ question, lens, layers, selected, highlighted, select }: {
@@ -88,18 +96,20 @@ function Graph({ question, lens, layers, selected, highlighted, select }: {
 
   const nodes = graph.nodes.map((n) => ({
     ...n,
+    data: { ...n.data, highlighted: highlighted.includes(n.id) },
     position: positions.get(n.id) ?? n.position,
     measured: sizes.get(n.id),
     selected: n.id === selected,
-    className: [ready ? '' : 'measuring', highlighted.length && !highlighted.includes(n.id) ? 'faded' : ''].join(' '),
+    className: ready ? '' : 'measuring',
   }))
-  const edges = graph.edges.map((e) => ({ ...e, selected: e.id === selected, className: `${e.className} ${highlighted.length ? 'faded' : ''}` }))
+  const edges = graph.edges.map((e) => ({ ...e, selected: e.id === selected }))
 
   return (
     <ReactFlow
       nodes={nodes}
       edges={edges}
       nodeTypes={nodeTypes}
+      edgeTypes={edgeTypes}
       onNodesChange={onNodesChange}
       onNodeClick={(_, n) => select(n.id)}
       onEdgeClick={(_, e) => e.selectable && select(e.id)}
@@ -204,7 +214,7 @@ export function QuestionPage({ question, lens, setLens }: { question: RecordOf<'
             <p className="quiet">Signed interpretations. Others can disagree by adding their own.</p>
             {readings.map((r) => (
               <Details key={r.id} id={r.id} select={select} lens={lens} toggle={toggle}>
-                <button onClick={() => setReading(reading === r.id ? undefined : r.id)}>{reading === r.id ? 'Show everything' : 'Show the findings it relies on'}</button>
+                <button onClick={() => setReading(reading === r.id ? undefined : r.id)}>{reading === r.id ? 'Stop highlighting' : 'Highlight the findings it relies on'}</button>
               </Details>
             ))}
           </>

@@ -1,6 +1,5 @@
 import { StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import '@xyflow/react/dist/style.css'
 import './style.css'
 import { tally, scope } from './graph.ts'
 import { decode, encode, type Rule } from './lens.ts'

@@ -7,7 +7,7 @@ import { about, assertions, get, records } from './store.ts'
 
 export type Layers = { conflicts: boolean; flags: boolean; sources: boolean }
 export type Tally = { stance: string; total: number; counted: number }[]
-export type NodeData = { record: AnyRecord; column: number; off: boolean; flagCount: number; tally?: Tally }
+export type NodeData = { record: AnyRecord; column: number; off: boolean; highlighted?: boolean; flagCount: number; tally?: Tally }
 export type GraphNode = Node<NodeData>
 
 const STANCES = ['supports', 'opposes', 'inconclusive-on']
@@ -55,11 +55,14 @@ export function build(questionId: string, lens: Rule[], layers: Layers): { nodes
   const node = (record: AnyRecord | undefined, column: number, off = false) => {
     if (!record || nodes.has(record.id)) return
     const flagCount = about(record.id, 'red-flag').length
-    const data: NodeData = { record, column, off, flagCount, tally: record.type === 'claim' ? tally(record.id, lens) : undefined }
+    const counts = record.type === 'claim' ? tally(record.id, lens) : undefined
+    // A claim is left out once none of its studies count any more.
+    const emptied = !!counts?.length && counts.every((t) => t.counted === 0)
+    const data: NodeData = { record, column, off: off || emptied, flagCount, tally: counts }
     nodes.set(record.id, { id: record.id, type: record.type, position: { x: 0, y: 0 }, data })
   }
   const edge = (id: string, source: string, target: string, kind: string, off = false, selectable = false) =>
-    edges.push({ id, source, target, className: off ? `${kind} off` : kind, selectable, focusable: selectable })
+    edges.push({ id, source, target, type: STANCES.includes(kind) ? 'stance' : undefined, data: { kind, off }, className: off ? `${kind} off` : kind, selectable, focusable: selectable })
 
   node(records.get(questionId), COLUMN.question)
   for (const c of claims) {
