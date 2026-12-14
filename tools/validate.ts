@@ -38,12 +38,14 @@ for (const r of records.values()) {
 }
 
 const current = currentRecords([...records.values()])
-const carded = new Map<string, string>()
+const taken = new Map<string, string>()
 for (const r of current) {
-  if (r.type !== 'card') continue
-  if (!r.about.startsWith('question/')) problems.push(`${r.id}: a card must be about a question`)
-  if (carded.has(r.about)) problems.push(`${r.id}: ${r.about} already has ${carded.get(r.about)}; supersede that one`)
-  carded.set(r.about, r.id)
+  if (r.type !== 'card' && r.type !== 'footprint') continue
+  const [subject, expected] = r.type === 'card' ? [r.about, 'question'] : [r.paper, 'paper']
+  if (!subject.startsWith(`${expected}/`)) problems.push(`${r.id}: a ${r.type} must be about a ${expected}`)
+  const key = `${r.type} ${subject}`
+  if (taken.has(key)) problems.push(`${r.id}: ${subject} already has ${taken.get(key)}; supersede that one`)
+  taken.set(key, r.id)
 }
 
 // A loop would have no broadest question, so the homepage couldn't show it.

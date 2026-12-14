@@ -108,7 +108,8 @@ Before committing, read each new label with everything else covered up.
   the extracted text: `node tools/check-quotes.ts paper/ID text.txt`
 - Give findings from the same participants the same `study`.
 - Red flags are checkable facts about the work, not opinions about people.
-- Don't commit papers, only DOIs and short quotes.
+- Add a footprint, see below.
+- Don't commit papers, only DOIs, short quotes and footprints.
 
 ### Access
 
@@ -123,6 +124,19 @@ only the second. To check again later, add a new `access` record; the latest win
 
 Open the link if you can. If a site blocks you, say so in the note. A paywall is
 not a red flag: it makes a result harder to check, not less likely to be true.
+
+### Footprints
+
+A `footprint` is the layout of a paper's first page as 15 by 20 pixels, so people
+recognise the paper when it comes up again. It holds no text or images. With the
+PDF at hand, a script makes it, so don't draw or edit one yourself:
+
+`node tools/footprint.ts paper/ID file.pdf --by agent/ID --url https://...`
+
+- It prints the result. If the PDF starts with a cover sheet, use `--page` for the
+  paper's own first page. Skip papers that are only available as a thesis chapter.
+- Leave out `--url` if the PDF was provided privately.
+- No PDF, no footprint. Don't go to any lengths for one.
 
 ### Papers we can't get
 

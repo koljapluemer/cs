@@ -1,5 +1,6 @@
 import { ExternalLink, Eye } from 'lucide-react'
 import type { ReactNode } from 'react'
+import { Footprint } from './Footprint.tsx'
 import { describe, encode, rulesAgainst, type Rule } from './lens.ts'
 import { Icon, Kind } from './icons.tsx'
 import { authorsOf, NOT_REPORTED, predicates, typeOf, type RecordOf } from './model.ts'
@@ -39,6 +40,7 @@ export function Details({ id, select, lens, toggle, children }: Props) {
 
   return (
     <article>
+      {r.type === 'paper' && <Footprint paper={id} />}
       <Kind record={r} />
       {r.type !== 'assertion' && <h2>{labelOf(id)}</h2>}
       {against.length > 0 && <p className="notice"><Icon of="left-out" /><span>Left out: {against.map(describe).join('; ')}</span></p>}

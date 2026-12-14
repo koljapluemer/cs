@@ -3,6 +3,7 @@ import { ArrowLeft, ChevronLeft, ChevronRight, Highlighter } from 'lucide-react'
 import { createContext, useContext, useMemo, useState } from 'react'
 import { build, claimsShowing, layout, scope, type GraphNode, type Layers } from './graph.ts'
 import { LeaveOut } from './LeaveOut.tsx'
+import { Footprint } from './Footprint.tsx'
 import { encode, type Rule } from './lens.ts'
 import { Icon, Kind } from './icons.tsx'
 import { NOT_REPORTED, type RecordOf } from './model.ts'
@@ -22,6 +23,7 @@ function Card({ data, selected }: NodeProps<GraphNode>) {
   return (
     <div className={`record ${kind} ${off ? 'off' : ''} ${highlighted ? 'highlighted' : ''} ${selected ? 'selected' : ''}`}>
       <Handle type="target" position={Position.Left} isConnectable={false} />
+      {r.type === 'paper' && <Footprint paper={r.id} />}
       <Kind record={r} />
       {r.type === 'assertion' ? <span className="line-clamp-4">{r.reason}</span> : <strong>{labelOf(r.id)}</strong>}
       {r.type === 'finding' && <span className="quiet">{r.measure} · n {r.n === NOT_REPORTED ? 'not reported' : `= ${r.n}`}</span>}

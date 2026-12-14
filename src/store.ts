@@ -23,7 +23,7 @@ export function labelOf(id: string): string {
   const r = records.get(id)
   if (!r) return id
   if (r.type === 'assertion') return r.reason ?? r.predicate
-  if (r.type === 'access' || r.type === 'reading') return `${r.type} of ${labelOf(r.paper)}`
+  if (r.type === 'access' || r.type === 'reading' || r.type === 'footprint') return `${r.type} of ${labelOf(r.paper)}`
   if (r.type === 'card') return r.short
   return r.label
 }
