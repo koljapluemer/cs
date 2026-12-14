@@ -1,0 +1,29 @@
+{
+  "question": "question/minimum-frame-rate-v2",
+  "query": "(TITLE_ABS:(\"virtual reality\" OR \"head-mounted display\") AND TITLE_ABS:(cybersickness OR \"simulator sickness\" OR \"motion sickness\") AND TITLE_ABS:(\"frame rate\" OR framerate OR \"refresh rate\" OR \"update rate\"))",
+  "source": "Europe PMC",
+  "date": "2026-12-14T16:16:35.410Z",
+  "total": 4,
+  "hits": [
+    {
+      "title": "Effect of Frame Rate on User Experience, Performance, and Simulator Sickness in Virtual Reality.",
+      "doi": "10.1109/tvcg.2023.3247057",
+      "url": "https://europepmc.org/article/MED/37027727"
+    },
+    {
+      "title": "Technical Feasibility of the implementation of an intensive upper-limb rehabilitation system (NeuroVirt) intervention for stroke survivors",
+      "doi": "10.21203/rs.3.rs-4592110/v1",
+      "url": "https://europepmc.org/article/PPR/PPR884098"
+    },
+    {
+      "title": "Factors Associated With Virtual Reality Sickness in Head-Mounted Displays: A Systematic Review and Meta-Analysis.",
+      "doi": "10.3389/fnhum.2020.00096",
+      "url": "https://europepmc.org/article/MED/32300295"
+    },
+    {
+      "title": "Factors associated with virtual reality sickness in head-mounted displays: a systematic review and meta-analysis",
+      "doi": "10.31234/osf.io/7u4hn",
+      "url": "https://europepmc.org/article/PPR/PPR322496"
+    }
+  ]
+}

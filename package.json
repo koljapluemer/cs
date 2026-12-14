@@ -11,7 +11,8 @@
     "suggest-links": "node tools/suggest-links.ts",
     "test": "node --test --test-isolation=none src/*.test.ts",
     "ratings": "node tools/ratings.ts",
-    "gaps": "node tools/gaps.ts"
+    "gaps": "node tools/gaps.ts",
+    "evidence-search": "node tools/evidence-search.ts"
   },
   "dependencies": {
     "@xyflow/react": "^13.1.0",

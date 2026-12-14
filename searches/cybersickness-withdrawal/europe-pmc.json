@@ -1,0 +1,394 @@
+{
+  "question": "question/cybersickness-withdrawal-v2",
+  "query": "(TITLE_ABS:(\"virtual reality\" OR \"head-mounted display\") AND TITLE_ABS:(cybersickness OR \"simulator sickness\" OR \"motion sickness\") AND TITLE_ABS:(dropout OR dropouts OR withdrawal OR attrition OR tolerability OR \"early termination\"))",
+  "source": "Europe PMC",
+  "date": "2026-12-14T16:16:35.411Z",
+  "total": 77,
+  "hits": [
+    {
+      "title": "Sex and Gender-Related Traits as Predictors of VR Cybersickness and Tolerance",
+      "doi": "10.31234/osf.io/8dspf_v1",
+      "url": "https://europepmc.org/article/PPR/PPR1382616"
+    },
+    {
+      "title": "Sex and Gender-Related Traits as Predictors of VR Cybersickness and Tolerance",
+      "doi": "10.31234/osf.io/8dspf",
+      "url": "https://europepmc.org/article/PPR/PPR1382615"
+    },
+    {
+      "title": "Interpreting FMS and SSQ Cybersickness Ratings via User Tolerance in Virtual Reality.",
+      "doi": "10.1109/tvcg.2026.3726605",
+      "url": "https://europepmc.org/article/MED/42636128"
+    },
+    {
+      "title": "Interpreting FMS and SSQ Cybersickness Ratings via User Tolerance in Virtual Reality",
+      "doi": "10.31234/osf.io/p3xy4_v4",
+      "url": "https://europepmc.org/article/PPR/PPR1302245"
+    },
+    {
+      "title": "Interpreting FMS and SSQ Cybersickness Ratings via User Tolerance in Virtual Reality",
+      "doi": "10.31234/osf.io/p3xy4_v3",
+      "url": "https://europepmc.org/article/PPR/PPR1286364"
+    },
+    {
+      "title": "Interpreting FMS and SSQ Cybersickness Ratings via User Tolerance in Virtual Reality",
+      "doi": "10.31234/osf.io/p3xy4_v2",
+      "url": "https://europepmc.org/article/PPR/PPR1245758"
+    },
+    {
+      "title": "Interpreting FMS and SSQ Cybersickness Ratings via User Tolerance in Virtual Reality",
+      "doi": "10.31234/osf.io/p3xy4_v1",
+      "url": "https://europepmc.org/article/PPR/PPR1145174"
+    },
+    {
+      "title": "Health and Personality Contributions to Cybersickness in Virtual Reality",
+      "doi": "10.31234/osf.io/37245_v1",
+      "url": "https://europepmc.org/article/PPR/PPR1179844"
+    },
+    {
+      "title": "Measuring Cybersickness in Virtual Reality: Refinement and Validation of the Simulator Sickness Questionnaire",
+      "doi": "10.31234/osf.io/tpr43_v1",
+      "url": "https://europepmc.org/article/PPR/PPR1208507"
+    },
+    {
+      "title": "NeglectARm3D: a robotic and virtual reality platform for the three-dimensional assessment of unilateral spatial neglect.",
+      "doi": "10.3389/frobt.2026.1944332",
+      "url": "https://europepmc.org/article/MED/42780131"
+    },
+    {
+      "title": "Feasibility of implementing virtual reality-distraction headsets for breast cancer patients during chemotherapy: VRtuose study.",
+      "doi": "10.1007/s00520-026-11166-z",
+      "url": "https://europepmc.org/article/MED/43073422"
+    },
+    {
+      "title": "Safety, Tolerability, and Patient Acceptance of a Virtual Reality Exergame System for Shoulder Rehabilitation: A Prospective Non- Randomised Feasibility Study",
+      "doi": "10.21203/rs.3.rs-11008180/v1",
+      "url": "https://europepmc.org/article/PPR/PPR1376461"
+    },
+    {
+      "title": "Hybrid EEG–EOG Brain–Computer Interface for Virtual-Reality Powered Mobility Training in Children with Severe Neuromotor Disabilities: A Multiple-Case Feasibility Study",
+      "doi": "10.20944/preprints202609.1459.v1",
+      "url": "https://europepmc.org/article/PPR/PPR1322054"
+    },
+    {
+      "title": "Running in Tight Spaces: A Large-scale Assessment of Physical and Psychological Safety Risks in Freely Moving Virtual Reality",
+      "doi": "10.31234/osf.io/7cqvx_v1",
+      "url": "https://europepmc.org/article/PPR/PPR1277127"
+    },
+    {
+      "title": "Reply to \"Addressing challenges for virtual reality applications in the ICU\": from feasibility to clinically meaningful implementation.",
+      "doi": "10.1186/s44158-026-00455-y",
+      "url": "https://europepmc.org/article/MED/42717382"
+    },
+    {
+      "title": "Determining the severity and prevalence of cybersickness in virtual reality simulations in psychiatry.",
+      "doi": "10.1186/s41077-025-00358-y",
+      "url": "https://europepmc.org/article/MED/40468438"
+    },
+    {
+      "title": "Virtual reality simulation for training in genicular nerve radiofrequency ablation: A pilot comparative study. ",
+      "doi": "10.1016/j.inpm.2026.100848",
+      "url": "https://europepmc.org/article/MED/43182528"
+    },
+    {
+      "title": "Managing emotional distress in older adults with mental illness: a randomized controlled trial evaluating virtual reality relaxation.",
+      "doi": "10.1038/s41398-026-03955-1",
+      "url": "https://europepmc.org/article/MED/41862464"
+    },
+    {
+      "title": "Knowledge Performance, User Experience, and Cybersickness With Immersive Virtual Reality for Tai Chi Movement-Encoding in Older Adults: Randomized Comparison Study.",
+      "doi": "10.2196/96867",
+      "url": "https://europepmc.org/article/MED/42814913"
+    },
+    {
+      "title": "Immersive Virtual Reality for Stroke Rehabilitation: Linking Clinical and Digital Measures of Motor Recovery-A Pilot Study.",
+      "doi": "10.3390/bioengineering13010059",
+      "url": "https://europepmc.org/article/MED/41595991"
+    },
+    {
+      "title": "Feasibility, acceptability, and tolerability of operation calm: a mixed-methods evaluation with children, parents, and clinicians.",
+      "doi": "10.3389/frhs.2026.1912318",
+      "url": "https://europepmc.org/article/MED/43017151"
+    },
+    {
+      "title": "Feasibility and preliminary efficacy of an intervention combining hypnosis and virtual nature exposure in patients following hematopoietic cell transplantation",
+      "doi": "10.21203/rs.3.rs-9885591/v1",
+      "url": "https://europepmc.org/article/PPR/PPR1346758"
+    },
+    {
+      "title": "A Novel Virtual Reality Intervention Combining Movement Exercises and Body Illusions for the Treatment of Chronic Back Pain: Prospective Feasibility Study.",
+      "doi": "10.2196/81051",
+      "url": "https://europepmc.org/article/MED/41911344"
+    },
+    {
+      "title": "Immersive Virtual Reality for Stroke Rehabilitation: Linking Clinical and Digital Measures of Motor Recovery—A Pilot Study",
+      "doi": "10.20944/preprints202512.0708.v1",
+      "url": "https://europepmc.org/article/PPR/PPR1132486"
+    },
+    {
+      "title": "Evaluating the Effects of Clinician Prescribing and Implementation Materials on Adoption of Virtual Reality Therapeutics: Randomized Feasibility Pilot Study.",
+      "doi": "10.2196/90626",
+      "url": "https://europepmc.org/article/MED/42383073"
+    },
+    {
+      "title": "Feasibility, Usability, and Preliminary Kinematic Outcomes of a Hand-Tracking Virtual Reality Rehabilitation System Delivered as an Adjunct to Conventional Therapy in Individuals with Stroke: A Single-Arm Pilot Study.",
+      "doi": "10.3390/healthcare14152373",
+      "url": "https://europepmc.org/article/MED/42588341"
+    },
+    {
+      "title": "Older Adults' Experiences of Commercial Virtual Reality for Stroke Rehabilitation: A Mixed-Methods Study.",
+      "doi": "10.3390/medicina62030577",
+      "url": "https://europepmc.org/article/MED/41901657"
+    },
+    {
+      "title": "Effectiveness and User Experience of Immersive Virtual Reality in Cognitive Rehabilitation for Attention-Deficit/Hyperactivity Disorder: Systematic Review.",
+      "doi": "10.2196/71963",
+      "url": "https://europepmc.org/article/MED/41385780"
+    },
+    {
+      "title": "An iterative, user-centered design process to guide the development of a virtual reality (VR) experience that supports motivational interviewing for young adult drinking",
+      "doi": "10.21203/rs.3.rs-10658559/v1",
+      "url": "https://europepmc.org/article/PPR/PPR1298462"
+    },
+    {
+      "title": "Effectiveness of a virtual reality-based mindfulness intervention for ADHD symptoms in college students: A randomized controlled trial.",
+      "doi": "10.1177/20552076261478221",
+      "url": "https://europepmc.org/article/MED/42591595"
+    },
+    {
+      "title": "An immersive multicomponent virtual reality intervention for cognitive and emotional health in community-dwelling older adults with mild cognitive impairment: a randomized controlled trial.",
+      "doi": "10.1186/s12877-026-08208-w",
+      "url": "https://europepmc.org/article/MED/43167655"
+    },
+    {
+      "title": "Virtual reality-based therapeutic intervention to prevent delirium in the intensive care unit: a systematic review of participant experiences, acceptability, and implementation implications.",
+      "doi": "10.1186/s12913-026-15177-8",
+      "url": "https://europepmc.org/article/MED/42907844"
+    },
+    {
+      "title": "A Pilot Study of Virtual Reality-Vestibular Physical Therapy for Refractory Dizziness.",
+      "doi": "10.1002/ohn.70221",
+      "url": "https://europepmc.org/article/MED/41886787"
+    },
+    {
+      "title": "Feasibility and safety of mixed reality treadmill walking in older adults: a pilot and feasibility trial.",
+      "doi": "10.1080/17483107.2026.2626848",
+      "url": "https://europepmc.org/article/MED/41697853"
+    },
+    {
+      "title": "A Novel Virtual Reality-Based Nature Meditation Program for Older Adults' Mental Health: Results from a Pilot Randomized Controlled Trial.",
+      "doi": "10.1080/07317115.2025.2482089",
+      "url": "https://europepmc.org/article/MED/40152067"
+    },
+    {
+      "title": "Impact of 4 Weeks or More Immersive Virtual Reality on Quality of Life and Physical Activity in Older Adults: Systematic Review and Meta-Analysis.",
+      "doi": "10.2196/80820",
+      "url": "https://europepmc.org/article/MED/41525705"
+    },
+    {
+      "title": "Comparison of informational and experiential interventions for VR acceptance in rural older adults: a feasibility study",
+      "doi": "10.31234/osf.io/mafrs_v5",
+      "url": "https://europepmc.org/article/PPR/PPR1208539"
+    },
+    {
+      "title": "A qualitative pilot study examining the feasibility and acceptability of a virtual reality delivered intervention for opioid use disorder.",
+      "doi": "10.1177/20552076261431437",
+      "url": "https://europepmc.org/article/MED/41800162"
+    },
+    {
+      "title": "Virtual Reality Simulation for Suicide Risk Assessment Training: Prevalence of Adverse Effects.",
+      "doi": "10.1007/s40596-023-01799-1",
+      "url": "https://europepmc.org/article/MED/37258946"
+    },
+    {
+      "title": "Working under pressure: How virtual reality and psychoeducation shape stress and moral distress responses in nurses.",
+      "doi": "10.1177/20552076261484009",
+      "url": "https://europepmc.org/article/MED/42682951"
+    },
+    {
+      "title": "Craving induction through virtual reality cue-exposure for patients with alcohol dependence in rehabilitation treatment.",
+      "doi": "10.1038/s41598-024-81071-0",
+      "url": "https://europepmc.org/article/MED/39695314"
+    },
+    {
+      "title": "Comparison of informational and experiential interventions for VR acceptance in rural older adults: a feasibility study",
+      "doi": "10.31234/osf.io/mafrs_v4",
+      "url": "https://europepmc.org/article/PPR/PPR1165918"
+    },
+    {
+      "title": "Comparing immersive mindfulness and nature interventions for managing preoperative distress in breast cancer patients: A randomized controlled trial",
+      "doi": "10.64898/2026.09.03.26362134",
+      "url": "https://europepmc.org/article/PPR/PPR1315125"
+    },
+    {
+      "title": "Moving Sounds Increase Postural Visual Dependence in Adults With Chronic Traumatic Brain Injury.",
+      "doi": "10.1097/npt.0000000000000515",
+      "url": "https://europepmc.org/article/MED/40333609"
+    },
+    {
+      "title": "Craving Induction through Virtual Reality Cue-Exposure for Patients with Alcohol Dependence in Rehabilitation Treatment",
+      "doi": "10.21203/rs.3.rs-4808775/v1",
+      "url": "https://europepmc.org/article/PPR/PPR907657"
+    },
+    {
+      "title": "Evaluating simulator sickness and acceptability of virtual reality prototype in pain management in hospitalized patients.",
+      "doi": "10.2217/pmt-2023-0072",
+      "url": "https://europepmc.org/article/MED/38357747"
+    },
+    {
+      "title": "Effects of a Modern Virtual Reality 3D Head-Mounted Display Exergame on Simulator Sickness and Immersion Under Specific Conditions in Young Women and Men: Experimental Study.",
+      "doi": "10.2196/41234",
+      "url": "https://europepmc.org/article/MED/36445744"
+    },
+    {
+      "title": "Immersive learning in quality improvement: evaluating a virtual reality escape room for medical learners and faculty.",
+      "doi": "10.1186/s12909-026-09189-5",
+      "url": "https://europepmc.org/article/MED/41998627"
+    },
+    {
+      "title": "Examining the Feasibility, Acceptability, and Preliminary Efficacy of an Immersive Virtual Reality-Assisted Lower Limb Strength Training for Knee Osteoarthritis: Mixed Methods Pilot Randomized Controlled Trial.",
+      "doi": "10.2196/52563",
+      "url": "https://europepmc.org/article/MED/39331525"
+    },
+    {
+      "title": "Use of Virtual Reality in the Pediatric Perioperative Setting and for Induction of Anesthesia: Mixed Methods Pilot Feasibility Study.",
+      "doi": "10.2196/58905",
+      "url": "https://europepmc.org/article/MED/40378405"
+    },
+    {
+      "title": "Comparison of informational and experiential interventions for VR acceptance in rural older adults: a feasibility study",
+      "doi": "10.31234/osf.io/mafrs_v3",
+      "url": "https://europepmc.org/article/PPR/PPR1125684"
+    },
+    {
+      "title": "Virtual reality as a countermeasure for astronaut motion sickness during simulated post-flight water landings.",
+      "doi": "10.1007/s00221-023-06715-5",
+      "url": "https://europepmc.org/article/MED/37796301"
+    },
+    {
+      "title": "Virtual reality tolerability, sense of presence and usability in Huntington disease: a pilot study.",
+      "doi": "10.1007/s10072-024-07726-y",
+      "url": "https://europepmc.org/article/MED/39103734"
+    },
+    {
+      "title": "Safety Evaluation in Healthy Adults of Motion-Based Virtual Reality Dichoptic Training for Pediatric Patients With Amblyopia: Prospective Intervention Study.",
+      "doi": "10.2196/69801",
+      "url": "https://europepmc.org/article/MED/40526901"
+    },
+    {
+      "title": "Cybersickness in People with Multiple Sclerosis Exposed to Immersive Virtual Reality.",
+      "doi": "10.3390/bioengineering11020115",
+      "url": "https://europepmc.org/article/MED/38391601"
+    },
+    {
+      "title": "Feasibility of Low-Cost Virtual Reality Motor Amplification for Stroke Rehabilitation",
+      "doi": "10.1101/2024.08.23.24312233",
+      "url": "https://europepmc.org/article/PPR/PPR900650"
+    },
+    {
+      "title": "Comparison of informational and experiential interventions for VR acceptance in rural older adults: a feasibility study",
+      "doi": "10.31234/osf.io/mafrs_v1",
+      "url": "https://europepmc.org/article/PPR/PPR1013247"
+    },
+    {
+      "title": "Using virtual reality to improve verbal episodic memory in schizophrenia: A proof-of-concept trial.",
+      "doi": "10.1016/j.scog.2024.100305",
+      "url": "https://europepmc.org/article/MED/38486790"
+    },
+    {
+      "title": "Effectiveness and User Experience of Virtual Reality for Social Anxiety Disorder: Systematic Review.",
+      "doi": "10.2196/48916",
+      "url": "https://europepmc.org/article/MED/38329804"
+    },
+    {
+      "title": "Feasibility and tolerability of ophthalmic virtual reality as a medical communication tool in children and young people.",
+      "doi": "10.1111/aos.14900",
+      "url": "https://europepmc.org/article/MED/33988309"
+    },
+    {
+      "title": "Effects of immersive virtual reality training on balance, gait and mobility in older adults: A systematic review and meta-analysis.",
+      "doi": "10.1016/j.gaitpost.2024.03.009",
+      "url": "https://europepmc.org/article/MED/38581933"
+    },
+    {
+      "title": "An Integrated Platform Combining Immersive Virtual Reality and Physiological Sensors for Systematic and Individualized Assessment of Stress Response (bWell): Design and Implementation Study.",
+      "doi": "10.2196/64492",
+      "url": "https://europepmc.org/article/MED/40053709"
+    },
+    {
+      "title": "Dropout during a driving simulator study: A survival analysis.",
+      "doi": "10.1016/j.jsr.2015.08.004",
+      "url": "https://europepmc.org/article/MED/26683559"
+    },
+    {
+      "title": "Feasibility and Effects of an Immersive Virtual Reality Exergame Program on Physical Functions in Institutionalized Older Adults: A Randomized Clinical Trial.",
+      "doi": "10.3390/s22186742",
+      "url": "https://europepmc.org/article/MED/36146092"
+    },
+    {
+      "title": "Assessment of a Short, Focused Training to Reduce Symptoms of Cybersickness",
+      "doi": "10.31234/osf.io/dwz37",
+      "url": "https://europepmc.org/article/PPR/PPR325073"
+    },
+    {
+      "title": "A novel method for reducing motion sickness susceptibility through training visuospatial ability - A two-part study.",
+      "doi": "10.1016/j.apergo.2020.103264",
+      "url": "https://europepmc.org/article/MED/32920224"
+    },
+    {
+      "title": "Two new virtual reality tasks for the assessment of spatial orientation Preliminary results of tolerability, sense of presence and usability.",
+      "doi": "10.1590/1980-57642018dn12-020013",
+      "url": "https://europepmc.org/article/MED/29988338"
+    },
+    {
+      "title": "Magnetic resonance cholangiopancreatography enhanced by virtual reality as a novel tool to improve the understanding of biliary anatomy and the teaching of surgical trainees.",
+      "doi": "10.3389/fsurg.2022.916443",
+      "url": "https://europepmc.org/article/MED/36034383"
+    },
+    {
+      "title": "Virtual Reality Behavioral Activation for Adults With Major Depressive Disorder: Feasibility Randomized Controlled Trial.",
+      "doi": "10.2196/35526",
+      "url": "https://europepmc.org/article/MED/35404830"
+    },
+    {
+      "title": "How sleep problems contribute to simulator sickness: Preliminary results from a realistic driving scenario.",
+      "doi": "10.1111/jsr.12677",
+      "url": "https://europepmc.org/article/MED/29664207"
+    },
+    {
+      "title": "Pediatric Coping During Venipuncture With Virtual Reality: Pilot Randomized Controlled Trial.",
+      "doi": "10.2196/26040",
+      "url": "https://europepmc.org/article/MED/34319249"
+    },
+    {
+      "title": "Effects of Full Body Exergaming in Virtual Reality on Cardiovascular and Muscular Parameters: Cross-Sectional Experiment.",
+      "doi": "10.2196/12324",
+      "url": "https://europepmc.org/article/MED/31464194"
+    },
+    {
+      "title": "[Virtual reality exposure therapy for post-traumatic stress disorders, obsessive-compulsive disorders and anxiety disorders: Indications, added value and limitations].",
+      "doi": "10.1016/j.encep.2020.01.005",
+      "url": "https://europepmc.org/article/MED/32151452"
+    },
+    {
+      "title": "Anxiety Partially Mediates Cybersickness Symptoms in Immersive Virtual Reality Environments.",
+      "doi": "10.1089/cyber.2017.0082",
+      "url": "https://europepmc.org/article/MED/29356575"
+    },
+    {
+      "title": "Experimental variation of social stress in virtual reality - Feasibility and first results in patients with psychotic disorders.",
+      "doi": "10.1016/j.jbtep.2016.11.006",
+      "url": "https://europepmc.org/article/MED/27939053"
+    },
+    {
+      "title": "Exergaming With Beat Saber: An Investigation of Virtual Reality Aftereffects.",
+      "doi": "10.2196/19840",
+      "url": "https://europepmc.org/article/MED/33095182"
+    },
+    {
+      "title": "Exergaming With Beat Saber: An Investigation of Virtual Reality Aftereffects",
+      "doi": "10.31234/osf.io/fj5mg",
+      "url": "https://europepmc.org/article/PPR/PPR327571"
+    }
+  ]
+}

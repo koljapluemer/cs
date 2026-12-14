@@ -1,0 +1,24 @@
+{
+  "question": "question/cybersickness-withdrawal-v2",
+  "source": "Saredakis et al. (2020), Discussion, paragraph comparing dropout rates",
+  "query": "Follow the three primary studies cited together in the discussion of gaming-content dropout rates.",
+  "date": "2026-12-14T16:17:26.857Z",
+  "total": 3,
+  "hits": [
+    {
+      "title": "Motion sickness, console video games, and head-mounted displays",
+      "doi": "10.1518/001872007x230262",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17915607/"
+    },
+    {
+      "title": "Use of physiological signals to predict cybersickness",
+      "doi": "10.1016/j.displa.2016.07.002",
+      "url": "https://doi.org/10.1016/j.displa.2016.07.002"
+    },
+    {
+      "title": "The virtual reality head-mounted display Oculus Rift induces motion sickness and is sexist in its effects",
+      "doi": "10.1007/s00221-016-4846-7",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27915367/"
+    }
+  ]
+}
