@@ -7,6 +7,7 @@ import { narrower, scope, studiesUnder } from './graph.ts'
 import { Icon } from './icons.tsx'
 import { mapLayout } from './mapLayout.ts'
 import type { RecordOf } from './model.ts'
+import { cardOf, Sketch } from './Sketch.tsx'
 import { about, assertions, newest, ofType } from './store.ts'
 import { ClaimDots, Legend, TallyLine } from './StudyDots.tsx'
 import { useLayout } from './useLayout.ts'
@@ -25,7 +26,7 @@ const summaries: Summary[] = ofType('question')
     claims: scope(question.id).claims,
     studies: studiesUnder(question.id),
     keyReasons: about(question.id, 'key-question'),
-    text: [question.label, question.note, ...scope(question.id).claims.map((c) => c.label)].join(' ').toLowerCase(),
+    text: [question.label, cardOf(question.id)?.short, question.note, ...scope(question.id).claims.map((c) => c.label)].join(' ').toLowerCase(),
   }))
   .sort((a, b) => b.studies - a.studies)
 const summaryOf = new Map(summaries.map((s) => [s.question.id, s]))
@@ -47,13 +48,17 @@ const KeyMark = () => <span className="key-mark"><Icon of="key-question" /> Key 
 
 function MapCard({ data: { summary, off, linked }, selected }: NodeProps<MapNode>) {
   const { question, studies, keyReasons } = summary
+  const card = cardOf(question.id)
   return (
-    <a href={homeUrl('map', question.id)} aria-current={selected || undefined} draggable={false} className={`record map-card ${sizeOf(studies)} ${off ? 'off' : ''} ${linked ? 'linked' : ''} ${selected ? 'selected' : ''}`}>
+    <a href={homeUrl('map', question.id)} aria-current={selected || undefined} title={card && question.label} draggable={false} className={`record map-card ${sizeOf(studies)} ${off ? 'off' : ''} ${linked ? 'linked' : ''} ${selected ? 'selected' : ''}`}>
       <Handle type="target" position={Position.Left} isConnectable={false} />
-      {keyReasons.length > 0 && <KeyMark />}
-      <strong>{question.label}</strong>
-      <span className="quiet">{countStudies(studies)}</span>
-      <Dots of={summary} />
+      <Sketch of={card} />
+      <div>
+        {keyReasons.length > 0 && <KeyMark />}
+        <strong className={card ? 'short' : ''}>{card?.short ?? question.label}</strong>
+        <span className="quiet">{countStudies(studies)}</span>
+        <Dots of={summary} />
+      </div>
       <Handle type="source" position={Position.Right} isConnectable={false} />
     </a>
   )
@@ -142,6 +147,7 @@ function About({ summary: { question, studies, keyReasons } }: { summary: Summar
   const below = [...new Set(narrower(question.id).flatMap((id) => scope(id).claims))].filter((c) => !own.includes(c))
   return (
     <>
+      <Sketch of={cardOf(question.id)} />
       <h2>{question.label}</h2>
       <p className="quiet">{countStudies(studies)}{narrower(question.id).length > 0 && ', including more specific questions'}</p>
       {question.note && <p>{question.note}</p>}

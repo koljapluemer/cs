@@ -24,5 +24,6 @@ export function labelOf(id: string): string {
   if (!r) return id
   if (r.type === 'assertion') return r.reason ?? r.predicate
   if (r.type === 'access' || r.type === 'reading') return `${r.type} of ${labelOf(r.paper)}`
+  if (r.type === 'card') return r.short
   return r.label
 }

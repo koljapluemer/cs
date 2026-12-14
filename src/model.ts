@@ -20,6 +20,17 @@ const evidence = z.strictObject({
   locator: z.string().min(1),
 })
 
+// One freehand line on a 100 by 100 square. Absolute M, L, C, Q, S and T only: without Z or A there are no
+// closed shapes or perfect arcs, and thickness isn't the sketch's to choose.
+const stroke = z.strictObject({
+  d: z
+    .string()
+    .max(3000)
+    .regex(/^M[\d.\s,MLCQST]+$/, 'use only absolute M, L, C, Q, S and T commands')
+    .refine((d) => (d.match(/[\d.]+/g) ?? []).every((n) => Number(n) <= 100), 'stay within 0 to 100'),
+  color: z.string().regex(/^#[0-9a-f]{6}$/).optional(), // The text colour if left out
+})
+
 const base = {
   schema: z.literal(1),
   by: id,
@@ -32,6 +43,13 @@ const entity = { ...base, label: z.string().min(1) }
 export const recordTypes = {
   question: z.strictObject({ ...entity, note: z.string().optional() }),
   claim: z.strictObject({ ...entity, note: z.string().optional() }),
+  // How a question looks on the map: a short name, and a drawing of its topic if it can be drawn.
+  card: z.strictObject({
+    ...base,
+    about: id,
+    short: z.string().min(1).max(30),
+    sketch: z.strictObject({ alt: z.string().min(1), strokes: z.array(stroke).min(1).max(40) }).optional(),
+  }),
   paper: z.strictObject({
     ...entity,
     title: z.string(),
@@ -139,6 +157,7 @@ export function references(r: AnyRecord): string[] {
   if (r.type === 'assertion') refs.push(r.subject, r.object)
   if (r.type === 'finding' || r.type === 'access' || r.type === 'reading') refs.push(r.paper)
   if (r.type === 'venue') refs.push(r.publisher)
+  if (r.type === 'card') refs.push(r.about)
   if (r.type === 'interpretation') refs.push(r.about, ...r.reliesOn)
   if (r.type === 'paper') {
     if (r.venue !== NOT_REPORTED) refs.push(r.venue)
@@ -187,6 +206,7 @@ export function currentRecords(all: AnyRecord[]): AnyRecord[] {
     if (r.type === 'assertion') return { ...r, subject: newest(r.subject), object: r.object && newest(r.object), evidence: r.evidence && sources(r.evidence) }
     if (r.type === 'finding') return { ...r, paper: newest(r.paper), evidence: sources(r.evidence) }
     if (r.type === 'access' || r.type === 'reading') return { ...r, paper: newest(r.paper) }
+    if (r.type === 'card') return { ...r, about: newest(r.about) }
     if (r.type === 'interpretation') return { ...r, about: newest(r.about), reliesOn: r.reliesOn.map(newest) }
     if (r.type === 'venue') return { ...r, publisher: newest(r.publisher) }
     if (r.type === 'paper')

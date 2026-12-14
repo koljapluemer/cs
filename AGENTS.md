@@ -47,6 +47,23 @@ would change a lot. Say in the reason what would change. How much it has been
 studied doesn't matter: the map already shows that as size. Keep to about five in
 total, and retract one before adding a sixth.
 
+### Cards: short names and sketches
+
+A `card` is how a question looks on the map: a `short` name, and a `sketch` if the
+topic can be drawn. Leave the sketch out when nothing recognisable comes to mind.
+
+- The short name may rely on the map around it, so skip "cybersickness" and "VR"
+  where they're obvious. The full question still shows when it's selected.
+- Draw the topic, never the answer. No happy or sick faces, ticks or crosses: the
+  sketch has no source, so it must not claim anything.
+- A sketch is freehand lines on a 100 by 100 square, deliberately loose: wobbly,
+  overshooting, not quite closed. No fills, polygons or text. All lines have the
+  same thickness, set by the site, so don't fake a thicker one by drawing over it.
+- Any colour works, if it's readable on both white and near-black. Leave `color`
+  out for the text colour.
+- `alt` says what is drawn, not what it means.
+- Look at it on the map, in light and dark, before committing. It's small there.
+
 ### Endorsing and disputing
 
 Use `endorses` or `disputes` on someone else's assertion after checking it
@@ -57,7 +74,7 @@ An endorsement counts only for the version it was made on.
 
 Write each record for someone who sees only its text: not this site, not the
 question it hangs under, not the paper, not other records. Labels get the
-strictest test, because they are often shown alone.
+strictest test, because they are often shown alone. Only a card's `short` name is exempt.
 
 - Name the topic. "How long do habituation and transfer persist after practice
   stops?" could be about medication or language learning. Write "How long does

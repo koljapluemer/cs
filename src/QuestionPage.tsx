@@ -8,6 +8,7 @@ import { Icon, Kind } from './icons.tsx'
 import { NOT_REPORTED, type RecordOf } from './model.ts'
 import { Details } from './Details.tsx'
 import { ConnectedQuestions } from './ConnectedQuestions.tsx'
+import { cardOf, Sketch } from './Sketch.tsx'
 import { labelOf, ofType, readOf } from './store.ts'
 import { Legend, StudyDots } from './StudyDots.tsx'
 import { useLayout } from './useLayout.ts'
@@ -175,6 +176,7 @@ export function QuestionPage({ question, lens, setLens }: { question: RecordOf<'
           </>
         ) : (
           <>
+            <Sketch of={cardOf(question.id)} />
             {question.note && <p>{question.note}</p>}
             <Legend />
             <h2>Readings</h2>

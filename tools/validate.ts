@@ -37,8 +37,17 @@ for (const r of records.values()) {
   if (r.supersedes && r.supersedes.split('/')[0] !== r.type) problems.push(`${r.id}: can only supersede another ${r.type}`)
 }
 
+const current = currentRecords([...records.values()])
+const carded = new Map<string, string>()
+for (const r of current) {
+  if (r.type !== 'card') continue
+  if (!r.about.startsWith('question/')) problems.push(`${r.id}: a card must be about a question`)
+  if (carded.has(r.about)) problems.push(`${r.id}: ${r.about} already has ${carded.get(r.about)}; supersede that one`)
+  carded.set(r.about, r.id)
+}
+
 // A loop would have no broadest question, so the homepage couldn't show it.
-const narrowing = currentRecords([...records.values()]).flatMap((r) => (r.type === 'assertion' && r.predicate === 'narrows-question' ? [r] : []))
+const narrowing = current.flatMap((r) => (r.type === 'assertion' && r.predicate === 'narrows-question' ? [r] : []))
 const leadsTo = (from: string, to: string, seen = new Set<string>()): boolean =>
   narrowing.some((a) => a.subject === from && (a.object === to || (!seen.has(a.object!) && leadsTo(a.object!, to, seen.add(a.object!)))))
 for (const a of narrowing) if (leadsTo(a.subject, a.subject)) problems.push(`${a.id}: ${a.subject} ends up being more specific than itself`)

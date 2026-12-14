@@ -47,6 +47,7 @@
 /*
  * One channel, one meaning:
  * - Colour: evidence only. Links, controls and record types stay neutral.
+ *   In sketches, colour is free and means nothing.
  * - Icon: what a record or stance is (icons.tsx). Colour never says it alone.
  * - Dashed: tentative, so inconclusive findings, possible explanations and disputed links.
  * - Opacity: left out or filtered out by the reader.
@@ -152,6 +153,9 @@ dt { color: var(--quiet); }
 blockquote { margin: 0.8rem 0; padding-left: 0.8rem; border-left: 3px solid var(--line); }
 blockquote footer { color: var(--quiet); font-size: 0.85rem; margin-top: 0.2rem; }
 
+.sketch { flex: none; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+aside > .sketch { display: block; width: 11rem; margin: 0 auto 0.8rem; }
+
 .tally { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.8rem; font-size: 0.9rem; color: var(--quiet); }
 
 .dots { display: inline-flex; flex-wrap: wrap; gap: 2px; }
@@ -177,7 +181,7 @@ blockquote footer { color: var(--quiet); font-size: 0.85rem; margin-top: 0.2rem;
 .react-flow__node.measuring { opacity: 0; }
 .record { width: 250px; padding: 0.55rem 0.75rem; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-box); font-size: 14px; line-height: 1.35; cursor: pointer; color: var(--text); }
 .record strong { display: block; font-weight: 600; margin-top: 0.1rem; }
-.record > .quiet, .record > .remark { display: block; font-size: 12.5px; margin-top: 0.2rem; }
+.record > .quiet, .record > .remark, .map-card .quiet { display: block; font-size: 12.5px; margin-top: 0.2rem; }
 .record > .dots { display: flex; margin-top: 0.3rem; }
 .open-claim { display: flex; align-items: center; gap: 0.2rem; margin: 0.3rem 0 0 -0.2rem; font-size: 12.5px; color: var(--quiet); cursor: pointer; }
 .open-claim:hover { color: var(--text); }
@@ -192,11 +196,14 @@ blockquote footer { color: var(--quiet); font-size: 0.85rem; margin-top: 0.2rem;
 .record.contradicts { border-color: var(--color-conflict); }
 .record.red-flag { border-color: var(--color-flag); }
 .record.possible-explanation { border-style: dashed; border-color: var(--quiet); }
-.record.map-card { display: block; text-decoration: none; }
+.record.map-card { display: flex; align-items: center; gap: 0.8rem; text-decoration: none; }
+.map-card > div:not(.react-flow__handle) { min-width: 0; }
+.map-card .sketch { width: 125px; height: 125px; margin: -0.2rem 0 -0.2rem -0.3rem; }
+.map-card strong.short { font-size: 25px; line-height: 1.15; }
 .record.map-card.small { width: 300px; font-size: 16px; }
 .record.map-card.medium { width: 320px; font-size: 19px; }
 .record.map-card.large { width: 350px; font-size: 25px; line-height: 1.25; }
-.record.map-card > .quiet, .record.map-card .key-mark { font-size: 15px; }
+.record.map-card .quiet, .record.map-card .key-mark { font-size: 15px; }
 .record.linked { border-color: var(--text); }
 
 .stance-badge { position: absolute; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--bg); font-size: 15px; pointer-events: none; }
