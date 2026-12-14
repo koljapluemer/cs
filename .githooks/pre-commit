@@ -1,0 +1,19 @@
+#!/bin/sh
+# Authorship rules for data/ only. Commits that don't touch data/ are unrestricted.
+# This prevents accidents, not lying: git author names are not authenticated.
+files=$(git diff --cached --name-only --no-renames) || exit 1
+printf '%s\n' "$files" | grep -q '^"\{0,1\}data/' || exit 0
+
+if printf '%s\n' "$files" | grep -qv '^"\{0,1\}data/'; then
+  echo "Rejected: commit data/ separately from everything else, so its author is unambiguous." >&2
+  exit 1
+fi
+
+# Set by the agent's shell. Add other agents' variables here.
+if [ -n "$CLAUDECODE$AI_AGENT" ] && [ "$DATA_AUTHOR" != human ]; then
+  case "$(git var GIT_AUTHOR_IDENT)" in
+    *"@agents.invalid>"*) ;;
+    *) echo "Rejected: agent session, but the author is not an agent. Use tools/commit-data." >&2
+       exit 1 ;;
+  esac
+fi

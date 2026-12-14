@@ -1,0 +1,44 @@
+#!/bin/sh
+# Commit the staged data/ changes under the identity of whoever produced them.
+usage() {
+  cat >&2 <<'U'
+usage: tools/commit-data --agent NAME --model MODEL [--run ID] -m MESSAGE
+       tools/commit-data --human -m MESSAGE
+
+Stage the files first (git add data/...).
+  --agent  tool that produced the data, e.g. claude-code, codex
+  --model  exact model ID that produced it, e.g. claude-opus-5-5
+  --run    optional run ID, recorded as an Agent-Run trailer
+  --human  you wrote it yourself, but are committing from an agent's shell
+U
+  exit 2
+}
+
+agent= model= run= human= message=
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --human) human=1; shift; continue ;;
+    --agent|--model|--run|-m) [ -n "$2" ] || usage ;;
+    *) usage ;;
+  esac
+  case "$1" in
+    --agent) agent=$2 ;;
+    --model) model=$2 ;;
+    --run) run=$2 ;;
+    -m) message=$2 ;;
+  esac
+  shift 2
+done
+[ -n "$message" ] || usage
+
+if [ -n "$human" ]; then
+  [ -z "$agent$model$run" ] || usage
+  DATA_AUTHOR=human exec git commit -m "$message"
+fi
+
+[ -n "$agent" ] && [ -n "$model" ] || usage
+case "$agent$model" in *[!A-Za-z0-9._:/-]*) echo "Invalid character in --agent or --model" >&2; exit 2 ;; esac
+
+set -- -m "$message"
+[ -z "$run" ] || set -- "$@" --trailer "Agent-Run: $run"
+exec git commit --author="$agent ($model) <$agent@agents.invalid>" "$@"
