@@ -153,7 +153,8 @@ blockquote { margin: 0.8rem 0; padding-left: 0.8rem; border-left: 3px solid var(
 blockquote footer { color: var(--quiet); font-size: 0.85rem; margin-top: 0.2rem; }
 
 .footprint { float: right; width: 3rem; aspect-ratio: 3 / 4; margin: 0.1rem 0 0.3rem 0.7rem; fill: currentColor; shape-rendering: crispEdges; }
-.record.paper { display: flow-root; }
+.record.paper:has(.footprint) { position: relative; min-height: 5.1rem; padding-right: 4.4rem; }
+.record .footprint { position: absolute; top: 50%; right: 0.75rem; margin: 0; translate: 0 -50%; }
 aside .footprint { width: 4.5rem; }
 
 .sketch { flex: none; fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
