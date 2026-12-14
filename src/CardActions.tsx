@@ -32,7 +32,7 @@ export function Pills({ pills }: { pills: Pill[] }) {
         return (
           <button key={p.key} className={p.icon} aria-expanded={p.open} aria-label={label} title={label} onClick={p.toggle}>
             {p.icon && <Icon of={p.icon} />}
-            {p.open ? <ChevronLeft className="icon" aria-hidden /> : <>{p.count}<ChevronRight className="icon" aria-hidden /></>}
+            {p.open ? <ChevronLeft className="icon" aria-hidden /> : <>{p.count || null}<ChevronRight className="icon" aria-hidden /></>}
           </button>
         )
       })}
