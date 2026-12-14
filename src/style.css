@@ -201,7 +201,7 @@ blockquote footer { color: var(--quiet); font-size: 0.85rem; margin-top: 0.2rem;
 .action-row > * { display: grid; place-items: center; width: 32px; height: 30px; border-radius: calc(var(--radius-field) - 2px); color: inherit; font-size: 15px; cursor: pointer; }
 .action-row > :hover, .action-row > [aria-pressed="true"] { background: var(--line); }
 .pills { position: absolute; left: 100%; top: 50%; translate: 0 -50%; display: grid; justify-items: start; gap: 4px; padding-left: 6px; scale: clamp(1, calc(0.8 / var(--zoom, 1)), 1.6); transform-origin: left center; }
-.pills button { display: flex; align-items: center; justify-content: center; min-width: 26px; height: 24px; padding: 0 5px 0 8px; background: var(--panel); color: var(--text); border: 1px solid var(--quiet); border-radius: 12px; font-size: 13px; font-weight: 600; line-height: 1; cursor: pointer; }
+.pills button { display: flex; align-items: center; justify-content: center; min-width: 26px; height: 24px; padding: 0 5px 0 8px; background: var(--panel); color: var(--text); border: 1px solid var(--quiet); border-radius: 12px; font-size: 13px; font-weight: 600; line-height: 1; white-space: nowrap; cursor: pointer; }
 .pills button[aria-expanded="true"] { padding: 0 5px; }
 .pills button:hover { background: var(--text); color: var(--bg); }
 .pills button.red-flag { border-color: var(--color-flag); }
