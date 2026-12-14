@@ -17,3 +17,8 @@ if [ -n "$CLAUDECODE$AI_AGENT" ] && [ "$DATA_AUTHOR" != human ]; then
        exit 1 ;;
   esac
 fi
+
+node tools/validate.ts --staged || {
+  echo "Rejected: see above. (If modules are missing, run npm install first.)" >&2
+  exit 1
+}

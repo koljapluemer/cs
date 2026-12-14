@@ -1,0 +1,153 @@
+// The data model, shared by the validator and the site.
+// A record's ID is its path under data/ without ".json", e.g. "paper/yip-2024".
+import { z } from 'zod'
+import vocabulary from '../vocabulary.json' with { type: 'json' }
+
+type PredicateRule = { subject: string[]; object?: string[]; flag?: boolean; label: string }
+export const predicates: Record<string, PredicateRule> = vocabulary.predicates
+export const flags: Record<string, string> = vocabulary.flags
+
+export const NOT_REPORTED = 'not reported'
+const orNotReported = <T extends z.ZodType>(type: T) => z.union([type, z.literal(NOT_REPORTED)])
+const id = z.string().regex(/^[a-z-]+\/[a-z0-9.-]+$/)
+
+const evidence = z.strictObject({
+  source: id,
+  quote: z.string().min(10).max(700),
+  locator: z.string().min(1),
+})
+
+const base = {
+  schema: z.literal(1),
+  by: id,
+  at: z.iso.datetime(),
+  run: z.string().optional(),
+  supersedes: id.optional(),
+}
+const entity = { ...base, label: z.string().min(1) }
+
+export const recordTypes = {
+  question: z.strictObject({ ...entity, note: z.string().optional() }),
+  claim: z.strictObject({ ...entity, note: z.string().optional() }),
+  paper: z.strictObject({
+    ...entity,
+    title: z.string(),
+    doi: z.string(),
+    year: z.int(),
+    venue: id,
+    authors: z.array(z.strictObject({ person: id, org: orNotReported(id) })).min(1),
+    funding: orNotReported(z.array(z.string())),
+    preregistered: orNotReported(z.boolean()),
+    read: z.enum(['full text', 'abstract only', 'not read']),
+    foundVia: z.string(),
+  }),
+  finding: z.strictObject({
+    ...entity,
+    paper: id,
+    // Studies sharing this key are not independent evidence.
+    study: z.string(),
+    readFrom: z.enum(['full text', 'abstract', 'another paper']),
+    comparison: z.string(),
+    measure: z.string(),
+    n: orNotReported(z.int().positive()),
+    design: orNotReported(z.string()),
+    exposure: orNotReported(z.string()),
+    headset: orNotReported(z.string()),
+    task: orNotReported(z.string()),
+    result: z.string(),
+    evidence: z.array(evidence).min(1),
+  }),
+  interpretation: z.strictObject({ ...entity, about: id, text: z.string(), reliesOn: z.array(id).min(1) }),
+  person: z.strictObject(entity),
+  org: z.strictObject(entity),
+  venue: z.strictObject({ ...entity, publisher: id }),
+  agent: z.strictObject({ ...entity, tool: z.string(), model: z.string() }),
+  assertion: z.strictObject({
+    ...base,
+    predicate: z.string(),
+    subject: id,
+    object: id.optional(),
+    flag: z.string().optional(),
+    reason: z.string().optional(),
+    confidence: z.number().min(0).max(1).optional(),
+    evidence: z.array(evidence).optional(),
+  }),
+}
+
+export type RecordType = keyof typeof recordTypes
+export type RecordOf<T extends RecordType> = z.infer<(typeof recordTypes)[T]> & { id: string; type: T }
+export type AnyRecord = { [T in RecordType]: RecordOf<T> }[RecordType]
+
+export const typeOf = (recordId: string) => recordId.split('/')[0]
+
+export function parseRecord(recordId: string, json: unknown): AnyRecord {
+  const type = typeOf(recordId)
+  if (!Object.hasOwn(recordTypes, type)) throw new Error(`unknown record type "${type}"`)
+  id.parse(recordId)
+  const parsed = recordTypes[type as RecordType].safeParse(json)
+  if (!parsed.success) throw new Error(z.prettifyError(parsed.error))
+  return { ...parsed.data, id: recordId, type } as AnyRecord
+}
+
+/** Every record ID a record points to. */
+export function references(r: AnyRecord): string[] {
+  const refs = [r.by, r.supersedes]
+  if ('evidence' in r) refs.push(...(r.evidence ?? []).map((e) => e.source))
+  if (r.type === 'assertion') refs.push(r.subject, r.object)
+  if (r.type === 'finding') refs.push(r.paper)
+  if (r.type === 'venue') refs.push(r.publisher)
+  if (r.type === 'interpretation') refs.push(r.about, ...r.reliesOn)
+  if (r.type === 'paper') {
+    refs.push(r.venue)
+    for (const a of r.authors) refs.push(a.person, a.org === NOT_REPORTED ? undefined : a.org)
+  }
+  return refs.filter((x) => x !== undefined)
+}
+
+/** Vocabulary problems that the per-record shape can't express. */
+export function assertionProblems(a: RecordOf<'assertion'>): string[] {
+  const rule = Object.hasOwn(predicates, a.predicate) ? predicates[a.predicate] : undefined
+  if (!rule) return [`unknown predicate "${a.predicate}"`]
+  const problems: string[] = []
+  const allowed = (types: string[], ref: string) => types.includes('*') || types.includes(typeOf(ref))
+  if (!allowed(rule.subject, a.subject)) problems.push(`"${a.predicate}" can't have subject ${a.subject}`)
+  if (rule.object && !a.object) problems.push(`"${a.predicate}" needs an object`)
+  if (!rule.object && a.object) problems.push(`"${a.predicate}" takes no object`)
+  if (rule.object && a.object && !allowed(rule.object, a.object)) problems.push(`"${a.predicate}" can't have object ${a.object}`)
+  if (rule.flag && !(a.flag && Object.hasOwn(flags, a.flag))) problems.push(`needs a flag from vocabulary.json, got "${a.flag}"`)
+  if (!rule.flag && a.flag) problems.push(`"${a.predicate}" takes no flag`)
+  if (a.predicate !== 'addresses' && !a.reason) problems.push(`"${a.predicate}" needs a reason`)
+  return problems
+}
+
+/** Drop superseded and retracted records, and point references at the newest version. */
+export function currentRecords(all: AnyRecord[]): AnyRecord[] {
+  const replacedBy = new Map<string, string>()
+  for (const r of all) if (r.supersedes) replacedBy.set(r.supersedes, r.id)
+  const newest = (recordId: string): string => {
+    const seen = new Set<string>()
+    while (replacedBy.has(recordId) && !seen.has(recordId)) {
+      seen.add(recordId)
+      recordId = replacedBy.get(recordId)!
+    }
+    return recordId
+  }
+  const live = all.filter((r) => !replacedBy.has(r.id)).map((r): AnyRecord => {
+    if (r.type === 'assertion') return { ...r, subject: newest(r.subject), object: r.object && newest(r.object) }
+    if (r.type === 'finding') return { ...r, paper: newest(r.paper) }
+    if (r.type === 'interpretation') return { ...r, about: newest(r.about), reliesOn: r.reliesOn.map(newest) }
+    if (r.type === 'venue') return { ...r, publisher: newest(r.publisher) }
+    if (r.type === 'paper')
+      return {
+        ...r,
+        venue: newest(r.venue),
+        authors: r.authors.map((a) => ({ person: newest(a.person), org: a.org === NOT_REPORTED ? a.org : newest(a.org) })),
+      }
+    return r
+  })
+  // A retraction can itself be retracted, so only live retractions count.
+  const retractions = live.filter((r) => r.type === 'assertion' && r.predicate === 'retracts') as RecordOf<'assertion'>[]
+  const isRetracted = (recordId: string, depth = 0): boolean =>
+    depth < 20 && retractions.some((r) => r.subject === recordId && !isRetracted(r.id, depth + 1))
+  return live.filter((r) => !isRetracted(r.id))
+}

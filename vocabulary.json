@@ -1,0 +1,26 @@
+{
+  "predicates": {
+    "addresses": { "subject": ["claim"], "object": ["question"], "label": "addresses" },
+    "supports": { "subject": ["finding"], "object": ["claim"], "label": "supports" },
+    "opposes": { "subject": ["finding"], "object": ["claim"], "label": "opposes" },
+    "inconclusive-on": { "subject": ["finding"], "object": ["claim"], "label": "inconclusive on" },
+    "contradicts": { "subject": ["finding"], "object": ["finding"], "label": "conflicts with" },
+    "possible-explanation": { "subject": ["assertion"], "label": "possible explanation" },
+    "red-flag": { "subject": ["*"], "flag": true, "label": "red flag" },
+    "caveat": { "subject": ["*"], "label": "caveat" },
+    "disputes": { "subject": ["assertion"], "label": "disputed" },
+    "retracts": { "subject": ["*"], "label": "retracted" }
+  },
+  "flags": {
+    "underpowered": "Underpowered",
+    "undisclosed-choice": "Unjustified analysis choice",
+    "reporting-inconsistency": "Numbers don't agree",
+    "overstated-conclusion": "Conclusion goes beyond results",
+    "confound": "Confound",
+    "carryover": "Possible carryover between conditions",
+    "unrepresentative-sample": "Unrepresentative sample",
+    "missing-effect-size": "No effect size for the key result",
+    "publisher-practices": "Publisher practices",
+    "conflict-of-interest": "Conflict of interest"
+  }
+}
