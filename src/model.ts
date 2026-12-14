@@ -11,6 +11,9 @@ export const NOT_REPORTED = 'not reported'
 const orNotReported = <T extends z.ZodType>(type: T) => z.union([type, z.literal(NOT_REPORTED)])
 const id = z.string().regex(/^[a-z-]+\/[a-z0-9.-]+$/)
 
+/** Access statuses that let anyone read the full text. */
+export const FREE = ['open', 'free copy']
+
 const evidence = z.strictObject({
   source: id,
   quote: z.string().min(10).max(700),
@@ -32,14 +35,38 @@ export const recordTypes = {
   paper: z.strictObject({
     ...entity,
     title: z.string(),
-    doi: z.string(),
-    year: z.int(),
-    venue: id,
-    authors: z.array(z.strictObject({ person: id, org: orNotReported(id) })).min(1),
+    doi: orNotReported(z.string().startsWith('10.')),
+    url: z.url().optional(),
+    year: orNotReported(z.int()),
+    venue: orNotReported(id),
+    authors: orNotReported(z.array(z.strictObject({ person: id, org: orNotReported(id) })).min(1)),
     funding: orNotReported(z.array(z.string())),
     preregistered: orNotReported(z.boolean()),
-    read: z.enum(['full text', 'abstract only', 'not read']),
+    // Only on papers from before "reading" records existed. Use readLevel().
+    read: z.enum(['full text', 'abstract only', 'not read']).optional(),
     foundVia: z.string(),
+  }),
+  // What the public can get, as checked on the date in "at". The latest one counts.
+  access: z
+    .strictObject({
+      ...base,
+      paper: id,
+      status: z.enum(['open', 'free copy', 'paywalled', 'not found']),
+      abstract: z.enum(['public', 'none found']),
+      url: z.url().optional(),
+      note: z.string().optional(),
+    })
+    .refine((a) => a.url || !FREE.includes(a.status), 'a free paper needs the url where it can be read')
+    .refine((a) => a.note || a.status !== 'not found', 'say in the note where you looked'),
+  // What the author of this record read. A private copy changes this, but not the access.
+  reading: z.strictObject({
+    ...base,
+    paper: id,
+    level: z.enum(['full text', 'abstract']),
+    copy: z.enum(['publisher', 'repository', 'author page', 'index', 'provided privately']),
+    version: orNotReported(z.enum(['published', 'accepted manuscript', 'preprint', 'thesis chapter'])),
+    url: z.url().optional(),
+    note: z.string().optional(),
   }),
   finding: z.strictObject({
     ...entity,
@@ -89,17 +116,33 @@ export function parseRecord(recordId: string, json: unknown): AnyRecord {
   return { ...parsed.data, id: recordId, type } as AnyRecord
 }
 
+/** A paper's authors, or none if they are unknown. */
+export const authorsOf = (paper: RecordOf<'paper'>) => (paper.authors === NOT_REPORTED ? [] : paper.authors)
+
+/** The most anyone has read of a paper. */
+export function readLevel(paper: RecordOf<'paper'>, records: Iterable<AnyRecord>) {
+  const levels = [...records].flatMap((r) => (r.type === 'reading' && r.paper === paper.id ? [r.level] : []))
+  if (paper.read === 'full text' || levels.includes('full text')) return 'full text'
+  return paper.read === 'abstract only' || levels.length ? 'abstract only' : 'not read'
+}
+
+/** The latest check of whether a paper is free to read. */
+export function latestAccess(paperId: string, records: Iterable<AnyRecord>): RecordOf<'access'> | undefined {
+  const checks = [...records].filter((r): r is RecordOf<'access'> => r.type === 'access' && r.paper === paperId)
+  return checks.sort((a, b) => Date.parse(b.at) - Date.parse(a.at))[0]
+}
+
 /** Every record ID a record points to. */
 export function references(r: AnyRecord): string[] {
   const refs = [r.by, r.supersedes]
   if ('evidence' in r) refs.push(...(r.evidence ?? []).map((e) => e.source))
   if (r.type === 'assertion') refs.push(r.subject, r.object)
-  if (r.type === 'finding') refs.push(r.paper)
+  if (r.type === 'finding' || r.type === 'access' || r.type === 'reading') refs.push(r.paper)
   if (r.type === 'venue') refs.push(r.publisher)
   if (r.type === 'interpretation') refs.push(r.about, ...r.reliesOn)
   if (r.type === 'paper') {
-    refs.push(r.venue)
-    for (const a of r.authors) refs.push(a.person, a.org === NOT_REPORTED ? undefined : a.org)
+    if (r.venue !== NOT_REPORTED) refs.push(r.venue)
+    for (const a of authorsOf(r)) refs.push(a.person, a.org === NOT_REPORTED ? undefined : a.org)
   }
   return refs.filter((x) => x !== undefined)
 }
@@ -132,16 +175,18 @@ export function currentRecords(all: AnyRecord[]): AnyRecord[] {
     }
     return recordId
   }
+  const sources = <T extends { source: string }>(items: T[]) => items.map((e) => ({ ...e, source: newest(e.source) }))
   const live = all.filter((r) => !replacedBy.has(r.id)).map((r): AnyRecord => {
-    if (r.type === 'assertion') return { ...r, subject: newest(r.subject), object: r.object && newest(r.object) }
-    if (r.type === 'finding') return { ...r, paper: newest(r.paper) }
+    if (r.type === 'assertion') return { ...r, subject: newest(r.subject), object: r.object && newest(r.object), evidence: r.evidence && sources(r.evidence) }
+    if (r.type === 'finding') return { ...r, paper: newest(r.paper), evidence: sources(r.evidence) }
+    if (r.type === 'access' || r.type === 'reading') return { ...r, paper: newest(r.paper) }
     if (r.type === 'interpretation') return { ...r, about: newest(r.about), reliesOn: r.reliesOn.map(newest) }
     if (r.type === 'venue') return { ...r, publisher: newest(r.publisher) }
     if (r.type === 'paper')
       return {
         ...r,
         venue: newest(r.venue),
-        authors: r.authors.map((a) => ({ person: newest(a.person), org: a.org === NOT_REPORTED ? a.org : newest(a.org) })),
+        authors: r.authors === NOT_REPORTED ? r.authors : r.authors.map((a) => ({ person: newest(a.person), org: a.org === NOT_REPORTED ? a.org : newest(a.org) })),
       }
     return r
   })

@@ -1,7 +1,8 @@
 // Check that every quote from a source really occurs in its text.
 //   node tools/check-quotes.ts paper/yip-2024 path/to/extracted-text.txt
-// Ignores whitespace, hyphenation and typographic variants, which text extraction mangles.
-import { globSync, readFileSync } from 'node:fs'
+// Leaves out superseded and retracted records. Ignores whitespace, hyphenation and typographic variants, which text extraction mangles.
+import { readFileSync } from 'node:fs'
+import { loadCurrent } from './load.ts'
 
 const [source, textFile] = process.argv.slice(2)
 if (!source || !textFile) {
@@ -12,8 +13,8 @@ const normalize = (s: string) => s.normalize('NFKC').replace(/[−–—‐‑-]
 const text = normalize(readFileSync(textFile, 'utf8'))
 let checked = 0
 let missing = 0
-for (const file of globSync('data/**/*.json')) {
-  for (const e of JSON.parse(readFileSync(file, 'utf8')).evidence ?? []) {
+for (const r of loadCurrent()) {
+  for (const e of ('evidence' in r && r.evidence) || []) {
     if (e.source !== source) continue
     checked++
     // "…" marks an omission; each part must occur, in order.
@@ -22,7 +23,7 @@ for (const file of globSync('data/**/*.json')) {
       const at = text.indexOf(part, from)
       if (at < 0) {
         missing++
-        console.error(`${file}: not found: ${e.quote}`)
+        console.error(`${r.id}: not found: ${e.quote}`)
         break
       }
       from = at + part.length

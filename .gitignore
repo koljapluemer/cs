@@ -1,3 +1,4 @@
 node_modules/
 dist/
-*.pdf
+*.[pP][dD][fF]
+inbox/

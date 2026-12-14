@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "validate": "node tools/validate.ts"
+    "validate": "node tools/validate.ts",
+    "wanted": "node tools/wanted.ts"
   },
   "dependencies": {
     "@xyflow/react": "^13.1.0",

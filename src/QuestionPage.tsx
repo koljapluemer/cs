@@ -4,7 +4,7 @@ import { build, layout, scope, type GraphNode, type Layers, type Tally } from '.
 import { choices, decode, describe, encode, type Rule } from './lens.ts'
 import { flags, NOT_REPORTED, predicates, type RecordOf } from './model.ts'
 import { Details } from './Details.tsx'
-import { assertions, get, ofType } from './store.ts'
+import { assertions, get, labelOf, ofType, readOf } from './store.ts'
 
 const STANCE_LABELS: Record<string, string> = { supports: 'for', opposes: 'against', 'inconclusive-on': 'inconclusive', mixed: 'mixed' }
 
@@ -37,11 +37,11 @@ function Card({ data, selected }: NodeProps<GraphNode>) {
       ) : (
         <>
           <span className="kind">{r.type === 'org' ? 'institution or publisher' : r.type}</span>
-          <strong>{r.label}</strong>
+          <strong>{labelOf(r.id)}</strong>
         </>
       )}
       {r.type === 'finding' && <span className="quiet">{r.measure} · n {r.n === NOT_REPORTED ? 'not reported' : `= ${r.n}`}</span>}
-      {r.type === 'paper' && r.read !== 'full text' && <span className="quiet">{r.read}</span>}
+      {r.type === 'paper' && readOf(r) !== 'full text' && <span className="quiet">{readOf(r)}</span>}
       {tally && <TallyLine tally={tally} />}
       {flagCount > 0 && <span className="flag-count">{flagCount} red flag{flagCount > 1 ? 's' : ''}</span>}
       <Handle type="source" position={Position.Right} isConnectable={false} />

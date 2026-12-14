@@ -1,4 +1,4 @@
-import { currentRecords, parseRecord, type AnyRecord, type RecordOf, type RecordType } from './model.ts'
+import { currentRecords, latestAccess, parseRecord, readLevel, type AnyRecord, type RecordOf, type RecordType } from './model.ts'
 
 const files = import.meta.glob('../data/**/*.json', { eager: true, import: 'default' })
 const all = Object.entries(files).map(([path, json]) => parseRecord(path.replace('../data/', '').replace(/\.json$/, ''), json))
@@ -14,8 +14,13 @@ export const get = <T extends RecordType>(type: T, id: string | undefined) => {
 export const assertions = ofType('assertion')
 export const about = (id: string, ...predicates: string[]) => assertions.filter((a) => a.subject === id && (!predicates.length || predicates.includes(a.predicate)))
 
+export const accessOf = (paperId: string) => latestAccess(paperId, records.values())
+export const readOf = (paper: RecordOf<'paper'>) => readLevel(paper, records.values())
+
 export function labelOf(id: string): string {
   const r = records.get(id)
   if (!r) return id
-  return r.type === 'assertion' ? (r.reason ?? r.predicate) : r.label
+  if (r.type === 'assertion') return r.reason ?? r.predicate
+  if (r.type === 'access' || r.type === 'reading') return `${r.type} of ${labelOf(r.paper)}`
+  return r.label
 }

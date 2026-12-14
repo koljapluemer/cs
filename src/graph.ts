@@ -2,7 +2,7 @@
 import type { Edge, Node } from '@xyflow/react'
 import ELK from 'elkjs/lib/elk.bundled.js'
 import { rulesAgainst, type Rule } from './lens.ts'
-import { NOT_REPORTED, type AnyRecord } from './model.ts'
+import { authorsOf, NOT_REPORTED, type AnyRecord } from './model.ts'
 import { about, assertions, get, records } from './store.ts'
 
 export type Layers = { conflicts: boolean; flags: boolean; sources: boolean }
@@ -91,7 +91,7 @@ export function build(questionId: string, lens: Rule[], layers: Layers): { nodes
   }
   if (layers.sources) {
     for (const p of papers) {
-      for (const id of new Set([...p.authors.map((a) => a.org).filter((o) => o !== NOT_REPORTED), p.venue])) {
+      for (const id of new Set([...authorsOf(p).map((a) => a.org), p.venue].filter((o) => o !== NOT_REPORTED))) {
         node(records.get(id), COLUMN.rest)
         edge(`${p.id}>${id}`, p.id, id, 'plain', isOff(p.id))
       }
