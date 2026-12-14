@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:19:26.887Z",
+  "predicate": "inconclusive-on",
+  "subject": "finding/damastuti-2026-audio-quality",
+  "object": "claim/anticipatory-sound-reduces-vr-cybersickness",
+  "reason": "The study has no group without advance sound or with a different timing, so it cannot estimate the effect of an anticipatory cue."
+}

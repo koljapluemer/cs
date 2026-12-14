@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:19:26.887Z",
+  "predicate": "open-check",
+  "subject": "question/sound-for-cybersickness",
+  "label": "Full-text verification of anticipatory sound cues in headset VR rides",
+  "reason": "Obtain Bao et al. (2026) and extract each timing and cue comparison, the sickness scale, effect estimates, and counterbalancing. These determine whether there is controlled support for anticipatory sound and whether advance timing itself was isolated."
+}

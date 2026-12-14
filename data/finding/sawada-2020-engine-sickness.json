@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:19:26.887Z",
+  "label": "Synchronized sound plus motorcycle vibration reduced cybersickness relative to either cue alone or neither in five minutes of headset VR motorcycling",
+  "paper": "paper/sawada-2020-engine",
+  "study": "sawada-2020-engine",
+  "readFrom": "full text",
+  "kind": "comparison",
+  "n": 80,
+  "design": "Randomized four-group comparison",
+  "exposure": "5 minutes",
+  "headset": "not reported",
+  "task": "Simulated motorcycling",
+  "result": "Fast Motion Sickness Scale scores were lower in the combined group than in each of the other three groups from minute two onward. Post-exposure Simulator Sickness Questionnaire scores did not differ significantly among the groups.",
+  "evidence": [
+    {
+      "source": "paper/sawada-2020-engine",
+      "quote": "with sounds and vibration than in those who experienced the scene with sounds only, vibration only, or neither",
+      "locator": "Abstract"
+    }
+  ],
+  "comparison": "Sound plus motorcycle vibration, sound alone, motorcycle vibration alone, and neither",
+  "measure": "Fast Motion Sickness Scale during VR and Simulator Sickness Questionnaire after VR"
+}

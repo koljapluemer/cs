@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:19:26.887Z",
+  "predicate": "supports",
+  "subject": "finding/venkatakrishnan-2024-auditory-distraction",
+  "object": "claim/auditory-distraction-reduces-vr-cybersickness",
+  "reason": "The experiment includes a direct auditory versus no-distractor comparison during active exploration.",
+  "strength": "moderate"
+}

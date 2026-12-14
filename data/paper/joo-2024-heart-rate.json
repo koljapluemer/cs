@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:19:26.887Z",
+  "label": "Joo et al. (2024) · sound and vibration mimicking a steady heartbeat in VR",
+  "title": "The Effects of False but Stable Heart Rate Feedback on Cybersickness and User Experience in Virtual Reality",
+  "doi": "10.1145/3613904.3642072",
+  "url": "https://doi.org/10.1145/3613904.3642072",
+  "year": 2024,
+  "venue": "not reported",
+  "authors": [
+    {
+      "person": "person/dongyun-joo",
+      "org": "not reported"
+    },
+    {
+      "person": "person/hanseob-kim",
+      "org": "not reported"
+    },
+    {
+      "person": "person/gerard-jounghyun-kim",
+      "org": "not reported"
+    }
+  ],
+  "funding": "not reported",
+  "foundVia": "Targeted review citations and supplementary web discovery"
+}

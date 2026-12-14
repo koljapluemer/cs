@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:19:26.887Z",
+  "label": "Changing sound during a VR visual-search game did not significantly affect eye-related or disorientation symptoms in 60 students",
+  "paper": "paper/widyanti-hafizhah-2022",
+  "study": "widyanti-hafizhah-2022",
+  "readFrom": "abstract",
+  "kind": "comparison",
+  "design": "Mixed design with personality, sound and difficulty factors",
+  "exposure": "not reported",
+  "headset": "not reported",
+  "task": "Visual search game",
+  "n": 60,
+  "measure": "Virtual Reality Sickness Questionnaire",
+  "comparison": "Different sound and content difficulty conditions",
+  "result": "No statistically significant sound effect was reported for either the eye-related or disorientation dimension. The abstract does not report effect sizes.",
+  "evidence": [
+    {
+      "source": "paper/widyanti-hafizhah-2022",
+      "quote": "There was no significant difference in oculomotor and disorientation scores based on sound and content difficulty.",
+      "locator": "Abstract"
+    }
+  ]
+}

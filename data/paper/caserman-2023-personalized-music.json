@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:19:26.887Z",
+  "label": "Caserman et al. (2023) · personalized music in a VR strategy game",
+  "title": "The Influence of Personalized Music on Sense of Presence, Motivation, and Player Experience in Virtual Reality",
+  "doi": "10.1007/978-3-031-44751-8_14",
+  "url": "https://doi.org/10.1007/978-3-031-44751-8_14",
+  "year": 2023,
+  "venue": "not reported",
+  "authors": [
+    {
+      "person": "person/polona-caserman",
+      "org": "not reported"
+    },
+    {
+      "person": "person/sebastian-rudolf-da-brandt-costa",
+      "org": "not reported"
+    },
+    {
+      "person": "person/michelle-martinussen",
+      "org": "not reported"
+    },
+    {
+      "person": "person/stefan-gobel",
+      "org": "not reported"
+    }
+  ],
+  "funding": "not reported",
+  "foundVia": "Targeted web search for null or adverse auditory comparisons"
+}

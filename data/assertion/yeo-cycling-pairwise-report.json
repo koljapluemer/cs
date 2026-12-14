@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:19:26.887Z",
+  "predicate": "check",
+  "subject": "paper/yeo-2022-sensory",
+  "check": "consistent-reporting",
+  "answer": "no",
+  "reason": "The abstract claims lower sickness scores than sound only, motion only or neither, while the detailed Results identify the contrast against seated silent viewing and do not report the combined-versus-single-cue pairwise tests as significant.",
+  "evidence": [
+    {
+      "source": "paper/yeo-2022-sensory",
+      "quote": "with sound and motion than those who experienced the riding scene with sound only, motion only, or neither",
+      "locator": "Abstract"
+    },
+    {
+      "source": "paper/yeo-2022-sensory",
+      "quote": "a statistically significant decrease in the virtual reality with sound and riding a bicycle task compared to the VR task",
+      "locator": "Results, Table 1 and Fig. 1"
+    }
+  ]
+}

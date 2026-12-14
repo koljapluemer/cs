@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:19:26.887Z",
+  "about": "question/sound-for-cybersickness",
+  "lookedFor": "anything",
+  "where": [
+    "Web search, DBLP and institutional publication indexes"
+  ],
+  "query": "virtual reality cybersickness auditory sound music reduce cybersickness experiment spatial audio auditory cues VR null effect; virtual reality cybersickness sound auditory music systematic review cybersickness auditory stimulation sound studies; \"Anticipatory Audio Cues\" Bao Wuensche I3D 2026 cybersickness doi; \"The Effects of False but Stable Heart Rate Feedback\" doi cybersickness sound",
+  "repeatable": false,
+  "results": "not reported",
+  "screened": 6,
+  "added": [
+    "paper/kourtesis-2023-music",
+    "paper/bao-2026-anticipatory-audio",
+    "paper/damastuti-2026-anticipatory-audio",
+    "paper/joo-2024-heart-rate"
+  ],
+  "leftOut": [
+    {
+      "work": "10.1016/j.apergo.2026.104748",
+      "title": "Effects of anticipatory auditory cues and non-driving related tasks on motion sickness in automated vehicles",
+      "reason": "Motion-based automated driving simulator, with no headset VR established in the abstract."
+    },
+    {
+      "work": "10.1371/journal.pone.0101016",
+      "title": "Demonstrating the Potential for Dynamic Auditory Stimulation to Contribute to Motion Sickness",
+      "reason": "Uses a multi-screen simulator and an audio-only condition, outside headset VR scope."
+    }
+  ],
+  "note": "Targeted discovery. Count covers distinct title-relevant reports inspected in this batch; web ranking and total corpus size are not fixed."
+}

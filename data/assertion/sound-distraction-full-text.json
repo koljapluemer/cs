@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:19:26.887Z",
+  "predicate": "open-check",
+  "subject": "question/sound-for-cybersickness",
+  "label": "Full-text verification of the auditory distraction comparison during VR exploration",
+  "reason": "Obtain Venkatakrishnan et al. (2024), including the matching Clemson dissertation chapter if it contains the same experiment. Verify the auditory-only contrast, effect estimates, and handling of early withdrawal. These could change the weight given to reported symptom reduction."
+}

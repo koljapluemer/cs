@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:19:26.887Z",
+  "label": "Kim and Lee (2022) · auditory and visual congruence in VR",
+  "title": "Studying the Effects of Congruence of Auditory and Visual Stimuli on Virtual Reality Experiences",
+  "doi": "10.1109/tvcg.2022.3150514",
+  "url": "https://doi.org/10.1109/tvcg.2022.3150514",
+  "year": 2022,
+  "venue": "venue/ieee-transactions-on-visualization-and-computer-graphics",
+  "authors": [
+    {
+      "person": "person/hayeon-kim",
+      "org": "not reported"
+    },
+    {
+      "person": "person/in-kwon-lee",
+      "org": "not reported"
+    }
+  ],
+  "funding": "not reported",
+  "foundVia": "Europe PMC title and abstract search"
+}

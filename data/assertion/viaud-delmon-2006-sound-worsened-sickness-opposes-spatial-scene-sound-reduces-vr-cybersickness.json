@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:19:26.887Z",
+  "predicate": "opposes",
+  "subject": "finding/viaud-delmon-2006-sound-worsened-sickness",
+  "object": "claim/spatial-scene-sound-reduces-vr-cybersickness",
+  "reason": "This is an opposite direction for a direct audio-versus-silence comparison in patients with agoraphobia. The population limits generalization.",
+  "strength": "moderate"
+}

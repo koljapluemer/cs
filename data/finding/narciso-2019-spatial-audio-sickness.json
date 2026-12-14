@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:19:26.887Z",
+  "label": "Spatialized and nonspatial sound produced no significant cybersickness difference during headset VR 360-degree video",
+  "paper": "paper/narciso-2019-immersive-audio",
+  "study": "narciso-2019-immersive-audio",
+  "readFrom": "full text",
+  "kind": "comparison",
+  "n": 128,
+  "design": "Randomized between-participant factorial comparison",
+  "exposure": "not reported",
+  "headset": "Oculus Rift DK2",
+  "task": "Watching 360-degree video",
+  "result": "The sound-format test was nonsignificant for the overall score and subscales. The paper describes 128 participants sampled and reports Wilks’ lambda = 0.985 and p = 0.726 for the multivariate sound comparison.",
+  "evidence": [
+    {
+      "source": "paper/narciso-2019-immersive-audio",
+      "quote": "An ANOVA of the independent variable Sound regarding overall cybersickness and its subscales showed no statistically significant differences between conditions.",
+      "locator": "§4.2 Cybersickness"
+    }
+  ],
+  "comparison": "Spatialized versus nonspatial sound across two visual formats",
+  "measure": "Portuguese Simulator Sickness Questionnaire"
+}

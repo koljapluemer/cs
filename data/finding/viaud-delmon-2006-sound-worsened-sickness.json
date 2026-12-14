@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:19:26.887Z",
+  "label": "Adding spatial audio increased cybersickness symptoms in agoraphobic patients exploring a headset VR town",
+  "paper": "paper/viaud-delmon-2006",
+  "study": "viaud-delmon-2006",
+  "readFrom": "abstract",
+  "kind": "comparison",
+  "n": "not reported",
+  "design": "Separate visual-only and audiovisual sessions in patients and controls",
+  "exposure": "not reported",
+  "headset": "not reported",
+  "task": "Locate landmarks and explore a virtual town",
+  "result": "Agoraphobic patients reported more symptoms with a movement-updated soundscape than with visual-only VR. The abstract does not quantify the difference.",
+  "evidence": [
+    {
+      "source": "paper/viaud-delmon-2006",
+      "quote": "However, patients exhibited more cybersickness symptoms in this condition.",
+      "locator": "Abstract"
+    }
+  ],
+  "comparison": "Movement-updated spatial soundscape versus visual-only headset VR",
+  "measure": "Reported cybersickness symptoms"
+}

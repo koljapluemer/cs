@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:19:26.887Z",
+  "label": "Bao et al. (2026) · anticipatory sounds for passive headset VR rides",
+  "title": "Optical Flow-Based Anticipatory Audio Cues for Cybersickness Mitigation in Passive Navigation VR Environments",
+  "doi": "10.1145/3804502",
+  "url": "https://doi.org/10.1145/3804502",
+  "year": 2026,
+  "venue": "not reported",
+  "authors": [
+    {
+      "person": "person/yuxue-bao",
+      "org": "not reported"
+    },
+    {
+      "person": "person/xin-wang",
+      "org": "not reported"
+    },
+    {
+      "person": "person/elliott-wen",
+      "org": "not reported"
+    },
+    {
+      "person": "person/burkhard-claus-wunsche",
+      "org": "not reported"
+    }
+  ],
+  "funding": "not reported",
+  "foundVia": "Targeted review citations and supplementary web discovery"
+}

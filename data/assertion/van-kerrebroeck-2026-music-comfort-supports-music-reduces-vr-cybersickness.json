@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:19:26.887Z",
+  "predicate": "supports",
+  "subject": "finding/van-kerrebroeck-2026-music-comfort",
+  "object": "claim/music-reduces-vr-cybersickness",
+  "reason": "The contrast directly varies music, but general comfort in eight-second trials only partially represents cybersickness in longer exposures.",
+  "strength": "weak"
+}

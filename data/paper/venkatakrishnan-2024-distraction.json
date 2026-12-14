@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:19:26.887Z",
+  "label": "Venkatakrishnan et al. (2024) · brief distractions during VR exploration",
+  "title": "The Effects of Auditory, Visual, and Cognitive Distractions on Cybersickness in Virtual Reality",
+  "doi": "10.1109/tvcg.2023.3293405",
+  "url": "https://doi.org/10.1109/tvcg.2023.3293405",
+  "year": 2024,
+  "venue": "venue/ieee-transactions-on-visualization-and-computer-graphics",
+  "authors": [
+    {
+      "person": "person/rohith-venkatakrishnan",
+      "org": "not reported"
+    },
+    {
+      "person": "person/roshan-venkatakrishnan",
+      "org": "not reported"
+    },
+    {
+      "person": "person/balagopal-raveendranath",
+      "org": "not reported"
+    },
+    {
+      "person": "person/dawn-m-sarno",
+      "org": "not reported"
+    },
+    {
+      "person": "person/andrew-c-robb",
+      "org": "not reported"
+    },
+    {
+      "person": "person/wen-chieh-lin",
+      "org": "not reported"
+    },
+    {
+      "person": "person/sabarish-v-babu",
+      "org": "not reported"
+    }
+  ],
+  "funding": "not reported",
+  "foundVia": "Europe PMC title and abstract search"
+}

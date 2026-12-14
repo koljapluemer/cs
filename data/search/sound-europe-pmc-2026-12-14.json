@@ -1,0 +1,302 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:19:26.887Z",
+  "about": "question/sound-for-cybersickness",
+  "lookedFor": "anything",
+  "where": [
+    "Europe PMC"
+  ],
+  "query": "TITLE_ABS:(\"virtual reality\" OR \"head-mounted display\" OR \"virtual environment\") AND TITLE_ABS:(cybersickness OR \"simulator sickness\" OR \"motion sickness\" OR \"visually induced motion sickness\") AND TITLE_ABS:(audio OR auditory OR sound OR sounds OR music OR acoustic OR audiovisual OR \"white noise\")",
+  "repeatable": true,
+  "results": 63,
+  "screened": 63,
+  "added": [
+    "paper/van-kerrebroeck-2026",
+    "paper/yeo-2022-sensory",
+    "paper/mahmud-2026-walking-feedback",
+    "paper/sawada-2020-engine",
+    "paper/venkatakrishnan-2024-distraction",
+    "paper/grassini-2021-multisensory",
+    "paper/kim-lee-2022-audiovisual",
+    "paper/viaud-delmon-2006"
+  ],
+  "leftOut": [
+    {
+      "work": "10.21203/rs.3.rs-11176708/v1",
+      "title": "Uncovering EEG Patterns Consistently Associated with Cybersickness Discomfort Using Deep Learning Interpretability Maps",
+      "reason": "Models electroencephalogram patterns associated with cybersickness discomfort. No changed sound condition was identified."
+    },
+    {
+      "work": "10.21203/rs.3.rs-11804391/v1",
+      "title": "Who Stays and Who Leaves? A Mixed-Methods Process Evaluation of Immersive Virtual Reality Boxing for Autistic Young Adults",
+      "reason": "Music is reported as an attendance theme in VR boxing. Completion groups did not differ by assigned audio."
+    },
+    {
+      "work": "10.31234/osf.io/4kj5u_v1",
+      "title": "Cross-modal Synchrony Between Music and Visual Motion Modulates Vection, Urge to Move, and Comfort in VR",
+      "reason": "Preprint of Van Kerrebroeck et al. (2026), retained under the journal DOI."
+    },
+    {
+      "work": "10.3389/fpsyg.2025.1520630",
+      "title": "Speaker-story mapping as a method to evaluate audiovisual scene analysis in a virtual classroom scenario.",
+      "reason": "Tests auditory scene analysis for comprehension. No cybersickness effect of sound was identified."
+    },
+    {
+      "work": "10.21203/rs.3.rs-1418008/v1",
+      "title": "EEG-based Analysis of Various Sensory Stimulation Effects to Reduce Visually Induced Motion Sickness in Virtual Reality",
+      "reason": "Preprint of Yeo et al. (2022), retained under the journal DOI."
+    },
+    {
+      "work": "10.1007/s00520-026-11166-z",
+      "title": "Feasibility of implementing virtual reality-distraction headsets for breast cancer patients during chemotherapy: VRtuose study.",
+      "reason": "Single-arm oncology VR and music feasibility study. No sound comparison."
+    },
+    {
+      "work": "10.1097/npt.0000000000000515",
+      "title": "Moving Sounds Increase Postural Visual Dependence in Adults With Chronic Traumatic Brain Injury.",
+      "reason": "Tests sound-related postural sway. Simulator Sickness Questionnaire scores are reported for the whole assessment by patient group."
+    },
+    {
+      "work": "10.1109/tvcg.2026.3680633",
+      "title": "VRN-Back: An Immersive Music Rhythm Game for Working Memory Training in Virtual Reality.",
+      "reason": "Memory training with a music rhythm game. No cybersickness comparison isolates music."
+    },
+    {
+      "work": "10.1016/j.dib.2026.113026",
+      "title": "Dine in or take out dataset: user behavior in an interactive virtual reality café.",
+      "reason": "VR café dataset with shared background audio. Its reported experimental contrasts do not vary that audio."
+    },
+    {
+      "work": "10.3390/biomedicines14061334",
+      "title": "Preliminary Benefits of In-Home Virtual Reality for Chronic Pain in Sickle Cell Disease: Pilot Randomized Trial.",
+      "reason": "Compares headset VR for pain with an audio-only non-VR control."
+    },
+    {
+      "work": "10.1186/s12913-026-15177-8",
+      "title": "Virtual reality-based therapeutic intervention to prevent delirium in the intensive care unit: a systematic review of participant experiences, acceptability, and implementation implications.",
+      "reason": "Review of ICU delirium prevention describes nature soundscapes as part of VR interventions. No controlled cybersickness comparison isolating audio was identified."
+    },
+    {
+      "work": "10.1007/s00221-021-06303-5",
+      "title": "Chewing gum reduces visually induced motion sickness.",
+      "reason": "Tests chewing gum. Music is cited as background."
+    },
+    {
+      "work": "10.1007/s00221-022-06454-z",
+      "title": "Emotions are associated with the genesis of visually induced motion sickness in virtual reality.",
+      "reason": "Measures the association of emotion with sickness. Music is cited as background."
+    },
+    {
+      "work": "10.2196/59014",
+      "title": "Influence of Distraction Factors on Performance in Laparoscopic Surgery in Immersive Virtual Reality: Study Protocol of a Cross-Over Trial in Medical Students and Residents-DisLapVR.",
+      "reason": "Protocol records naturally occurring distractions and has no results for assigned auditory VR mitigation."
+    },
+    {
+      "work": "10.1163/22134808-bja10083",
+      "title": "Can the Perceived Timing of Multisensory Events Predict Cybersickness?",
+      "reason": "Uses a temporal-order task to relate timing perception to cybersickness across people. No sound intervention effect is tested."
+    },
+    {
+      "work": "10.1016/j.pmn.2024.04.007",
+      "title": "Feasibility of In-Home Virtual Reality for Chronic Pain in Sickle Cell Disease.",
+      "reason": "Feasibility study contrasts headset VR with audio alone outside VR."
+    },
+    {
+      "work": "10.21203/rs.3.rs-8305873/v1",
+      "title": "Virtual Reality-Based Mindfulness Meditation: A Systematic Review of Sensory Design and Attentional Control",
+      "reason": "Mindfulness review discusses soundscapes and emotional regulation. No headset VR audio effect on cybersickness was identified."
+    },
+    {
+      "work": "10.1089/jmxr.2024.0007",
+      "title": "Reporting on the Acceptance and Usability of a Virtual Reality Visual Rehabilitation Program in Pediatric Patients With Homonymous Hemianopia.",
+      "reason": "Single-arm audiovisual visual rehabilitation. No audio comparator."
+    },
+    {
+      "work": "10.1177/20552076261484009",
+      "title": "Working under pressure: How virtual reality and psychoeducation shape stress and moral distress responses in nurses.",
+      "reason": "Uses a VR healthcare simulation and measures tolerability. No randomized or matched sound contrast."
+    },
+    {
+      "work": "10.2196/62663",
+      "title": "Designing a Smartphone-Based Virtual Reality App for Relaxation: Qualitative Crossover Study.",
+      "reason": "Qualitative comparison of relaxation applications. Audio is part of the application experience rather than an isolated comparison."
+    },
+    {
+      "work": "10.1111/psyg.70068",
+      "title": "A Preliminary Study on the Development of a Virtual Reality-Based Financial Decision-Making Training Tool for Investment Trusts: Usability and Acceptability Among Community-Dwelling Healthy Older People.",
+      "reason": "Usability of a single investment training program. No varied sound contrast."
+    },
+    {
+      "work": "10.1016/j.jvoice.2026.04.047",
+      "title": "Immersive VoiceSpace: Development and Pilot Testing of a Virtual Reality System for Contextualized Vocal Training.",
+      "reason": "Tests voice training. Sound pressure is a performance measure and no cybersickness occurred."
+    },
+    {
+      "work": "10.64898/2026.09.03.26362134",
+      "title": "Comparing immersive mindfulness and nature interventions for managing preoperative distress in breast cancer patients: A randomized controlled trial",
+      "reason": "Preprint compares spoken mindfulness with unguided nature VR; reports minimal cybersickness or discomfort but supplies no comparative audio-condition sickness outcome in its abstract. Retained as a full-text lead."
+    },
+    {
+      "work": "10.2196/41234",
+      "title": "Effects of a Modern Virtual Reality 3D Head-Mounted Display Exergame on Simulator Sickness and Immersion Under Specific Conditions in Young Women and Men: Experimental Study.",
+      "reason": "Audio Trip is the game used. Conditions change exercise intensity and do not isolate sound."
+    },
+    {
+      "work": "10.7759/cureus.109404",
+      "title": "Safety, Feasibility, and Efficacy of Immersive Virtual Reality Training With a Body Weight Support System for Patients With Extrapyramidal Disorders: A Pilot Case Series Study.",
+      "reason": "Case series of body-weight-supported VR training. No audio comparison."
+    },
+    {
+      "work": "10.1016/j.apjon.2024.100616",
+      "title": "A nature-immersive virtual reality intervention to support hospice family caregivers: Qualitative findings from a pilot study.",
+      "reason": "Qualitative caregiver experience with a nature soundscape and no sound contrast."
+    },
+    {
+      "work": "10.21203/rs.3.rs-6954558/v1",
+      "title": "Does a 360° VR nature environment augment relaxation during a MBSR breathing meditation?",
+      "reason": "Compares audio-only meditation, an audiovisual screen and audiovisual headset VR. No within-headset audio comparison."
+    },
+    {
+      "work": "10.21203/rs.3.rs-3402671/v1",
+      "title": "Influence of distraction factors on performance in laparoscopic Surgery in immersive Virtual Reality – a study protocol of a cross-over trial in medical students and residents - DisLapVR",
+      "reason": "Preprint of the laparoscopic distraction protocol."
+    },
+    {
+      "work": "10.1163/22134808-bja10074",
+      "title": "Influence of Sensory Conflict on Perceived Timing of Passive Rotation in Virtual Reality.",
+      "reason": "Varies visual-to-physical motion congruence; auditory tones are timing probes rather than the mitigation contrast."
+    },
+    {
+      "work": "10.1016/j.soncn.2025.151813",
+      "title": "Immersive Virtual Reality Experience of Patients with Cancer During Intravenous Antiblastic Therapy: A Qualitative Study.",
+      "reason": "Audio recording was used for interviews. No VR sound comparison."
+    },
+    {
+      "work": "10.2196/84670",
+      "title": "Examining the Efficacy of a Telehealth-Based Virtual Reality Clinic in Treating Adults With Specific Phobia: Feasibility Randomized Controlled Trial.",
+      "reason": "VR phobia treatment feasibility; audio was used for recording therapy sessions."
+    },
+    {
+      "work": "10.21203/rs.3.rs-3179098/v1",
+      "title": "Visualizing the Unseen: 3D Cell Microscopy Through Virtual Reality",
+      "reason": "Cell microscopy demonstration describes measures to reduce VR side effects. No controlled sound effect identified."
+    },
+    {
+      "work": "10.1007/s00520-024-09036-7",
+      "title": "Effectiveness of smartphone-based virtual reality relaxation (SVR) for enhancing comfort in cancer patients undergoing chemotherapy: a randomized controlled trial.",
+      "reason": "Compares audiovisual nature VR with standard care and guided imagery leaflets."
+    },
+    {
+      "work": "10.1016/j.eclinm.2024.102955",
+      "title": "A telerehabilitation program to improve visual perception in children and adolescents with hemianopia consecutive to a brain tumor: a single-arm feasibility and proof-of-concept trial.",
+      "reason": "Audiovisual visual rehabilitation with no changed sound condition within headset VR."
+    },
+    {
+      "work": "10.2196/49847",
+      "title": "Perceptions of Patients With Stroke Regarding an Immersive Virtual Reality-Based Exercise System for Upper Limb Rehabilitation: Questionnaire and Interview Study.",
+      "reason": "Qualitative stroke rehabilitation experience. Audio refers to recordings of interviews."
+    },
+    {
+      "work": "10.1101/2024.01.25.24301666",
+      "title": "A telerehabilitation program to improve visual perception in children and adolescents with hemianopia consecutive to a brain tumour: a single-arm feasibility and proof-of-concept trial",
+      "reason": "Preprint of the visual rehabilitation feasibility report."
+    },
+    {
+      "work": "10.31234/osf.io/s8xf3",
+      "title": "Cognitive Assessment and Training in Extended Reality: Multimodal Systems, Clinical Utility, and Current Challenges",
+      "reason": "Review of cognitive assessment and training. No relevant comparison of audio delivery on cybersickness identified."
+    },
+    {
+      "work": "10.20944/preprints202111.0163.v1",
+      "title": "The Advancement of Virtual Reality in Automotive Market Research: Challenges and Opportunities",
+      "reason": "Reviews automotive VR methods. No primary headset VR audio comparison identified."
+    },
+    {
+      "work": "10.2196/71961",
+      "title": "Virtual Reality for the Prevention and Cessation of Nicotine Vaping in Youths: Protocol for a Randomized Controlled Trial.",
+      "reason": "Protocol for nicotine vaping intervention. No comparative cybersickness results for audio."
+    },
+    {
+      "work": "10.2196/38509",
+      "title": "Virtual Reality as a Therapy Tool for Walking Activities in Pediatric Neurorehabilitation: Usability and User Experience Evaluation.",
+      "reason": "Tests tolerability of walking VR in neurorehabilitation. No changed sound conditions."
+    },
+    {
+      "work": "10.1186/s13054-022-04136-4",
+      "title": "Discomfort improvement for critically ill patients using electronic relaxation devices: results of the cross-over randomized controlled trial E-CHOISIR (Electronic-CHOIce of a System for Intensive care Relaxation).",
+      "reason": "Compares music therapy outside VR with distinct relaxation systems. The VR systems vary scene type and features jointly."
+    },
+    {
+      "work": "10.1002/pchj.614",
+      "title": "Effects of 3D virtual reality motionless imagery training program with an avatar.",
+      "reason": "Compares motionless imagery with an avatar. No changed auditory intervention identified."
+    },
+    {
+      "work": "10.3389/fnhum.2022.857768",
+      "title": "Electroencephalogram microstates and functional connectivity of cybersickness.",
+      "reason": "Uses cybersickness to characterize brain states. No sound-related intervention contrast identified."
+    },
+    {
+      "work": "10.21203/rs.3.rs-1768651/v1",
+      "title": "Discomfort Improvement for Critically-ill Patients using Electronical Relaxation Devices: results of the Cross Over Randomized Controlled Trial E-CHOISIR (Electronical-CHOIce of a System for Intensive care Relaxation)",
+      "reason": "Preprint of the critically ill electronic relaxation trial."
+    },
+    {
+      "work": "10.31234/osf.io/jq89t",
+      "title": "Immersive virtual reality methods in cognitive neuroscience and neuropsychology: the Virtual Reality Everyday Assessment Lab (VR-EAL), an immersive neuropsychological test battery of everyday cognitive functions",
+      "reason": "Thesis on a VR cognitive battery and its tolerability. No sound contrast tied to cybersickness identified in the abstract."
+    },
+    {
+      "work": "10.1089/cyber.2015.0130",
+      "title": "The Immersive Virtual Reality Experience: A Typology of Users Revealed Through Multiple Correspondence Analysis Combined with Cluster Analysis Technique.",
+      "reason": "VR user typology. Audio is a feature of immersive environments and no auditory intervention effect is tested."
+    },
+    {
+      "work": "10.1080/17483107.2020.1765419",
+      "title": "Contextual sensory integration training via head mounted display for individuals with vestibular disorders: a feasibility study.",
+      "reason": "Vestibular rehabilitation feasibility. No sound contrast tied to sickness."
+    },
+    {
+      "work": "10.2196/16106",
+      "title": "Understanding How Virtual Reality Can Support Mindfulness Practice: Mixed Methods Study.",
+      "reason": "Compares mindfulness applications and user perceptions. The application differences do not isolate audio."
+    },
+    {
+      "work": "10.2196/32657",
+      "title": "Perspectives of 360-Degree Cinematic Virtual Reality: Interview Study Among Health Care Professionals.",
+      "reason": "Qualitative study of cinematic VR. Audio recording refers to interviews."
+    },
+    {
+      "work": "10.2196/32117",
+      "title": "Immersive Virtual Reality-Based Cognitive Intervention for the Improvement of Cognitive Function, Depression, and Perceived Stress in Older Adults With Mild Cognitive Impairment and Mild Dementia: Pilot Pre-Post Study.",
+      "reason": "Single-arm pre/post cognitive intervention. No sound comparator."
+    },
+    {
+      "work": "10.1080/20008198.2022.2101765",
+      "title": "Nature videos for PTSD: protocol for a mixed-methods feasibility study.",
+      "reason": "Protocol contrasts headset VR with a screen and natural sounds alone. No within-headset audio contrast or results."
+    },
+    {
+      "work": "10.2196/17293",
+      "title": "Self-Administered Skills-Based Virtual Reality Intervention for Chronic Pain: Randomized Controlled Pilot Study.",
+      "reason": "Compares VR with audio-only relaxation outside the headset for pain."
+    },
+    {
+      "work": "10.2196/13833",
+      "title": "What Players of Virtual Reality Exercise Games Want: Thematic Analysis of Web-Based Reviews.",
+      "reason": "Reviews users’ comments about exercise games; reports music preferences and sickness without a matched comparison."
+    },
+    {
+      "work": "10.2196/11152",
+      "title": "Involuntary Attention Restoration During Exposure to Mobile-Based 360° Virtual Nature in Healthy Adults With Different Levels of Restorative Experience: Event-Related Potential Study.",
+      "reason": "The intervention varies virtual nature exposure or its presentation, with no identified sickness comparison isolating sound."
+    },
+    {
+      "work": "10.1093/ajcp/aqw133",
+      "title": "Introducing a Virtual Reality Experience in Anatomic Pathology Education.",
+      "reason": "Varies 2D and 3D presentation; instructional voiceovers occur across the video conditions."
+    }
+  ],
+  "note": "Screened the title and abstract of all retrieved records. The eight retained reports include two with sickness results awaiting full-text extraction. Grassini et al. was retrieved via its preprint and reconciled to the journal DOI. The Pinto et al. preprint is a full-text lead because the abstract only reports overall tolerability."
+}

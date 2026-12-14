@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:19:26.887Z",
+  "predicate": "inconclusive-on",
+  "subject": "finding/grassini-2021-audio-vibration-sickness",
+  "object": "claim/motion-sound-and-physical-cues-reduce-vr-cybersickness",
+  "reason": "The vibration comparison is relevant, but the null result alone leaves open a practically important effect and the match to movement-synchronized vehicle cues needs checking."
+}

@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:19:26.887Z",
+  "label": "Narciso et al. (2019) · spatialized versus nonspatial VR video sound",
+  "title": "Immersive 360° video user experience: impact of different variables in the sense of presence and cybersickness",
+  "doi": "10.1007/s10209-017-0581-5",
+  "url": "https://doi.org/10.1007/s10209-017-0581-5",
+  "year": 2019,
+  "venue": "not reported",
+  "authors": [
+    {
+      "person": "person/david-narciso",
+      "org": "not reported"
+    },
+    {
+      "person": "person/maximino-bessa",
+      "org": "not reported"
+    },
+    {
+      "person": "person/miguel-melo",
+      "org": "not reported"
+    },
+    {
+      "person": "person/antonio-coelho",
+      "org": "not reported"
+    },
+    {
+      "person": "person/jose-vasconcelos-raposo",
+      "org": "not reported"
+    }
+  ],
+  "funding": "not reported",
+  "foundVia": "Targeted web search for null or adverse auditory comparisons"
+}

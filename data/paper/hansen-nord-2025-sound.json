@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:19:26.887Z",
+  "label": "Hansen-Nord et al. (2025) · white noise during simulated rotation in headset VR",
+  "title": "A Pilot-Study into a Novel Application for Inducing and Studying Visually-Induced Motion Sickness in a VR environment",
+  "doi": "10.1109/vrw66409.2025.00169",
+  "url": "https://doi.org/10.1109/VRW66409.2025.00169",
+  "year": 2025,
+  "venue": "not reported",
+  "authors": [
+    {
+      "person": "person/holger-pichard-hansen-nord",
+      "org": "not reported"
+    },
+    {
+      "person": "person/steffen-mgelmose",
+      "org": "not reported"
+    },
+    {
+      "person": "person/kasper-bruun-nielsen",
+      "org": "not reported"
+    },
+    {
+      "person": "person/hafsteinn-petursson",
+      "org": "not reported"
+    },
+    {
+      "person": "person/alfred-villiam-thorlaksen",
+      "org": "not reported"
+    },
+    {
+      "person": "person/asher-lou-isenberg",
+      "org": "not reported"
+    },
+    {
+      "person": "person/mans-magnusson",
+      "org": "not reported"
+    },
+    {
+      "person": "person/stefania-serafin",
+      "org": "not reported"
+    },
+    {
+      "person": "person/rolf-nordahl",
+      "org": "not reported"
+    }
+  ],
+  "funding": "not reported",
+  "foundVia": "Targeted web search for null or adverse auditory comparisons"
+}

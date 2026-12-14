@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:19:26.887Z",
+  "label": "Damastuti et al. (2026) · perceived anticipatory audio quality and cybersickness in a VR maritime scene",
+  "title": "Anticipatory Audio Architecture for VR Cybersickness Mitigation in Serious Games Using MetaSounds",
+  "doi": "10.1109/tg.2026.3724181",
+  "url": "https://doi.org/10.1109/tg.2026.3724181",
+  "year": 2026,
+  "venue": "not reported",
+  "authors": [
+    {
+      "person": "person/fardani-annisa-damastuti",
+      "org": "not reported"
+    },
+    {
+      "person": "person/kenan-firmansyah",
+      "org": "not reported"
+    },
+    {
+      "person": "person/rizky-yuniar-hakkun",
+      "org": "not reported"
+    },
+    {
+      "person": "person/mochamad-hariadi",
+      "org": "not reported"
+    }
+  ],
+  "funding": "not reported",
+  "foundVia": "Targeted review citations and supplementary web discovery"
+}

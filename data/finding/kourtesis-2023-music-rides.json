@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:19:26.887Z",
+  "label": "Joyful music reduced overall cybersickness and both joyful and calming music reduced nausea during headset VR rides in 39 participants",
+  "paper": "paper/kourtesis-2023-music",
+  "study": "kourtesis-2023-music",
+  "readFrom": "full text",
+  "kind": "comparison",
+  "n": 39,
+  "design": "Counterbalanced within-participant comparison",
+  "exposure": "About 5 minutes per ride",
+  "headset": "HTC Vive Pro Eye",
+  "task": "Passive ride with linear and angular accelerations",
+  "result": "Compared with no music, both tracks lowered nausea significantly. The joyful track lowered the overall score significantly. Calming music did not significantly lower the overall score. Post hoc comparisons among music conditions found no significant differences for vestibular or eye-related symptoms.",
+  "evidence": [
+    {
+      "source": "paper/kourtesis-2023-music",
+      "quote": "only Joyful music significantly decreased the overall cybersickness intensity",
+      "locator": "Abstract"
+    }
+  ],
+  "comparison": "One joyful track, one calming track, and no music",
+  "measure": "Cybersickness in Virtual Reality Questionnaire"
+}

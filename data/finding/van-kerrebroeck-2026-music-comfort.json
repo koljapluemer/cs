@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:19:26.887Z",
+  "label": "Music improved comfort during eight-second rhythmic headset VR trials in 30 participants",
+  "paper": "paper/van-kerrebroeck-2026",
+  "study": "van-kerrebroeck-2026",
+  "readFrom": "full text",
+  "kind": "comparison",
+  "n": 30,
+  "design": "Within-participant factorial comparison",
+  "exposure": "8 seconds per trial",
+  "headset": "Oculus Quest 2",
+  "task": "Exposure to vertical rhythmic motion and control scenes",
+  "result": "The authors describe an improvement of over 20% in discomfort with music under rhythmic visual motion. Trials were eight seconds and the measure was comfort.",
+  "evidence": [
+    {
+      "source": "paper/van-kerrebroeck-2026",
+      "quote": "music reduced discomfort induced by rhythmic visual motion by over 20%",
+      "locator": "Abstract"
+    }
+  ],
+  "comparison": "Music versus silence across four visual conditions",
+  "measure": "Self-rated comfort"
+}

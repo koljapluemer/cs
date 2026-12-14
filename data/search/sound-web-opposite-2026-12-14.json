@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:19:26.887Z",
+  "about": "question/sound-for-cybersickness",
+  "lookedFor": "evidence against",
+  "where": [
+    "Targeted web search for null and adverse comparisons"
+  ],
+  "query": "virtual reality cybersickness music no significant difference personalized game music silent control; virtual reality cybersickness spatial sound increased worse no effect auditory headset simulator sickness; virtual reality cybersickness auditory distraction no effect cybersickness Venkatakrishnan replication; virtual reality cybersickness anticipatory auditory cues no effect negative replication headset; virtual reality simulator sickness synchronized sound vibration no significant differences roller coaster; cybersickness audio worsens no effect sound audio Dicke Widyanti Siddig VR multisensory cybersickness; site:dl.acm.org OR site:ieeexplore.ieee.org cybersickness \"sound\" OR \"auditory\" OR \"audio\" OR \"music\" simulator sickness null increase",
+  "repeatable": false,
+  "results": "not reported",
+  "screened": 6,
+  "added": [
+    "paper/caserman-2023-personalized-music",
+    "paper/narciso-2019-immersive-audio",
+    "paper/hansen-nord-2025-sound"
+  ],
+  "leftOut": [
+    {
+      "work": "10.1007/978-3-642-12439-6_15",
+      "title": "Simulator Sickness in Mobile Spatial Sound Spaces",
+      "reason": "Auditory interface without a visual headset VR scene."
+    },
+    {
+      "work": "10.1080/00140139.2021.1941279",
+      "title": "Evaluating the effect of multi-sensory stimulations on simulator sickness and sense of presence during HMD-mediated VR experience",
+      "reason": "Already retained from Europe PMC via its preprint; relevant null for sound and seat vibration."
+    },
+    {
+      "work": "10.1016/j.eurpsy.2004.10.004",
+      "title": "High sensitivity to multisensory conflicts in agoraphobia exhibited by virtual reality",
+      "reason": "Already retained from Europe PMC; an adverse spatial audio result in agoraphobic patients."
+    }
+  ],
+  "note": "Count covers the six distinct title-relevant reports adjudicated in this targeted batch. No direct contradictory timing comparison for Bao et al. or independent null replication of the auditory-distraction comparison was identified in this batch."
+}

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:19:26.887Z",
+  "label": "Audio and seat vibration conditions produced no significant simulator sickness difference during a headset VR roller coaster in 80 participants",
+  "paper": "paper/grassini-2021-multisensory",
+  "study": "grassini-2021-multisensory",
+  "readFrom": "abstract",
+  "kind": "comparison",
+  "n": 80,
+  "design": "Four-group comparison",
+  "exposure": "Approximately 3 minutes",
+  "headset": "not reported",
+  "task": "VR roller coaster",
+  "result": "No significant between-group differences in simulator sickness were reported.",
+  "evidence": [
+    {
+      "source": "paper/grassini-2021-multisensory",
+      "quote": "No significant differences in simulator sickness were found between the groups exposed to seat vibration and/or audio.",
+      "locator": "Abstract"
+    }
+  ],
+  "comparison": "Visual only, visual with vibration, audiovisual, and audiovisual with vibration",
+  "measure": "Simulator sickness questionnaire scores"
+}

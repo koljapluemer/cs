@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:19:26.887Z",
+  "predicate": "supports",
+  "subject": "finding/kourtesis-2023-music-rides",
+  "object": "claim/music-reduces-vr-cybersickness",
+  "reason": "The comparison changes the music during the ride and measures nausea and overall symptoms immediately afterward.",
+  "strength": "moderate"
+}

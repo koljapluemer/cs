@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:19:26.887Z",
+  "label": "Kourtesis et al. (2023) · joyful and calming music during virtual rides",
+  "title": "Cybersickness, Cognition, & Motor Skills: The Effects of Music, Gender, and Gaming Experience",
+  "doi": "10.1109/tvcg.2023.3247062",
+  "url": "https://doi.org/10.1109/tvcg.2023.3247062",
+  "year": 2023,
+  "venue": "venue/ieee-transactions-on-visualization-and-computer-graphics",
+  "authors": [
+    {
+      "person": "person/panagiotis-kourtesis",
+      "org": "not reported"
+    },
+    {
+      "person": "person/rayaan-amir",
+      "org": "not reported"
+    },
+    {
+      "person": "person/josie-linnell",
+      "org": "not reported"
+    },
+    {
+      "person": "person/ferran-argelaguet",
+      "org": "not reported"
+    },
+    {
+      "person": "person/sarah-e-macpherson",
+      "org": "not reported"
+    }
+  ],
+  "funding": "not reported",
+  "foundVia": "Targeted review citations and supplementary web discovery"
+}

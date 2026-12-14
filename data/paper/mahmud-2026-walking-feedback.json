@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:19:26.887Z",
+  "label": "Mahmud et al. (2026) · combinations of audio, vibration and visual feedback for headset VR walking",
+  "title": "Multimodal Feedback to Make Real Walking in Virtual Reality More Accessible for People with and without Mobility Impairments",
+  "doi": "10.1109/tvcg.2026.3680584",
+  "url": "https://doi.org/10.1109/tvcg.2026.3680584",
+  "year": 2026,
+  "venue": "venue/ieee-transactions-on-visualization-and-computer-graphics",
+  "authors": [
+    {
+      "person": "person/m-rasel-mahmud",
+      "org": "not reported"
+    },
+    {
+      "person": "person/nafisa-anjum",
+      "org": "not reported"
+    },
+    {
+      "person": "person/alberto-cordova",
+      "org": "not reported"
+    },
+    {
+      "person": "person/john-quarles",
+      "org": "not reported"
+    }
+  ],
+  "funding": "not reported",
+  "foundVia": "Europe PMC title and abstract search"
+}

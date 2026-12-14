@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:19:26.887Z",
+  "label": "Personalized music, game music and sound effects alone produced no significant cybersickness difference in a VR strategy game with 21 participants",
+  "paper": "paper/caserman-2023-personalized-music",
+  "study": "caserman-2023-personalized-music",
+  "readFrom": "full text",
+  "kind": "comparison",
+  "n": 21,
+  "design": "Randomized-order within-participant comparison",
+  "exposure": "not reported",
+  "headset": "not reported",
+  "task": "VR strategy game",
+  "result": "Overall scores were generally low with sound effects alone and personalized music and slightly higher with game music. The three-condition test yielded p = 0.13.",
+  "evidence": [
+    {
+      "source": "paper/caserman-2023-personalized-music",
+      "quote": "There are no significant differences among the three conditions",
+      "locator": "Results, Cybersickness and Table 2"
+    }
+  ],
+  "comparison": "Sound effects alone, original game music, and participant-selected music",
+  "measure": "Virtual Reality Sickness Questionnaire"
+}

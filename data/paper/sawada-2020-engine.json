@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:19:26.887Z",
+  "label": "Sawada et al. (2020) · synchronized engine sound and vibration during virtual motorcycling",
+  "title": "Effects of synchronised engine sound and vibration presentation on visually induced motion sickness",
+  "doi": "10.1038/s41598-020-64302-y",
+  "url": "https://doi.org/10.1038/s41598-020-64302-y",
+  "year": 2020,
+  "venue": "not reported",
+  "authors": [
+    {
+      "person": "person/yuki-sawada",
+      "org": "not reported"
+    },
+    {
+      "person": "person/yoshihiro-itaguchi",
+      "org": "not reported"
+    },
+    {
+      "person": "person/masami-hayashi",
+      "org": "not reported"
+    },
+    {
+      "person": "person/kosuke-aigo",
+      "org": "not reported"
+    },
+    {
+      "person": "person/takuya-miyagi",
+      "org": "not reported"
+    },
+    {
+      "person": "person/masayuki-miki",
+      "org": "not reported"
+    },
+    {
+      "person": "person/tetsuya-kimura",
+      "org": "not reported"
+    },
+    {
+      "person": "person/makoto-miyazaki",
+      "org": "not reported"
+    }
+  ],
+  "funding": "not reported",
+  "foundVia": "Europe PMC title and abstract search"
+}

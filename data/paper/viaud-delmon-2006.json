@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:19:26.887Z",
+  "label": "Viaud-Delmon et al. (2006) · adding tracked spatial audio during VR town navigation in agoraphobia",
+  "title": "High sensitivity to multisensory conflicts in agoraphobia exhibited by virtual reality",
+  "doi": "10.1016/j.eurpsy.2004.10.004",
+  "url": "https://doi.org/10.1016/j.eurpsy.2004.10.004",
+  "year": 2006,
+  "venue": "not reported",
+  "authors": [
+    {
+      "person": "person/isabelle-viaud-delmon",
+      "org": "not reported"
+    },
+    {
+      "person": "person/olivier-warusfel",
+      "org": "not reported"
+    },
+    {
+      "person": "person/angeline-seguelas",
+      "org": "not reported"
+    },
+    {
+      "person": "person/emmanuel-rio",
+      "org": "not reported"
+    },
+    {
+      "person": "person/roland-jouvent",
+      "org": "not reported"
+    }
+  ],
+  "funding": "not reported",
+  "foundVia": "Europe PMC title and abstract search"
+}

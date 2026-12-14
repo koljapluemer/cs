@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:19:26.887Z",
+  "label": "Brief auditory distractors lowered reported cybersickness during active VR exploration compared with no distractors",
+  "paper": "paper/venkatakrishnan-2024-distraction",
+  "study": "venkatakrishnan-2024-distraction",
+  "readFrom": "abstract",
+  "kind": "comparison",
+  "n": "not reported",
+  "design": "Between-participant comparison with auditory and visual distractor schedules matched in pairs",
+  "exposure": "Distractors lasted 5–12 seconds each",
+  "headset": "not reported",
+  "task": "Active VR exploration",
+  "result": "Auditory, visual and cognitive distraction groups each reported lower sickness than the group without distractors. The abstract does not give the auditory-only effect size.",
+  "evidence": [
+    {
+      "source": "paper/venkatakrishnan-2024-distraction",
+      "quote": "reported sickness levels were lower in all three distraction groups in comparison to the control group",
+      "locator": "Abstract"
+    }
+  ],
+  "comparison": "Intermittent auditory distractors versus no distractors, alongside visual and cognitive groups",
+  "measure": "Self-reported cybersickness"
+}

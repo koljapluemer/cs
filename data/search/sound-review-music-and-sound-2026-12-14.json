@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:19:26.887Z",
+  "about": "question/sound-for-cybersickness",
+  "lookedFor": "anything",
+  "where": [
+    "CyPVICS framework relaxing-music subsection and headset susceptibility review §4.6.3"
+  ],
+  "query": "Take the primary citations for the relaxing-music and sound-on/off comparisons in CyPVICS: A framework to prevent or minimise cybersickness in immersive virtual clinical simulation (Relaxing music) and A review of cybersickness in head-mounted displays: raising attention to individual susceptibility (§4.6.3).",
+  "repeatable": true,
+  "results": 2,
+  "screened": 2,
+  "added": [
+    "paper/widyanti-hafizhah-2022"
+  ],
+  "leftOut": [
+    {
+      "work": "10.1016/j.apergo.2013.07.009",
+      "title": "Pleasant music as a countermeasure against visually induced motion sickness",
+      "reason": "Full-text Methods describe a large projection screen, outside the headset eligibility criterion."
+    }
+  ],
+  "note": "A targeted backward-citation batch with two explicitly defined source passages. Sources are https://pmc.ncbi.nlm.nih.gov/articles/PMC11044044/ and https://doi.org/10.1007/s10055-022-00638-2."
+}

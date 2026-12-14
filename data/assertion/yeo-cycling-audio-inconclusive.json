@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:19:26.887Z",
+  "predicate": "inconclusive-on",
+  "subject": "finding/yeo-2022-sensory-sickness",
+  "object": "claim/motion-sound-and-physical-cues-reduce-vr-cybersickness",
+  "reason": "The confirmed significant contrast changes both physical cycling and audio. It does not isolate the addition of audio while cycling."
+}

@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:19:26.887Z",
+  "label": "Adding head-tracked spatial scene audio can reduce cybersickness during headset VR navigation compared with the same scene presented silently.",
+  "note": "A controlled comparison with higher symptoms on adding spatial audio counts against using that rendering in the tested setting.",
+  "origin": "worded by us"
+}

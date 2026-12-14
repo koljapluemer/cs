@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:19:26.887Z",
+  "predicate": "inconclusive-on",
+  "subject": "finding/caserman-2023-personalized-music-sickness",
+  "object": "claim/music-reduces-vr-cybersickness",
+  "reason": "The score was generally low and the omnibus comparison does not establish equivalent cybersickness with and without music."
+}

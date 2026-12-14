@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:19:26.887Z",
+  "predicate": "check",
+  "subject": "paper/kourtesis-2023-music",
+  "check": "free-of-carryover",
+  "answer": "no",
+  "reason": "The three rides took place within one session with assessments between rides. Counterbalancing balances order but the procedure does not establish that symptoms reset before the next ride.",
+  "evidence": [
+    {
+      "source": "paper/kourtesis-2023-music",
+      "quote": "Baseline Assessment-Ride1-Assessment1-Ride2-Assessment2-Ride3-Assessment3",
+      "locator": "§4.4 Procedure"
+    }
+  ]
+}

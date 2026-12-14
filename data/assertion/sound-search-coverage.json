@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:19:26.887Z",
+  "predicate": "open-check",
+  "subject": "question/sound-for-cybersickness",
+  "label": "Engineering index coverage for sound and cybersickness in headset VR",
+  "reason": "Run and export dedicated IEEE Xplore and ACM Digital Library title, abstract and keyword queries and chase forward and backward citations from the retained comparisons. The database query missed known music, spatial-audio and anticipatory-cue reports, so additional eligible studies could change which audio designs appear effective."
+}

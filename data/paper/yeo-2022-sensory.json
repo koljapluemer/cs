@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:19:26.887Z",
+  "label": "Yeo et al. (2022) · synchronized sound and motion during virtual cycling",
+  "title": "EEG-based analysis of various sensory stimulation effects to reduce visually induced motion sickness in virtual reality",
+  "doi": "10.1038/s41598-022-21307-z",
+  "url": "https://doi.org/10.1038/s41598-022-21307-z",
+  "year": 2022,
+  "venue": "not reported",
+  "authors": [
+    {
+      "person": "person/sang-seok-yeo",
+      "org": "not reported"
+    },
+    {
+      "person": "person/jung-won-kwon",
+      "org": "not reported"
+    },
+    {
+      "person": "person/seo-yoon-park",
+      "org": "not reported"
+    }
+  ],
+  "funding": "not reported",
+  "foundVia": "Europe PMC title and abstract search"
+}

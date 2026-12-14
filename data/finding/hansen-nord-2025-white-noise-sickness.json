@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:19:26.887Z",
+  "label": "The headset VR rotation pilot did not establish that monophonic white noise reduced cybersickness",
+  "paper": "paper/hansen-nord-2025-sound",
+  "study": "hansen-nord-2025-sound",
+  "readFrom": "full text",
+  "kind": "comparison",
+  "n": 15,
+  "design": "Within-participant comparison in the audio arm",
+  "exposure": "not reported",
+  "headset": "Meta Quest Pro",
+  "task": "Simulated rotation",
+  "result": "The paper did not validate the white-noise mitigation. Fifteen participants were assigned a sound comparison and 15 a separate visual-guide comparison.",
+  "evidence": [
+    {
+      "source": "paper/hansen-nord-2025-sound",
+      "quote": "we could not validate whether the audio effects have a mitigating effect",
+      "locator": "§5 Discussion"
+    }
+  ],
+  "comparison": "Monophonic white noise versus no mitigation",
+  "measure": "Motion Sickness Severity Scale"
+}

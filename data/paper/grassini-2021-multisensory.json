@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:19:26.887Z",
+  "label": "Grassini et al. (2021) · sound and seat vibration during a headset VR roller coaster",
+  "title": "Evaluating the effect of multi-sensory stimulations on simulator sickness and sense of presence during HMD-mediated VR experience",
+  "doi": "10.1080/00140139.2021.1941279",
+  "url": "https://doi.org/10.1080/00140139.2021.1941279",
+  "year": 2021,
+  "venue": "not reported",
+  "authors": [
+    {
+      "person": "person/simone-grassini",
+      "org": "not reported"
+    },
+    {
+      "person": "person/karin-laumann",
+      "org": "not reported"
+    },
+    {
+      "person": "person/virginia-de-martin-topranin",
+      "org": "not reported"
+    },
+    {
+      "person": "person/sebastian-thorp",
+      "org": "not reported"
+    }
+  ],
+  "funding": "not reported",
+  "foundVia": "Europe PMC title and abstract search"
+}

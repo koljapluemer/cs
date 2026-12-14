@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:19:26.887Z",
+  "predicate": "supports",
+  "subject": "finding/sawada-2020-engine-sickness",
+  "object": "claim/motion-sound-and-physical-cues-reduce-vr-cybersickness",
+  "reason": "The combined condition is compared directly with motorcycle vibration alone. The comparison measures the contribution of audio in the presence of that physical cue.",
+  "strength": "moderate"
+}

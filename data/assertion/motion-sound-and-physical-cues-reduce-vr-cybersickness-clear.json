@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:19:26.887Z",
+  "predicate": "check",
+  "subject": "claim/motion-sound-and-physical-cues-reduce-vr-cybersickness",
+  "check": "clear",
+  "answer": "yes",
+  "reason": "The claim specifies the use of sound with physical motion or vibration, the headset VR context, a comparison and the direction of the sickness result."
+}

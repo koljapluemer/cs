@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:19:26.887Z",
+  "label": "Widyanti and Hafizhah (2022) · game sound on versus off in VR",
+  "title": "The influence of personality, sound, and content difficulty on virtual reality sickness",
+  "doi": "10.1007/s10055-021-00525-2",
+  "url": "https://doi.org/10.1007/s10055-021-00525-2",
+  "year": 2022,
+  "venue": "venue/virtual-reality",
+  "authors": [
+    {
+      "person": "person/ari-widyanti",
+      "org": "not reported"
+    },
+    {
+      "person": "person/hana-nadhilah-hafizhah",
+      "org": "not reported"
+    }
+  ],
+  "funding": "not reported",
+  "foundVia": "Targeted web search for null or adverse auditory comparisons"
+}

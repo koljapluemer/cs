@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:19:26.887Z",
+  "label": "Cycling with scene sound lowered cybersickness relative to watching silently while seated in a five-minute headset VR bicycle simulation",
+  "paper": "paper/yeo-2022-sensory",
+  "study": "yeo-2022-sensory",
+  "readFrom": "full text",
+  "kind": "comparison",
+  "n": 25,
+  "design": "Randomized-order within-participant comparison, with ten minutes between tasks",
+  "exposure": "5 minutes",
+  "headset": "not reported",
+  "task": "Simulated cycling",
+  "result": "The detailed Results section reports a significant reduction with cycling plus scene sound versus seated viewing without sound on both scales. For the Simulator Sickness Questionnaire, means were 27.68 versus 39.49. For the Fast Motion Sickness Scale, means were 2.16 versus 3.51. The abstract claims superiority over each single-cue condition, but the Results section does not report those pairwise tests as significant.",
+  "evidence": [
+    {
+      "source": "paper/yeo-2022-sensory",
+      "quote": "a statistically significant decrease in the virtual reality with sound and riding a bicycle task compared to the VR task",
+      "locator": "Results, Table 1 and Fig. 1"
+    }
+  ],
+  "comparison": "Seated silent viewing, seated viewing with sound, stationary cycling in silence, and stationary cycling with sound",
+  "measure": "Fast Motion Sickness Scale and Simulator Sickness Questionnaire"
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:19:26.887Z",
+  "label": "Higher perceived audio quality was associated with less cybersickness in a VR maritime scene with anticipatory audio",
+  "paper": "paper/damastuti-2026-anticipatory-audio",
+  "study": "damastuti-2026-anticipatory-audio",
+  "readFrom": "abstract",
+  "kind": "association",
+  "n": 105,
+  "design": "Cross-sectional association with no control configuration",
+  "exposure": "not reported",
+  "headset": "not reported",
+  "task": "VR maritime scene",
+  "result": "Everyone received the same anticipatory audio. The association weakened to marginal significance after adjustment for session duration and cognitive load.",
+  "evidence": [
+    {
+      "source": "paper/damastuti-2026-anticipatory-audio",
+      "quote": "Participants who perceived higher audio quality reported less motion sickness",
+      "locator": "Abstract"
+    }
+  ]
+}
