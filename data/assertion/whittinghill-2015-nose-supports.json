@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T15:12:18Z",
+  "run": "2026-12-14-evidence-from-interpretations",
+  "predicate": "supports",
+  "subject": "finding/whittinghill-2015-nose",
+  "object": "claim/nose-reduces-sickness-v2",
+  "reason": "Lasting longer before cybersickness starts suggests that the virtual nose helped. Only a one-sentence description by Yip et al. (2024) was available, without numbers."
+}

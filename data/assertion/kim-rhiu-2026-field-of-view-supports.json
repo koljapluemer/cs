@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T15:12:18Z",
+  "run": "2026-12-14-evidence-from-interpretations",
+  "predicate": "supports",
+  "subject": "finding/kim-rhiu-2026-field-of-view",
+  "object": "claim/motion-vignette-reduces-sickness",
+  "reason": "The pooled effect of field-of-view restriction in Kim and Rhiu (2026) points to less cybersickness. The abstract calls the analysis exploratory and gives no confidence interval."
+}

@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T15:12:18Z",
+  "run": "2026-12-14-evidence-from-interpretations",
+  "predicate": "supports",
+  "subject": "finding/kelly-2026-transfer-fms-v2",
+  "object": "claim/cybersickness-measures-can-disagree",
+  "reason": "Kelly et al. (2026) compared the same groups with two measures. Final ratings on the Fast Motion Sickness Scale (FMS) were lower after practice with either of two VR games, but Simulator Sickness Questionnaire (SSQ) totals after only one of them."
+}

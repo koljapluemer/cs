@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T15:12:18Z",
+  "run": "2026-12-14-evidence-from-interpretations",
+  "predicate": "caveat",
+  "subject": "finding/kim-rhiu-2026-field-of-view",
+  "reason": "This meta-analysis pools six earlier studies of narrowing the field of view in VR. Its abstract doesn’t name them, so some may also be recorded here individually. Until someone compares them, don’t count it as independent evidence."
+}

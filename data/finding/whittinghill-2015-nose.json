@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T15:12:18Z",
+  "run": "2026-12-14-evidence-from-interpretations",
+  "label": "With a virtual nose, people lasted longer in VR before reporting cybersickness, according to an unpublished study",
+  "paper": "paper/whittinghill-2015",
+  "study": "whittinghill-2015",
+  "readFrom": "another paper",
+  "comparison": "Virtual nose vs no nose",
+  "measure": "Time in VR until reporting cybersickness",
+  "n": "not reported",
+  "design": "not reported",
+  "exposure": "not reported",
+  "headset": "not reported",
+  "task": "not reported",
+  "result": "People could endure VR for longer before reporting cybersickness when a virtual nose was shown, as described by Yip et al. (2024), who give no numbers.",
+  "evidence": [
+    {
+      "source": "paper/yip-2024-v2",
+      "quote": "They found that adding a virtual nose allowed subjects to endure VR experiences longer before reporting cybersickness.",
+      "locator": "Introduction"
+    }
+  ]
+}

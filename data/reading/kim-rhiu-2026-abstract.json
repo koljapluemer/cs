@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T15:12:18Z",
+  "run": "2026-12-14-evidence-from-interpretations",
+  "paper": "paper/kim-rhiu-2026-v2",
+  "level": "abstract",
+  "copy": "index",
+  "version": "published",
+  "url": "https://openalex.org/W7225785916",
+  "note": "The abstract as indexed by OpenAlex."
+}

@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T15:12:18Z",
+  "run": "2026-12-14-evidence-from-interpretations",
+  "predicate": "supports",
+  "subject": "finding/nie-2025-rest-frame-discomfort-v2",
+  "object": "claim/cybersickness-measures-can-disagree",
+  "reason": "Nie et al. (2025) compared the same groups with two measures. Discomfort ratings during VR were significantly lower with a stable peripheral view, but scores on the Simulator Sickness Questionnaire (SSQ) afterwards didn’t differ significantly."
+}

@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T15:12:18Z",
+  "run": "2026-12-14-evidence-from-interpretations",
+  "paper": "paper/whittinghill-2015",
+  "status": "not found",
+  "abstract": "none found",
+  "url": "https://www.gdcvault.com/play/1022287/Technical-Artist-Bootcamp-Nasum-Virtualis",
+  "note": "It was a conference talk, and no written report turned up in OpenAlex or on GDC Vault. The link leads to the session’s page on GDC Vault. I didn’t check whether the recording can be played for free."
+}

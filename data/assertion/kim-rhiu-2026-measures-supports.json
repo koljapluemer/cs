@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T15:12:18Z",
+  "run": "2026-12-14-evidence-from-interpretations",
+  "predicate": "supports",
+  "subject": "finding/kim-rhiu-2026-measures",
+  "object": "claim/cybersickness-measures-can-disagree",
+  "reason": "In these five studies, whether a technique seemed to work depended on which of the two questionnaires was used."
+}

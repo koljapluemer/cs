@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T15:12:18Z",
+  "run": "2026-12-14-evidence-from-interpretations",
+  "predicate": "caveat",
+  "subject": "paper/kim-rhiu-2026-v2",
+  "reason": "Kim and Rhiu (2026) rate none of the 59 studies in their review of cybersickness reduction in VR as having a low overall risk of bias. Their pooled results inherit those weaknesses."
+}

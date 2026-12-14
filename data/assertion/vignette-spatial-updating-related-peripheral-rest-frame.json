@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T15:12:18Z",
+  "run": "2026-12-14-evidence-from-interpretations",
+  "predicate": "related-question",
+  "subject": "question/vignette-spatial-updating-v2",
+  "object": "question/peripheral-rest-frame",
+  "reason": "Both are about keeping the peripheral view stable during joystick movement in VR. One asks whether that reduces cybersickness, the other what it costs in keeping track of one’s position."
+}

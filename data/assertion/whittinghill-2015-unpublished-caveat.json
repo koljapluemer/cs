@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T15:12:18Z",
+  "run": "2026-12-14-evidence-from-interpretations",
+  "predicate": "caveat",
+  "subject": "paper/whittinghill-2015",
+  "reason": "Yip et al. (2024) describe this 2015 study of a virtual nose as unpublished. Without a written report, its methods and numbers can’t be checked."
+}

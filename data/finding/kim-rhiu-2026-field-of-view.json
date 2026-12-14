@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T15:12:18Z",
+  "run": "2026-12-14-evidence-from-interpretations",
+  "label": "Across six studies, narrowing the field of view in headset VR reduced cybersickness on average (g = 0.48)",
+  "paper": "paper/kim-rhiu-2026-v2",
+  "study": "kim-rhiu-2026",
+  "readFrom": "abstract",
+  "n": "not reported",
+  "exposure": "not reported",
+  "headset": "not reported",
+  "comparison": "Field-of-view restriction vs control",
+  "measure": "Standardized cybersickness outcomes, pooled",
+  "design": "Exploratory random-effects meta-analysis of 6 studies within a systematic review of 59",
+  "task": "not reported",
+  "result": "Pooled effect g = 0.48 from six studies. The abstract gives no confidence interval.",
+  "evidence": [
+    {
+      "source": "paper/kim-rhiu-2026-v2",
+      "quote": "Exploratory random-effects analyses yielded pooled effects for field-of-view restriction (k = 6, g = 0.48)",
+      "locator": "Abstract"
+    }
+  ]
+}

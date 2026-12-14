@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T15:12:18Z",
+  "run": "2026-12-14-evidence-from-interpretations",
+  "label": "Whittinghill et al. (2015) · Unpublished study of a virtual nose against cybersickness",
+  "title": "Nasum virtualis: A simple technique for reducing simulator sickness in head mounted VR",
+  "doi": "not reported",
+  "url": "https://www.gdcvault.com/play/1022287/Technical-Artist-Bootcamp-Nasum-Virtualis",
+  "year": 2015,
+  "venue": "not reported",
+  "authors": [
+    {
+      "person": "person/d-m-whittinghill",
+      "org": "not reported"
+    },
+    {
+      "person": "person/b-ziegler",
+      "org": "not reported"
+    },
+    {
+      "person": "person/j-moore",
+      "org": "not reported"
+    },
+    {
+      "person": "person/t-case",
+      "org": "not reported"
+    }
+  ],
+  "funding": "not reported",
+  "preregistered": "not reported",
+  "foundVia": "Cited by Yip et al. (2024), who list it as a session at the Game Developers Conference in San Francisco and call it unpublished."
+}
