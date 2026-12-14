@@ -1,6 +1,6 @@
-import { Background, BaseEdge, Controls, EdgeLabelRenderer, getBezierPath, Handle, Position, ReactFlow, ReactFlowProvider, type Edge, type EdgeProps, type NodeProps } from '@xyflow/react'
+import { Background, BaseEdge, Controls, EdgeLabelRenderer, getBezierPath, Handle, MarkerType, Position, ReactFlow, ReactFlowProvider, type Edge, type EdgeProps, type NodeProps } from '@xyflow/react'
 import { ArrowLeft, ExternalLink, Eye, EyeOff, Info, Maximize2, RotateCcw } from 'lucide-react'
-import { createContext, useContext, useMemo, useRef } from 'react'
+import { createContext, useContext, useMemo, useRef, useState } from 'react'
 import { BendingEdge } from './BendingEdge.tsx'
 import { ActionRow, Pills, TOUCH, ZoomForStyles, type Action, type Pill } from './CardActions.tsx'
 import { build, claimsShowing, commentsOf, layout, questionsOn, scope, STANCES, studiesUnder, type GraphNode, type Layers } from './graph.ts'
@@ -12,7 +12,7 @@ import { NOT_REPORTED, predicates, type RecordOf } from './model.ts'
 import { Details } from './Details.tsx'
 import { DetailsPopup } from './DetailsPopup.tsx'
 import { countStudies } from './QuestionDetails.tsx'
-import { labelOf, newest, paperUrl, plural, readOf, records } from './store.ts'
+import { citations, labelOf, newest, paperUrl, plural, readOf, records, sameAuthors } from './store.ts'
 import { Legend, StudyDots } from './StudyDots.tsx'
 import { go, hashFor, type Url } from './url.ts'
 import { useLayout } from './useLayout.ts'
@@ -23,7 +23,7 @@ const CardContext = createContext<Actions>({ fold: () => {}, select: () => {}, l
 const FIELD_OF: Partial<Record<string, Field>> = { paper: 'paper', org: 'org', venue: 'venue' }
 
 function Card({ data, selected }: NodeProps<GraphNode>) {
-  const { record: r, off, flagCount, caveatCount, commentsOpen, claim, question } = data
+  const { record: r, off, flagCount, caveatCount, commentsOpen, claim, question, sameAuthors: shared, linked } = data
   const { fold, select, lens, toggle, allFlags } = useContext(CardContext)
   const kind = r.type === 'assertion' ? r.predicate : r.type
   const actions: Action[] = [{ label: 'Details', icon: Info, pressed: selected, onClick: () => select(selected ? undefined : r.id) }]
@@ -60,6 +60,7 @@ function Card({ data, selected }: NodeProps<GraphNode>) {
       {caveatCount > 0 && <span className="remark"><Icon of="caveat" /> {plural(caveatCount, 'caveat')}</span>}
       {off && <span className="remark"><Icon of="left-out" /> Left out</span>}
       <Handle type="source" position={Position.Right} isConnectable={false} />
+      {shared && <span className="same-authors" title={shared.join(', ')}><Icon of="person" /> {plural(shared.length, 'shared author')}</span>}
       <ActionRow actions={actions} />
       <Pills pills={pills} />
     </div>
@@ -88,7 +89,7 @@ function StanceEdge({ id, data, ...e }: EdgeProps<Edge<{ kind: string; off: bool
   )
 }
 
-const edgeTypes = { stance: StanceEdge, question: BendingEdge }
+const edgeTypes = { stance: StanceEdge, question: BendingEdge, cites: BendingEdge }
 const nodeTypes = Object.fromEntries(['question', 'claim', 'finding', 'paper', 'org', 'venue', 'assertion'].map((t) => [t, Card]))
 
 // A broad question has so many connected ones that fitting them all would make everything unreadable.
@@ -97,8 +98,20 @@ const isFolded = (n: GraphNode) => !!n.data.question && !n.data.question.open
 function Graph({ question, lens, layers, open, selected }: { question: string; lens: Rule[]; layers: Layers; open: ReadonlySet<string>; selected?: string }) {
   const graph = useMemo(() => build(question, lens, layers, open), [question, lens, layers, open])
   const { place, placed, onNodesChange } = useLayout(graph, layout, open, isFolded)
-  const nodes = graph.nodes.map((n) => ({ ...place(n), selected: n.id === selected }))
-  const edges = graph.edges.filter(placed)
+  // Links between papers would tangle the graph, so they only show for one paper at a time.
+  const [hovered, setHovered] = useState<string>()
+  const paper = hovered ?? selected
+  const links: Edge[] = citations
+    .filter((c) => c.citing === paper || c.cited === paper)
+    .map((c) => ({ id: `cites:${c.citing}:${c.cited}`, source: c.citing, target: c.cited, type: 'cites', className: 'cites', data: { side: 'right' }, markerEnd: { type: MarkerType.ArrowClosed, color: 'var(--text)', width: 16, height: 16 } }))
+    .filter(placed)
+  const authors = new Map((paper ? sameAuthors(paper) : []).map((s) => [s.paper, s.names]))
+  const nodes = graph.nodes.map((n) => ({
+    ...place(n),
+    data: { ...n.data, sameAuthors: authors.get(n.id), linked: links.some((l) => n.id !== paper && (l.source === n.id || l.target === n.id)) },
+    selected: n.id === selected,
+  }))
+  const edges = [...graph.edges.filter(placed), ...links]
 
   return (
     <ReactFlow
@@ -107,6 +120,8 @@ function Graph({ question, lens, layers, open, selected }: { question: string; l
       nodeTypes={nodeTypes}
       edgeTypes={edgeTypes}
       onNodesChange={onNodesChange}
+      onNodeMouseEnter={(_, n) => n.type === 'paper' && setHovered(n.id)}
+      onNodeMouseLeave={() => setHovered(undefined)}
       nodesDraggable={false}
       nodesConnectable={false}
       nodesFocusable={TOUCH}

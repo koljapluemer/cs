@@ -1,4 +1,4 @@
-import { currentRecords, latestAccess, newestVersion, NOT_REPORTED, parseRecord, readLevel, type AnyRecord, type RecordOf, type RecordType } from './model.ts'
+import { authorsOf, currentRecords, latestAccess, newestVersion, NOT_REPORTED, parseRecord, readLevel, type AnyRecord, type RecordOf, type RecordType } from './model.ts'
 
 const files = import.meta.glob('../data/**/*.json', { eager: true, import: 'default' })
 const all = Object.entries(files).map(([path, json]) => parseRecord(path.replace('../data/', '').replace(/\.json$/, ''), json))
@@ -32,3 +32,23 @@ export function labelOf(id: string): string {
 export const paperUrl = (p: RecordOf<'paper'>) => (p.doi === NOT_REPORTED ? p.url : `https://doi.org/${p.doi}`)
 
 export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
+
+const lists = new Map(ofType('references').map((r) => [r.paper, r]))
+export const referencesOf = (paperId: string) => lists.get(paperId)
+
+const papers = ofType('paper')
+const byWork = new Map(papers.flatMap((p) => [[p.id, p.id], ...(p.doi === NOT_REPORTED ? [] : [[p.doi.toLowerCase(), p.id]])] as [string, string][]))
+/** Citations between papers we have. Public lists have gaps, so there may be more. */
+export const citations = ofType('references').flatMap((r) =>
+  [...new Set(r.cites.flatMap((work) => byWork.get(work) ?? []))].filter((cited) => cited !== r.paper).map((cited) => ({ citing: r.paper, cited })),
+)
+
+/** Other papers by at least one of the same people, with their names. */
+export function sameAuthors(paperId: string): { paper: string; names: string[] }[] {
+  const paper = get('paper', paperId)
+  const own = new Set(paper ? authorsOf(paper).map((a) => a.person) : [])
+  return papers.flatMap((p) => {
+    const names = authorsOf(p).filter((a) => own.has(a.person)).map((a) => labelOf(a.person))
+    return p.id !== paperId && names.length ? [{ paper: p.id, names }] : []
+  })
+}

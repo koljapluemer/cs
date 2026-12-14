@@ -88,6 +88,7 @@ export function Legend({ grouped = false }: { grouped?: boolean }) {
         <p>Each dot is one study.</p>
         <ul>{LEGEND.map(([look, text]) => <li key={text}><Dot look={{ stance: 'supports', readInFull: true, flags: 0, counted: true, ...look }} /> {text}</li>)}</ul>
         <p className="quiet">No flag can also mean that nobody has looked closely yet.{grouped && ' Each group of dots is about one claim; hover to see which. The broadest questions only show a count.'}</p>
+        {!grouped && <p className="quiet">Point at a paper to see its links to the others. Arrows lead to the papers it cites. Public reference lists have gaps, so there may be more.</p>}
         {grouped && <p className="quiet">Bigger cards have more studies, counting those under more specific questions. More studies doesn’t mean a clearer answer.</p>}
       </div>
     </>

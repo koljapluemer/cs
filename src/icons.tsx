@@ -1,6 +1,6 @@
 // One icon per record type and per predicate, the same everywhere.
 import {
-  ArrowDown, ArrowLeftRight, ArrowUp, Lock, LockOpen, SearchX,
+  ArrowDown, ArrowDownLeft, ArrowLeftRight, ArrowUp, ArrowUpRight, Lock, LockOpen, SearchX,
   CircleDashed, CircleMinus, CirclePlus, CircleQuestionMark, Contrast, EyeOff, FileText, Flag, FlaskConical, Landmark,
   Library, Lightbulb, MessageCircleCheck, MessageCircleX, MessageSquareText, Star, Swords, TriangleAlert, User, Bot, type LucideIcon,
 } from 'lucide-react'
@@ -31,6 +31,9 @@ const ICONS: Record<string, LucideIcon> = {
   Broader: ArrowUp,
   'More specific': ArrowDown,
   Related: ArrowLeftRight,
+  // Citations between papers
+  cites: ArrowUpRight,
+  'cited-by': ArrowDownLeft,
   // Access to a paper
   open: LockOpen,
   'free copy': LockOpen,

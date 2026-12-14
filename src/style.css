@@ -145,6 +145,7 @@ legend { float: left; color: var(--quiet); }
 .rows .quiet { font-size: 0.85rem; }
 .notice { display: flex; gap: 0.5rem; padding: 0.5rem 0.7rem; background: var(--bg); border-radius: var(--radius-field); font-weight: 600; }
 .notice .icon { margin-top: 0.15em; }
+.small { font-size: 0.85rem; }
 .byline { margin-bottom: 0; color: var(--quiet); font-size: 0.85rem; }
 dl { margin: 0.8rem 0; }
 dl div { display: grid; grid-template-columns: 7rem 1fr; padding: 0.3rem 0; }
@@ -223,6 +224,7 @@ blockquote footer { color: var(--quiet); font-size: 0.85rem; margin-top: 0.2rem;
 .record.map-card .quiet, .record.map-card .key-mark { font-size: 15px; }
 .record.linked { border-color: var(--text); }
 
+.same-authors { position: absolute; left: 10px; bottom: 100%; translate: 0 50%; padding: 1px 8px; background: var(--text); color: var(--bg); border-radius: 10px; font-size: 12px; line-height: 1.4; white-space: nowrap; }
 .stance-badge { position: absolute; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--bg); font-size: 15px; pointer-events: all; cursor: pointer; }
 .stance-badge:hover { outline: 2px solid var(--quiet); }
 .stance-badge.selected { outline: 2px solid var(--text); }
@@ -233,6 +235,7 @@ blockquote footer { color: var(--quiet); font-size: 0.85rem; margin-top: 0.2rem;
 .react-flow__edge.inconclusive-on { --xy-edge-stroke: var(--quiet); --xy-edge-stroke-width: 2; }
 .react-flow__edge.inconclusive-on path, .react-flow__edge.possible-explanation path, .react-flow__edge.disputed path { stroke-dasharray: 6 5; }
 .react-flow__edge.related { --xy-edge-stroke: var(--text); --xy-edge-stroke-width: 2; }
+.react-flow__edge.cites { --xy-edge-stroke: var(--text); --xy-edge-stroke-width: 1.5; pointer-events: none; }
 .react-flow__edge.contradicts { --xy-edge-stroke: var(--color-conflict); }
 .react-flow__edge.red-flag { --xy-edge-stroke: var(--color-flag); }
 .react-flow__edge.selected { --xy-edge-stroke-width: 5; }

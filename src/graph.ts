@@ -3,7 +3,7 @@ import type { Edge, Node } from '@xyflow/react'
 import ELK from 'elkjs/lib/elk.bundled.js'
 import { rulesAgainst, type Rule } from './lens.ts'
 import { authorsOf, NOT_REPORTED, type AnyRecord, type RecordOf } from './model.ts'
-import { about, assertions, get, records } from './store.ts'
+import { about, assertions, get, ofType, records } from './store.ts'
 
 export type Layers = { conflicts: boolean; flags: boolean; sources: boolean }
 export type Study = { study: string; stance: string; counted: boolean; readInFull: boolean; flags: number; papers: string[] }
@@ -11,7 +11,7 @@ export type ClaimData = { studies: Study[]; findings: number; conflicts: number;
 export type Relation = 'Broader' | 'More specific' | 'Related'
 /** Only on questions. `relation` is to the question that brought it in; the page's own question has none. */
 export type QuestionData = { open: boolean; claims: number; more: number; relation?: Relation }
-export type NodeData = { record: AnyRecord; column: number; off: boolean; question?: QuestionData; flagCount: number; caveatCount: number; commentsOpen: boolean; claim?: ClaimData }
+export type NodeData = { record: AnyRecord; column: number; off: boolean; question?: QuestionData; flagCount: number; caveatCount: number; commentsOpen: boolean; claim?: ClaimData; sameAuthors?: string[]; linked?: boolean }
 export type GraphNode = Node<NodeData>
 
 /** How `open` refers to a record's red flags and caveats, since a claim can also have findings to show. */
@@ -115,6 +115,14 @@ export function studiesOn(claimId: string, lens: Rule[]): Study[] {
 export function claimsShowing(questions: string | string[], ids: string[]): string[] {
   const { stances } = scope(questions)
   return [...new Set(stances.filter((a) => ids.includes(a.subject) || ids.includes(get('finding', a.subject)!.paper)).map((a) => a.object!))]
+}
+
+/** The questions a paper has evidence on, with the claims to unfold there. Broad questions repeat the claims of specific ones, so the most specific come first. */
+export function questionsWith(paperId: string) {
+  return ofType('question')
+    .map((question) => ({ question, claims: claimsShowing(question.id, [paperId]), breadth: narrower(question.id).length }))
+    .filter((q) => q.claims.length)
+    .sort((a, b) => a.breadth - b.breadth)
 }
 
 /** `open` holds what is unfolded: questions show their claims and connected questions, claims their findings. See also `commentsOf`. */

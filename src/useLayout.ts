@@ -1,7 +1,8 @@
-import { useReactFlow, useViewportStore, type Edge, type Node, type NodeChangeset } from '@xyflow/react'
+import { getViewportForBounds, useReactFlow, useViewportStore, type Edge, type Node, type NodeChangeset } from '@xyflow/react'
 import { useEffect, useRef, useState } from 'react'
 
 type Point = { x: number; y: number }
+type Range = [number, number]
 type Positions = Map<string, Point>
 type Layout<N> = (nodes: N[], edges: Edge[]) => Promise<Positions>
 
@@ -10,7 +11,7 @@ const MARGIN = 40
 const NOTHING: ReadonlySet<string> = new Set()
 
 /** How far to move the range so that it fits in the window, without pushing `keep` out of it. */
-function nudge(range: [number, number], keep: [number, number], size: number) {
+function nudge(range: Range, keep: Range, size: number) {
   const past = range[1] - (size - MARGIN)
   const short = MARGIN - range[0]
   if (past > 0) return -Math.min(past, Math.max(0, keep[0] - MARGIN))
@@ -26,7 +27,7 @@ function nudge(range: [number, number], keep: [number, number], size: number) {
 export function useLayout<N extends Node>(graph: { nodes: N[]; edges: Edge[] }, layout: Layout<N>, open: ReadonlySet<string> = NOTHING, aside?: (n: N) => boolean) {
   const [positions, setPositions] = useState<Positions>(new Map())
   const [sizes, setSizes] = useState(new Map<string, { width: number; height: number }>())
-  const { fitView, getViewport, setViewport } = useReactFlow<N>()
+  const { getViewport, setViewport } = useReactFlow<N>()
   const width = useViewportStore((s) => s.width)
   const height = useViewportStore((s) => s.height)
   const view = useRef({ width, height })
@@ -47,6 +48,15 @@ export function useLayout<N extends Node>(graph: { nodes: N[]; edges: Edge[] }, 
     setPositions(next)
   }
 
+  /** The space these cards take up together. */
+  const extent = (ids: string[], at: Positions): { x: Range; y: Range } => {
+    const boxes = ids.map((id) => ({ ...at.get(id)!, ...sizes.get(id)! }))
+    return {
+      x: [Math.min(...boxes.map((b) => b.x)), Math.max(...boxes.map((b) => b.x + b.width))],
+      y: [Math.min(...boxes.map((b) => b.y)), Math.max(...boxes.map((b) => b.y + b.height))],
+    }
+  }
+
   const arrive = (next: Positions) => {
     cancelAnimationFrame(frame.current)
     const shape = graph.nodes.map((n) => n.id).join('|')
@@ -58,7 +68,10 @@ export function useLayout<N extends Node>(graph: { nodes: N[]; edges: Edge[] }, 
     const held = shape === before.shape ? graph.nodes[0]?.id : toggled.length === 1 ? toggled[0].replace('about:', '') : undefined
     if (!held || !known(held)) {
       draw(next)
-      requestAnimationFrame(() => fitView({ padding: { x: '50px', y: '5%' }, maxZoom: 1.25, nodes: graph.nodes.filter((n) => !aside?.(n)).map(({ id }) => ({ id })) }))
+      // Worked out here, because the graph may not have moved its cards yet.
+      const { x, y } = extent(graph.nodes.filter((n) => !aside?.(n)).map((n) => n.id), next)
+      const bounds = { x: x[0], y: y[0], width: x[1] - x[0], height: y[1] - y[0] }
+      setViewport(getViewportForBounds(bounds, view.current.width, view.current.height, 0.15, 1.25, { left: '45px', right: '75px', y: '5%' }))
       return
     }
 
@@ -71,13 +84,9 @@ export function useLayout<N extends Node>(graph: { nodes: N[]; edges: Edge[] }, 
     const added = [...target].filter(([id]) => !from.has(id))
     if (added.length) {
       const { x, y, zoom } = getViewport()
-      const boxes = (ids: string[]) => ids.map((id) => ({ ...target.get(id)!, width: sizes.get(id)!.width, height: sizes.get(id)!.height }))
       const span = (ids: string[]) => {
-        const all = boxes(ids)
-        return {
-          x: [Math.min(...all.map((b) => b.x)) * zoom + x, Math.max(...all.map((b) => b.x + b.width)) * zoom + x] as [number, number],
-          y: [Math.min(...all.map((b) => b.y)) * zoom + y, Math.max(...all.map((b) => b.y + b.height)) * zoom + y] as [number, number],
-        }
+        const all = extent(ids, target)
+        return { x: all.x.map((v) => v * zoom + x) as Range, y: all.y.map((v) => v * zoom + y) as Range }
       }
       const [fresh, keep] = [span(added.map(([id]) => id)), span([held])]
       const move = { x: nudge(fresh.x, keep.x, view.current.width), y: nudge(fresh.y, keep.y, view.current.height) }

@@ -4,6 +4,7 @@ import { Footprint } from './Footprint.tsx'
 import { describe, encode, rulesAgainst, type Rule } from './lens.ts'
 import { Icon, Kind } from './icons.tsx'
 import { authorsOf, NOT_REPORTED, predicates, typeOf, type RecordOf } from './model.ts'
+import { PaperLinks } from './PaperLinks.tsx'
 import { QuestionDetails } from './QuestionDetails.tsx'
 import { about, accessOf, assertions, get, labelOf, ofType, paperUrl, readOf, records } from './store.ts'
 
@@ -90,6 +91,7 @@ export function Details({ id, select, lens, toggle, page }: Props) {
           <h3>Authors</h3>
           {r.authors === NOT_REPORTED && <p className="quiet">{NOT_REPORTED}</p>}
           <ul>{authorsOf(r).map((a) => <li key={a.person}>{link(a.person)}, {a.org === NOT_REPORTED ? 'institution not reported' : link(a.org)}</li>)}</ul>
+          <PaperLinks id={id} page={page} select={select} />
           {toggles({ field: 'paper', value: id }, ...(publisher ? [{ field: 'publisher', value: publisher } as const] : []))}
         </>
       )}
