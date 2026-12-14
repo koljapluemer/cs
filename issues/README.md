@@ -3,7 +3,8 @@
 One file per task, written on 2026-12-14 at the end of the session that removed the
 sidebar and added citations. Delete a file in the commit that finishes it.
 
-- [Red flags, caveats and open checks as one family](problem-nodes.md): start here, the next two build on it
+- [Evidence ratings: checks, searches and calculated ratings](evidence-ratings.md): start here, the full plan
+- [Red flags, caveats and open checks as one family](problem-nodes.md): replaced by the plan above, kept for its background
 - [Links between papers that need judgment](paper-links.md)
 - [Pooled results and reviews](pooled-results.md): stop counting evidence twice
 - [Paper pages](paper-pages.md)

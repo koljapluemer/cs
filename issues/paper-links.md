@@ -1,6 +1,7 @@
 # Links between papers that need judgment
 
 **Status:** direction agreed. Citations are done (`references` records). These aren't.
+Partly covered by [evidence-ratings.md](evidence-ratings.md), which comes first.
 
 ## Why
 

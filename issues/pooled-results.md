@@ -1,6 +1,7 @@
 # Pooled results and reviews
 
 **Status:** direction agreed, not started.
+Partly covered by [evidence-ratings.md](evidence-ratings.md), which comes first.
 
 ## Pooled results count as one study
 

@@ -1,8 +1,7 @@
 # Red flags, caveats and open checks as one family
 
-**Status:** the user raised the idea of a first-class node for open questions, caveats
-and problems that can be attached to any other node. The design below is a proposal.
-They haven't agreed to it, and want to look at it separately.
+**Status:** replaced by [evidence-ratings.md](evidence-ratings.md). Don't build the proposal below;
+it's only here for its background.
 
 ## Why
 
