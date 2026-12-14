@@ -10,6 +10,7 @@ Once per clone: `npm install` and `git config core.hooksPath .githooks`
 - `npm run validate`: check all data
 - `npm run build`: type-check and build
 - `npm run wanted`: papers whose full text nobody has read yet
+- `npm run often-cited`: works that many of our papers cite, but that we don't have
 - `npm run suggest-links`: similar questions that nobody has linked or ruled out yet
 
 ## Instructions
@@ -111,7 +112,7 @@ Before committing, read each new label with everything else covered up.
   the extracted text: `node tools/check-quotes.ts paper/ID text.txt`
 - Give findings from the same participants the same `study`.
 - Red flags are checkable facts about the work, not opinions about people.
-- Add a footprint, see below.
+- Add a footprint and the reference list, see below.
 - Don't commit papers, only DOIs, short quotes and footprints.
 
 ### Access
@@ -140,6 +141,19 @@ PDF at hand, a script makes it, so don't draw or edit one yourself:
   paper's own first page. Skip papers that are only available as a thesis chapter.
 - Leave out `--url` if the PDF was provided privately.
 - No PDF, no footprint. Don't go to any lengths for one.
+
+### Reference lists
+
+`references` holds what a paper cites, as DOIs, so that papers here can be linked to
+each other. A script imports it from Crossref and OpenAlex, so don't write or edit
+one yourself. Without paper IDs, it imports every list that is still missing:
+
+`node tools/references.ts --by agent/ID [paper/ID ...]`
+
+- A citation is a fact, not a judgment: it can agree, disagree or be in passing. If
+  one matters for the evidence, say why in an assertion.
+- Public lists have gaps. Never conclude from them that a paper doesn't cite another:
+  say that no citation was found.
 
 ### Papers we can't get
 

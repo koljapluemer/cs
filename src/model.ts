@@ -93,6 +93,14 @@ export const recordTypes = {
     page: z.int().positive(),
     rows: z.array(z.string().regex(/^[#.-]+$/).length(FOOTPRINT.columns)).length(FOOTPRINT.rows),
   }),
+  // What a paper cites, made by tools/references.ts. Public lists have gaps, so a missing work may still be cited.
+  references: z.strictObject({
+    ...base,
+    paper: id,
+    sources: z.array(z.enum(['Crossref', 'OpenAlex'])).min(1),
+    entries: z.int().positive(), // How long the paper's list is, including works that couldn't be identified
+    cites: z.array(z.string().regex(/^(10\.\S+|paper\/[a-z0-9.-]+)$/)).min(1), // DOIs, or our ID for a paper without one
+  }),
   finding: z.strictObject({
     ...entity,
     paper: id,
@@ -163,7 +171,8 @@ export function references(r: AnyRecord): string[] {
   const refs = [r.by, r.supersedes]
   if ('evidence' in r) refs.push(...(r.evidence ?? []).map((e) => e.source))
   if (r.type === 'assertion') refs.push(r.subject, r.object)
-  if (r.type === 'finding' || r.type === 'access' || r.type === 'reading' || r.type === 'footprint') refs.push(r.paper)
+  if (r.type === 'finding' || r.type === 'access' || r.type === 'reading' || r.type === 'footprint' || r.type === 'references') refs.push(r.paper)
+  if (r.type === 'references') refs.push(...r.cites.filter((c) => c.startsWith('paper/')))
   if (r.type === 'venue') refs.push(r.publisher)
   if (r.type === 'card') refs.push(r.about)
   if (r.type === 'interpretation') refs.push(r.about, ...r.reliesOn)
@@ -214,6 +223,7 @@ export function currentRecords(all: AnyRecord[]): AnyRecord[] {
     if (r.type === 'assertion') return { ...r, subject: newest(r.subject), object: r.object && newest(r.object), evidence: r.evidence && sources(r.evidence) }
     if (r.type === 'finding') return { ...r, paper: newest(r.paper), evidence: sources(r.evidence) }
     if (r.type === 'access' || r.type === 'reading' || r.type === 'footprint') return { ...r, paper: newest(r.paper) }
+    if (r.type === 'references') return { ...r, paper: newest(r.paper), cites: r.cites.map(newest) }
     if (r.type === 'card') return { ...r, about: newest(r.about) }
     if (r.type === 'interpretation') return { ...r, about: newest(r.about), reliesOn: r.reliesOn.map(newest) }
     if (r.type === 'venue') return { ...r, publisher: newest(r.publisher) }
