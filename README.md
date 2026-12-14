@@ -2,6 +2,8 @@
 
 ![Screencast opening a question about virtual noses and tracing its evidence rating to a study](doc/media/evidence-graph.gif)
 
+[Watch a closer look at the same question](doc/media/virtual-nose.mp4) (15 seconds, no sound)
+
 An interactive, growing meta-analysis of cybersickness and its prevention in VR. Explore research questions, see which findings support or challenge a claim, and trace each rating back to the studies and checks behind it.
 
 | Question map | Evidence behind a claim |
