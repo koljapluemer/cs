@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:31:22Z",
+  "run": "2026-12-14-access-check",
+  "paper": "paper/yip-2024",
+  "status": "open",
+  "abstract": "public",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11522211/",
+  "note": "Open access journal; the link is the PubMed Central copy."
+}

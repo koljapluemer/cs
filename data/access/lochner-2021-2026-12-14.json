@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:31:22Z",
+  "run": "2026-12-14-access-check",
+  "paper": "paper/lochner-2021",
+  "status": "free copy",
+  "abstract": "public",
+  "url": "https://pubs.cs.uct.ac.za/id/eprint/1467/",
+  "note": "University repository (Cape Town). OpenAlex also lists the publisher copy as free to read, but the site blocked an automated check."
+}

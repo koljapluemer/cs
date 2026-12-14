@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:31:22Z",
+  "run": "2026-12-14-access-check",
+  "paper": "paper/fernandes-2016",
+  "status": "free copy",
+  "abstract": "public",
+  "url": "https://www.cs.columbia.edu/2016/combating-vr-sickness/combating-vr-sickness.pdf",
+  "note": "On the authors' department website."
+}

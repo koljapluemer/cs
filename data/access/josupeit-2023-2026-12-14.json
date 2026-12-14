@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:31:22Z",
+  "run": "2026-12-14-access-check",
+  "paper": "paper/josupeit-2023",
+  "status": "open",
+  "abstract": "public",
+  "url": "https://openaccess.cms-conferences.org/publications/book/978-1-958651-94-0/article/978-1-958651-94-0_10",
+  "note": "OpenAlex wrongly lists it as closed."
+}

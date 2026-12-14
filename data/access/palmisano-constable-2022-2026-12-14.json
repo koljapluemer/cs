@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:31:22Z",
+  "run": "2026-12-14-access-check",
+  "paper": "paper/palmisano-constable-2022",
+  "status": "open",
+  "abstract": "public",
+  "url": "https://doi.org/10.1007/s10055-022-00634-6",
+  "note": "Open access (CC BY) according to OpenAlex. The publisher's site blocked an automated check, so the page was not opened."
+}

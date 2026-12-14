@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:31:22Z",
+  "run": "2026-12-14-access-check",
+  "paper": "paper/kourtesis-2023",
+  "status": "open",
+  "abstract": "public",
+  "url": "https://www.mdpi.com/2813-2084/2/1/2"
+}
