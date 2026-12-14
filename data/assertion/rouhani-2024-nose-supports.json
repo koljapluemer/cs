@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "predicate": "supports",
+  "subject": "finding/rouhani-2024-nose",
+  "object": "claim/nose-reduces-sickness-v3",
+  "reason": "A controlled nose-versus-none comparison directly measures cybersickness in VR. The scenario uses passive motion over a fixed path and does not cover active navigation.",
+  "strength": "moderate"
+}

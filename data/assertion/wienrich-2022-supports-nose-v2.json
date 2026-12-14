@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "supersedes": "assertion/wienrich-2022-supports-nose",
+  "predicate": "supports",
+  "subject": "finding/wienrich-2022-nausea",
+  "object": "claim/nose-reduces-sickness",
+  "reason": "The VR comparison matches the intervention and control. The reported benefit concerns the nausea subscale, one part of overall cybersickness.",
+  "strength": "moderate"
+}

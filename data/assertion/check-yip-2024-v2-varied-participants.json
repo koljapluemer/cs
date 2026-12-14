@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "predicate": "check",
+  "subject": "paper/yip-2024-v2",
+  "check": "varied-participants",
+  "answer": "no",
+  "reason": "The sexes were balanced, but the sample consisted of Hong Kong university students aged 18 to 36, with health and vision eligibility restrictions.",
+  "evidence": [
+    {
+      "source": "paper/yip-2024-v2",
+      "quote": "age range from 18 to 36",
+      "locator": "Participants, p. 5"
+    }
+  ]
+}

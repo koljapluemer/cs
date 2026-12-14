@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "label": "Kim et al. (2026) · Virtual-nose rest frames in a VR roller coaster",
+  "title": "Cybersickness Reduction Effects of Visual and Vestibular Player-Fixed Rest Frames",
+  "doi": "10.1109/tvcg.2026.3747491",
+  "year": 2026,
+  "venue": "venue/ieee-transactions-on-visualization-and-computer-graphics",
+  "authors": [
+    {
+      "person": "person/jungha-kim",
+      "org": "org/korea-university"
+    },
+    {
+      "person": "person/seunghoon-park",
+      "org": "org/krafton"
+    },
+    {
+      "person": "person/chaeyong-park",
+      "org": "org/korea-university"
+    },
+    {
+      "person": "person/sun-uk-lee",
+      "org": "org/korea-university-medical-center"
+    },
+    {
+      "person": "person/gerard-j-kim",
+      "org": "org/korea-university"
+    }
+  ],
+  "funding": "not reported",
+  "url": "https://axis.korea.ac.kr/publications/2026_TVCG_RestFrame",
+  "foundVia": "OpenAlex search for evidence for a virtual nose"
+}

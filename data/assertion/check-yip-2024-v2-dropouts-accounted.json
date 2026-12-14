@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "predicate": "check",
+  "subject": "paper/yip-2024-v2",
+  "check": "dropouts-accounted",
+  "answer": "yes",
+  "reason": "The paired tests use all 32 participants. The protocol collected questionnaires when exposure stopped early and specifies how subsequent missing Fast Motion Sickness Scale ratings were represented.",
+  "evidence": [
+    {
+      "source": "paper/yip-2024-v2",
+      "quote": "stopped due to discomfort",
+      "locator": "Procedure, p. 7"
+    }
+  ]
+}

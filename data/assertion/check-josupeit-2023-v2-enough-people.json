@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "predicate": "check",
+  "subject": "paper/josupeit-2023-v2",
+  "check": "enough-people",
+  "answer": "can't tell",
+  "reason": "The report gives 110 analysed participants but no target nose effect or power calculation for the combined outcome analysis.",
+  "evidence": [
+    {
+      "source": "paper/josupeit-2023-v2",
+      "quote": "Of the remaining 110 participants",
+      "locator": "Participants, p. 3"
+    }
+  ]
+}

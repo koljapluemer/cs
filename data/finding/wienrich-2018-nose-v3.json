@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "supersedes": "finding/wienrich-2018-nose-v2",
+  "label": "A virtual nose reduced VR platform-game nausea in one one-sided test, with no significant change in total simulator sickness",
+  "paper": "paper/wienrich-2018-v2",
+  "study": "wienrich-2018",
+  "readFrom": "full text",
+  "comparison": "Virtual nose (20 assigned) versus no nose (10 assigned)",
+  "measure": "Simulator Sickness Questionnaire (SSQ), including nausea; Fast Motion Sickness Scale (FMS)",
+  "n": 30,
+  "design": "Between subjects, with two nose-present arms differing in whether the nose was pointed out",
+  "exposure": "not reported",
+  "headset": "Oculus Rift DK2",
+  "task": "Collecting coins and crossing obstacles in a virtual platform game",
+  "result": "In-game to post-game nausea: t(21) = 1.78, one-sided p = 0.04. Fast Motion Sickness Scale in-game to post-game: t(22) = 1.31, p = 0.10. Pre/post Simulator Sickness Questionnaire total: t(27) = 1.31, p = 0.10.",
+  "evidence": [
+    {
+      "source": "paper/wienrich-2018-v2",
+      "quote": "t(21) = 1.78, p = 0.04",
+      "locator": "§IV.A, p. 109"
+    },
+    {
+      "source": "paper/wienrich-2018-v2",
+      "quote": "total score of the SSQ: t(27) = 1.31, p = 0.10",
+      "locator": "§IV.A, p. 109"
+    }
+  ]
+}

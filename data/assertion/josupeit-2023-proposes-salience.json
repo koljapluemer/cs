@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "predicate": "proposes",
+  "subject": "paper/josupeit-2023-v2",
+  "object": "claim/nose-must-be-salient-v2",
+  "reason": "Josupeit raises perception of the virtual nose as a possible prerequisite, citing Wienrich et al. (2018). This link records the proposal as it appears in the discussion.",
+  "evidence": [
+    {
+      "source": "paper/josupeit-2023-v2",
+      "quote": "which seems to be a necessary prerequisite",
+      "locator": "Discussion, p. 7"
+    }
+  ]
+}

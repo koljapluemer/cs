@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "supersedes": "assertion/yip-2024-ssq-opposes-nose",
+  "predicate": "opposes",
+  "subject": "finding/yip-2024-ssq",
+  "object": "claim/nose-reduces-sickness",
+  "reason": "The post-exposure Simulator Sickness Questionnaire directly compares the two nose conditions on several symptoms. It corroborates the primary result with room for smaller effects, and is less direct than measuring symptoms throughout exposure.",
+  "strength": "moderate"
+}

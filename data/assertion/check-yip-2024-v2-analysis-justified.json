@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "predicate": "check",
+  "subject": "paper/yip-2024-v2",
+  "check": "analysis-justified",
+  "answer": "yes",
+  "reason": "The paper explains questionnaire transformation and why carrying forward the final discomfort rating avoids making early termination look like reduced symptoms. It motivates and labels the order-adjusted tests as exploratory.",
+  "evidence": [
+    {
+      "source": "paper/yip-2024-v2",
+      "quote": "log10(SSQ/10 + 1) transformed SSQ scores",
+      "locator": "Results, p. 8"
+    }
+  ]
+}

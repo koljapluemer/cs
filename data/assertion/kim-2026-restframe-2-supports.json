@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "predicate": "supports",
+  "subject": "finding/kim-2026-restframe-2",
+  "object": "claim/nose-reduces-sickness-v3",
+  "reason": "The nose-versus-none contrast uses direct sickness measures. Passive roller-coaster motion with a tilted visual scene represents a specific type of exposure.",
+  "strength": "moderate"
+}

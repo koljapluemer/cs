@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "label": "Bretschneider et al. (year not reported) · Virtual nose in a VR roller coaster",
+  "title": "Evaluating Cybersickness",
+  "doi": "not reported",
+  "year": "not reported",
+  "venue": "not reported",
+  "authors": [
+    {
+      "person": "person/chia-bretschneider",
+      "org": "org/university-of-hamburg"
+    },
+    {
+      "person": "person/christin-franke",
+      "org": "org/university-of-hamburg"
+    },
+    {
+      "person": "person/jessica-krzikawski",
+      "org": "org/university-of-hamburg"
+    },
+    {
+      "person": "person/jennifer-meyer",
+      "org": "org/university-of-hamburg"
+    },
+    {
+      "person": "person/anna-ruf",
+      "org": "org/university-of-hamburg"
+    }
+  ],
+  "funding": "not reported",
+  "url": "https://www.inf.uni-hamburg.de/en/inst/ab/hci/projects/cybersickness.html",
+  "foundVia": "Targeted web search for evidence against a virtual nose"
+}

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "predicate": "check",
+  "subject": "paper/josupeit-2023-v2",
+  "check": "free-of-carryover",
+  "answer": "yes",
+  "reason": "Participants were assigned to one nose condition, so they could not carry symptoms or habituation from the other nose condition.",
+  "evidence": [
+    {
+      "source": "paper/josupeit-2023-v2",
+      "quote": "a between-subjects design was necessary",
+      "locator": "Design, p. 4"
+    }
+  ]
+}

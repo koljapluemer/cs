@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "predicate": "check",
+  "subject": "paper/josupeit-2023-v2",
+  "check": "no-stake",
+  "answer": "can't tell",
+  "reason": "The paper names assistants and an ethics committee but gives no competing-interests or financial-interest declaration.",
+  "evidence": [
+    {
+      "source": "paper/josupeit-2023-v2",
+      "quote": "approved by the local ethics committee",
+      "locator": "Participants, p. 3"
+    }
+  ]
+}

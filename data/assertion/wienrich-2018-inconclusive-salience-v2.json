@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "supersedes": "assertion/wienrich-2018-inconclusive-salience",
+  "predicate": "inconclusive-on",
+  "subject": "finding/wienrich-2018-salience",
+  "object": "claim/nose-must-be-salient",
+  "reason": "The salience contrast within the VR game did not show a significant difference. It did not establish equivalence or show that a less salient nose has the same benefit against a no-nose baseline."
+}

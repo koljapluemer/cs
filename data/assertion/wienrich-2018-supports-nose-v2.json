@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "supersedes": "assertion/wienrich-2018-supports-nose",
+  "predicate": "supports",
+  "subject": "finding/wienrich-2018-nose",
+  "object": "claim/nose-reduces-sickness",
+  "reason": "The VR game compares a virtual nose with no nose and measures simulator sickness directly in one navigation task.",
+  "strength": "moderate"
+}

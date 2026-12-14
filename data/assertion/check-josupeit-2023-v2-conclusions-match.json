@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "predicate": "check",
+  "subject": "paper/josupeit-2023-v2",
+  "check": "conclusions-match",
+  "answer": "no",
+  "reason": "The conclusion treats the absence of a significant multivariate treatment term as evidence of no mitigation. Neither a sickness-specific uncertainty interval nor an equivalence test supports that categorical wording.",
+  "evidence": [
+    {
+      "source": "paper/josupeit-2023-v2",
+      "quote": "neither the treatment mitigated",
+      "locator": "Conclusion, pp. 8–9"
+    }
+  ]
+}

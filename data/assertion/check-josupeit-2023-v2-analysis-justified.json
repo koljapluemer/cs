@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "predicate": "check",
+  "subject": "paper/josupeit-2023-v2",
+  "check": "analysis-justified",
+  "answer": "yes",
+  "reason": "The paper cites departures from multivariate normality and unequal variances to explain the semiparametric repeated-measures multivariate analysis, and reports correction for multiple follow-up comparisons.",
+  "evidence": [
+    {
+      "source": "paper/josupeit-2023-v2",
+      "quote": "account for the heteroscedasticity",
+      "locator": "Inference Statistics, p. 6"
+    }
+  ]
+}

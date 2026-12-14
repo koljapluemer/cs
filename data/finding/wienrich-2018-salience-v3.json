@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "supersedes": "finding/wienrich-2018-salience-v2",
+  "label": "Pointing out a virtual nose made no significant difference to simulator sickness in a VR platform game",
+  "paper": "paper/wienrich-2018-v2",
+  "study": "wienrich-2018",
+  "readFrom": "full text",
+  "comparison": "Instructions pointed out the virtual nose or did not mention it",
+  "measure": "Simulator Sickness Questionnaire (SSQ) and Fast Motion Sickness Scale (FMS)",
+  "n": 20,
+  "design": "Between subjects, 10 assigned per nose condition",
+  "exposure": "not reported",
+  "headset": "Oculus Rift DK2",
+  "task": "Collecting coins and crossing obstacles in a virtual platform game",
+  "result": "The two groups who saw a nose did not significantly differ on simulator sickness. Both saw the same model; salience was manipulated by instructions.",
+  "evidence": [
+    {
+      "source": "paper/wienrich-2018-v2",
+      "quote": "Explicit mentioning of the nose in the instructions had no significant impact on simulator sickness",
+      "locator": "§IV.B, p. 109"
+    }
+  ]
+}

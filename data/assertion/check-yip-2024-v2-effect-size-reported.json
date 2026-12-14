@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "predicate": "check",
+  "subject": "paper/yip-2024-v2",
+  "check": "effect-size-reported",
+  "answer": "yes",
+  "reason": "The paper reports paired standardized effects and credible intervals for the estimated nose difference on both cybersickness measures.",
+  "evidence": [
+    {
+      "source": "paper/yip-2024-v2",
+      "quote": "95% credible interval [− 0.37, 0.33]",
+      "locator": "Abstract, p. 1"
+    }
+  ]
+}

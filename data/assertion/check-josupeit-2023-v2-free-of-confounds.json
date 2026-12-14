@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "predicate": "check",
+  "subject": "paper/josupeit-2023-v2",
+  "check": "free-of-confounds",
+  "answer": "yes",
+  "reason": "The nasal overlay was the randomized between-group manipulation, with the same city task and protocol in both groups. The difference between baseline and post-VR screens applies to both groups.",
+  "evidence": [
+    {
+      "source": "paper/josupeit-2023-v2",
+      "quote": "randomized between-subjects factor virtual nose",
+      "locator": "Design, p. 4"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "predicate": "check",
+  "subject": "claim/nose-must-be-salient-v2",
+  "check": "can-lose",
+  "answer": "no",
+  "reason": "The threshold can be moved after the results. A reduction with an unnoticed nose could be contested without a prior definition of salience."
+}

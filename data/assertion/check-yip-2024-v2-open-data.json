@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "predicate": "check",
+  "subject": "paper/yip-2024-v2",
+  "check": "open-data",
+  "answer": "yes",
+  "reason": "The article links the public OSF project dyma4 with data and analysis materials.",
+  "evidence": [
+    {
+      "source": "paper/yip-2024-v2",
+      "quote": "All data and analyses are available in a public repository",
+      "locator": "Openness and transparency, p. 5"
+    }
+  ]
+}

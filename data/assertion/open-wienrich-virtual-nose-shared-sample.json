@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:04:21Z",
+  "predicate": "open-check",
+  "subject": "paper/wienrich-2018-v2",
+  "also": [
+    "paper/wienrich-2022-v2"
+  ],
+  "label": "Did the 2018 and 2022 VR virtual-nose papers by Wienrich et al. use the same participants?",
+  "reason": "Compare the recruitment, allocations and result tables in both full papers, or check a statement from the authors. If the result in Wienrich et al. (2022) came from an independent sample, it could contribute separately to the evidence on virtual noses and cybersickness."
+}

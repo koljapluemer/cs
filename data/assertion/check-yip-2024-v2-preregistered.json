@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "predicate": "check",
+  "subject": "paper/yip-2024-v2",
+  "check": "preregistered",
+  "answer": "yes",
+  "reason": "The public registration at OSF zcaes was filed before data collection. The paper presents the prespecified tests using raw Fast Motion Sickness Scale scores and transformed Simulator Sickness Questionnaire scores. It identifies the additional order-adjusted analyses as exploratory.",
+  "evidence": [
+    {
+      "source": "paper/yip-2024-v2",
+      "quote": "with our preregistered plan",
+      "locator": "Results, p. 8"
+    }
+  ]
+}

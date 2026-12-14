@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "label": "An upright virtual nose reduced cybersickness in a tilted virtual roller coaster in 24 participants",
+  "paper": "paper/kim-2026-restframe",
+  "study": "kim-2026-restframe-2",
+  "readFrom": "abstract",
+  "comparison": "Upright virtual nose versus no rest frame with the scene tilted 30°",
+  "measure": "Simulator Sickness Questionnaire (SSQ) and Fast Motion Sickness Scale (FMS)",
+  "n": 24,
+  "design": "Repeated measures",
+  "exposure": "not reported",
+  "headset": "not reported",
+  "task": "Passive virtual roller coaster",
+  "result": "The author summary reports lower scores with an upright nose in the tilted scene, with large differences on the disorientation and total questionnaire scores.",
+  "evidence": [
+    {
+      "source": "paper/kim-2026-restframe",
+      "quote": "SSQ Disorientation & Total Vestibular RF vs. T-Control",
+      "locator": "Author project page, Experiment 2"
+    }
+  ]
+}

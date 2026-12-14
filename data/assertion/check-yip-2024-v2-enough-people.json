@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "predicate": "check",
+  "subject": "paper/yip-2024-v2",
+  "check": "enough-people",
+  "answer": "yes",
+  "reason": "The power calculation targeted a paired standardized effect of 0.60 and achieved 90.8% power with 32 participants for the primary outcome. This does not establish power for small effects.",
+  "evidence": [
+    {
+      "source": "paper/yip-2024-v2",
+      "quote": "90.8% power",
+      "locator": "Participants, p. 5"
+    }
+  ]
+}

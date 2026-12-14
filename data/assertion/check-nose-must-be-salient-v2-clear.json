@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "predicate": "check",
+  "subject": "claim/nose-must-be-salient-v2",
+  "check": "clear",
+  "answer": "no",
+  "reason": "“Salient enough” provides no defined detection or attention threshold, so readers could classify the same nose differently."
+}

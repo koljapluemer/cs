@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "supersedes": "claim/any-head-fixed-reference-v2",
+  "label": "Any visual reference fixed to the head in VR reduces cybersickness as well as a virtual nose does",
+  "origin": "worded by us",
+  "note": "Testing this needs a study that compares a virtual nose with another head-fixed object."
+}

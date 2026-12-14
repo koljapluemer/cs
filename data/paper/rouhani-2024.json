@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "label": "Rouhani et al. (2024) · Virtual nose, blur and field-of-view reduction in a VR benchmark",
+  "title": "Towards benchmarking VR sickness: A novel methodological framework for assessing contributing factors and mitigation strategies through rapid VR sickness induction and recovery",
+  "doi": "10.1016/j.displa.2024.102807",
+  "year": 2024,
+  "venue": "venue/displays",
+  "authors": [
+    {
+      "person": "person/rose-rouhani",
+      "org": "org/simon-fraser-university"
+    },
+    {
+      "person": "person/narmada-umatheva",
+      "org": "org/kite-uhn"
+    },
+    {
+      "person": "person/jannik-brockerhoff",
+      "org": "org/bonn-rhein-sieg-university"
+    },
+    {
+      "person": "person/behrang-keshavarz",
+      "org": "org/kite-uhn"
+    },
+    {
+      "person": "person/ernst-kruijff",
+      "org": "org/bonn-rhein-sieg-university"
+    },
+    {
+      "person": "person/jan-gugenheimer",
+      "org": "org/tu-darmstadt"
+    },
+    {
+      "person": "person/bernhard-riecke",
+      "org": "org/simon-fraser-university"
+    }
+  ],
+  "funding": [
+    "Natural Sciences and Engineering Research Council of Canada (R611547)"
+  ],
+  "url": "https://pub.h-brs.de/frontdoor/index/index/docId/8552",
+  "foundVia": "OpenAlex virtual-nose searches"
+}

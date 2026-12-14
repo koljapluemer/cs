@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "predicate": "check",
+  "subject": "claim/nose-reduces-sickness-v2",
+  "check": "fair",
+  "answer": "yes",
+  "reason": "The wording presents a directional prediction and does not specify a size of benefit or guaranteed effect for every person."
+}

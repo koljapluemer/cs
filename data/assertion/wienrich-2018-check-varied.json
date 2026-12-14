@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "predicate": "check",
+  "subject": "paper/wienrich-2018-v2",
+  "check": "varied-participants",
+  "answer": "no",
+  "reason": "Participants were aged 24 to 36 and students, mostly from one master’s program, despite a balanced sex distribution.",
+  "evidence": [
+    {
+      "source": "paper/wienrich-2018-v2",
+      "quote": "between the ages of 24 and 36",
+      "locator": "§III.A, p. 106"
+    }
+  ]
+}

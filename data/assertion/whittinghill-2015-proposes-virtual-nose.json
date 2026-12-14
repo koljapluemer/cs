@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "predicate": "proposes",
+  "subject": "paper/whittinghill-2015",
+  "object": "claim/nose-reduces-sickness-v2",
+  "reason": "The Purdue report on Whittinghill and colleagues describes inserting a virtual nose as a strategy to ease simulator sickness. The graph source is the project report because the study has no written paper.",
+  "evidence": [
+    {
+      "source": "paper/whittinghill-2015",
+      "quote": "insert an image of a virtual human nose",
+      "locator": "Purdue news release, opening paragraph"
+    }
+  ]
+}

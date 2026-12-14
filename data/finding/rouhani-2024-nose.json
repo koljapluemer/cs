@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "label": "A virtual nose reduced post-trial cybersickness during passive figure-eight VR motion in 32 participants",
+  "paper": "paper/rouhani-2024",
+  "study": "rouhani-2024-study-2",
+  "readFrom": "full text",
+  "comparison": "Virtual nose versus no mitigation in the large virtual environment",
+  "measure": "Post-trial Simulator Sickness Questionnaire (SSQ)",
+  "n": 32,
+  "design": "Repeated measures, four conditions ordered using a Latin square",
+  "exposure": "5–15 min per trial including baseline and recovery",
+  "headset": "HP Reverb G2 Omnicept",
+  "task": "Standing still while moving along a virtual figure-eight path at increasing speeds",
+  "result": "Post-trial total, nausea and disorientation scores were significantly lower with the nose; oculomotor symptoms did not differ significantly.",
+  "evidence": [
+    {
+      "source": "paper/rouhani-2024",
+      "quote": "with all related ratings reaching statistical significance, except for the SSQ oculomotor component",
+      "locator": "Study 2, §6.4.1 and Fig. 13"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "predicate": "check",
+  "subject": "paper/yip-2024-v2",
+  "check": "consistent-reporting",
+  "answer": "yes",
+  "reason": "The reported 32 participants, balance of the sexes and separate sessions agree between the abstract, methods and reported tests.",
+  "evidence": [
+    {
+      "source": "paper/yip-2024-v2",
+      "quote": "Thirty-two subjects",
+      "locator": "Participants, p. 5"
+    }
+  ]
+}

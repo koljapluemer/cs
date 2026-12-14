@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "label": "A virtual nose did not significantly change simulator sickness in the University of Hamburg’s VR roller-coaster project",
+  "paper": "paper/bretschneider-hamburg-nose",
+  "study": "bretschneider-hamburg-nose",
+  "readFrom": "full text",
+  "comparison": "Virtual nose versus no nose",
+  "measure": "Simulator Sickness Questionnaire (SSQ)",
+  "n": "not reported",
+  "design": "Within subjects, with at least 10 minutes between exposures",
+  "exposure": "not reported",
+  "headset": "Oculus Rift",
+  "task": "Passive roller coaster with objects to observe",
+  "result": "The project report describes sickness in both runs and no significant difference with the virtual nose. Sample size, effect and uncertainty are not reported.",
+  "evidence": [
+    {
+      "source": "paper/bretschneider-hamburg-nose",
+      "quote": "the addition of a virtual nose had no significant effect on it",
+      "locator": "Results and Outlook"
+    }
+  ]
+}

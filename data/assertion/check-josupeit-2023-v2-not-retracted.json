@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "predicate": "check",
+  "subject": "paper/josupeit-2023-v2",
+  "check": "not-retracted",
+  "answer": "yes",
+  "reason": "The AHFE publisher entry and article checked on 14 December 2026 show no retraction notice.",
+  "evidence": [
+    {
+      "source": "paper/josupeit-2023-v2",
+      "quote": "Another countermeasure concept deploys a virtual nose",
+      "locator": "Introduction, p. 2"
+    }
+  ]
+}

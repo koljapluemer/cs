@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "predicate": "check",
+  "subject": "paper/yip-2024-v2",
+  "check": "conclusions-match",
+  "answer": "yes",
+  "reason": "The conclusion qualifies the null result by the tested setup and discusses what could differ for a more realistic nose or a larger effect on the visual field.",
+  "evidence": [
+    {
+      "source": "paper/yip-2024-v2",
+      "quote": "if it had sufficiently reduced stereoscopic field-of-view",
+      "locator": "Conclusion, p. 13"
+    }
+  ]
+}

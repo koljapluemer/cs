@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "predicate": "check",
+  "subject": "claim/any-head-fixed-reference-v2",
+  "check": "fair",
+  "answer": "no",
+  "reason": "The word “any” generalizes across positions, shapes and visual obstructions. A direct comparison speaks to the particular reference it tests."
+}

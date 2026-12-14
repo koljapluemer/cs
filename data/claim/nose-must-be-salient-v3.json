@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "supersedes": "claim/nose-must-be-salient-v2",
+  "label": "A virtual nose in a VR headset only reduces cybersickness if it is salient enough",
+  "origin": {
+    "source": "paper/josupeit-2023-v2",
+    "quote": "which seems to be a necessary prerequisite",
+    "locator": "Discussion, p. 7, on the nose being perceived"
+  }
+}

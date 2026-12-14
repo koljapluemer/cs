@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "supersedes": "assertion/caveat-wienrich-same-data-v2",
+  "predicate": "may-share-data-with",
+  "subject": "paper/wienrich-2018-v2",
+  "object": "paper/wienrich-2022-v2",
+  "reason": "The 2018 proceedings report the same 30-person allocation, nose instructions and nausea result described for 2022 by Yip et al. (2024). The full 2022 methods would be needed to confirm participant identity.",
+  "evidence": [
+    {
+      "source": "paper/wienrich-2018-v2",
+      "quote": "10 people in every of the three conditions",
+      "locator": "§III.C, p. 106"
+    }
+  ]
+}

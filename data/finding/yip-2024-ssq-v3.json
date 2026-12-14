@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "supersedes": "finding/yip-2024-ssq-v2",
+  "label": "A virtual nose had no significant effect on cybersickness after up to 12 minutes in a virtual forest, in 32 people tested with and without it",
+  "paper": "paper/yip-2024-v2",
+  "study": "yip-2024",
+  "readFrom": "full text",
+  "comparison": "Virtual nose vs no nose",
+  "measure": "Simulator Sickness Questionnaire (SSQ) total, log-transformed (secondary measure)",
+  "n": 32,
+  "design": "Within subjects, on separate days",
+  "exposure": "Up to 12 min",
+  "headset": "HTC Vive",
+  "task": "Finding targets in a virtual forest, steering with a controller",
+  "result": "Mean change 0.525 with a nose and 0.526 without, dz = −0.002, p = 0.993.",
+  "evidence": [
+    {
+      "source": "paper/yip-2024-v2",
+      "quote": "p = 0.993, dz = − 0.002",
+      "locator": "Results, p. 8"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "supersedes": "assertion/caveat-wienrich-same-data",
+  "predicate": "may-share-data-with",
+  "subject": "paper/wienrich-2018-v2",
+  "object": "paper/wienrich-2022-v2",
+  "reason": "Wienrich et al. (2018) and Wienrich et al. (2022) share researchers and a virtual-nose navigation paradigm. The 2022 report describes an earlier pilot. The relationship between participant samples has not been verified."
+}

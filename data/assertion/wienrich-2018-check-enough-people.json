@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "predicate": "check",
+  "subject": "finding/wienrich-2018-nose-v3",
+  "check": "enough-people",
+  "answer": "no",
+  "reason": "The primary nose contrast pools two of the three 10-person groups. With 20 versus 10, a standardized difference near 0.52 has low power even in a one-sided test, as calculated by Yip et al. (2024) for the corresponding 2022 contrast.",
+  "evidence": [
+    {
+      "source": "paper/wienrich-2018-v2",
+      "quote": "10 people in every of the three conditions",
+      "locator": "§III.C, p. 106"
+    }
+  ]
+}

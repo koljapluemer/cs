@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "supersedes": "assertion/yip-2024-fms-opposes-nose",
+  "predicate": "opposes",
+  "subject": "finding/yip-2024-fms",
+  "object": "claim/nose-reduces-sickness",
+  "reason": "Repeated Fast Motion Sickness Scale ratings directly test the nose during symptom-inducing VR navigation. The observed difference and interval are inconsistent with the large benefit the study set out to replicate, while smaller effects remain possible.",
+  "strength": "strong"
+}

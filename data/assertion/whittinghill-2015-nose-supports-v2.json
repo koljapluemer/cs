@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "supersedes": "assertion/whittinghill-2015-nose-supports",
+  "predicate": "supports",
+  "subject": "finding/whittinghill-2015-nose",
+  "object": "claim/nose-reduces-sickness-v2",
+  "reason": "Time until first report of cybersickness tests delayed onset, which covers only part of the claim about reducing symptoms during VR.",
+  "strength": "weak"
+}

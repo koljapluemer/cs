@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "predicate": "check",
+  "subject": "paper/yip-2024-v2",
+  "check": "numbers-agree",
+  "answer": "yes",
+  "reason": "The signs and near-zero magnitudes in both reported paired tests agree with the mean differences. The reported p values are consistent with the test statistics and 31 degrees of freedom.",
+  "evidence": [
+    {
+      "source": "paper/yip-2024-v2",
+      "quote": "t(31) = − 0.105, p = 0.917",
+      "locator": "Results, p. 8"
+    }
+  ]
+}

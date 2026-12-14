@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "predicate": "replicates",
+  "subject": "paper/yip-2024-v2",
+  "object": "paper/wienrich-2022-v2",
+  "reason": "Yip et al. use the earlier result to plan a test of a similar virtual-nose contrast, in a different navigation task."
+}

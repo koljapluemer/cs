@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "predicate": "check",
+  "subject": "paper/josupeit-2023-v2",
+  "check": "dropouts-accounted",
+  "answer": "yes",
+  "reason": "Most completed. The article accounts for the 12 losses from the 122 people reported in its methods, including five who reached the symptom stop rule. The publisher abstract has a different starting count, covered by the reporting check.",
+  "evidence": [
+    {
+      "source": "paper/josupeit-2023-v2",
+      "quote": "five participants had to be excluded",
+      "locator": "Participants, p. 2"
+    }
+  ]
+}

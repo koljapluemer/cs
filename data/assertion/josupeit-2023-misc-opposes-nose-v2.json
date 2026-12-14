@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "supersedes": "assertion/josupeit-2023-misc-opposes-nose",
+  "predicate": "inconclusive-on",
+  "subject": "finding/josupeit-2023-misc",
+  "object": "claim/nose-reduces-sickness",
+  "reason": "Both groups reported little discomfort during the city task. The treatment test combined the Misery Scale with head and eye tracking, so the result does not establish whether the nose comparison was sensitive to a meaningful sickness reduction."
+}

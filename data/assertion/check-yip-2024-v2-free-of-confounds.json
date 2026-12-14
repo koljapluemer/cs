@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "predicate": "check",
+  "subject": "paper/yip-2024-v2",
+  "check": "free-of-confounds",
+  "answer": "yes",
+  "reason": "The forest layouts and nose conditions were fully counterbalanced. Both conditions used the same locomotion task, headset and reporting scales.",
+  "evidence": [
+    {
+      "source": "paper/yip-2024-v2",
+      "quote": "forest layouts was fully counterbalanced",
+      "locator": "Apparatus and stimuli, p. 6"
+    }
+  ]
+}

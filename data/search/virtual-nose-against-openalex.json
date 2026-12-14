@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:57Z",
+  "about": "claim/nose-reduces-sickness-v3",
+  "lookedFor": "evidence against",
+  "where": [
+    "OpenAlex Works API"
+  ],
+  "query": "search=\"virtual nose\" cybersickness \"no effect\"; per_page=100",
+  "repeatable": true,
+  "results": 93,
+  "screened": 93,
+  "added": [],
+  "leftOut": [
+    {
+      "work": "10.54941/ahfe1004445",
+      "title": "Does Pinocchio get Cybersickness? The Mitigating Effect of a Virtual Nose on Cybersickness",
+      "reason": "Josupeit (2023) was already in the graph and was reread for this trial."
+    },
+    {
+      "work": "10.1186/s41235-024-00593-3",
+      "title": "Preregistered test of whether a virtual nose reduces cybersickness",
+      "reason": "Yip et al. (2024) was already in the graph and was reread for this trial."
+    },
+    {
+      "work": "10.1167/jov.24.10.774",
+      "title": "Test on the effectiveness of virtual nose in reducing cybersickness",
+      "reason": "Same authors, task, instrument and two-day counterbalanced nose design as Yip et al. (2024). The conference abstract is likely a preliminary account of the same experiment."
+    },
+    {
+      "work": "10.1007/s10055-021-00513-6",
+      "title": "Cybersickness in current-generation virtual reality head-mounted displays: systematic review and outlook",
+      "reason": "Systematic review of head-mounted VR studies with no independent nose comparison."
+    },
+    {
+      "work": "10.1007/s10055-022-00638-2",
+      "title": "A review of cybersickness in head-mounted displays: raising attention to individual susceptibility",
+      "reason": "Review focused on individual susceptibility, without a new virtual-nose experiment."
+    },
+    {
+      "work": "10.2352/issn.2470-1173.2017.3.ervr-097",
+      "title": "New VR Navigation Techniques to Reduce Cybersickness",
+      "reason": "The experiments compare navigation techniques, rather than a virtual nose against an otherwise identical scene."
+    },
+    {
+      "work": "10.3389/frvir.2023.1027552",
+      "title": "Reduction of cybersickness in head mounted displays use: A systematic review and taxonomy of current strategies",
+      "reason": "Systematic review of mitigation techniques; used to identify primary work rather than count it as another trial."
+    },
+    {
+      "work": "10.1080/10447318.2020.1778351",
+      "title": "Virtual Reality Sickness: A Review of Causes and Measurements",
+      "reason": "Review of causes and measures, without a new virtual-nose experiment."
+    },
+    {
+      "work": "10.26021/1316",
+      "title": "Measuring and minimizing cybersickness in virtual reality",
+      "reason": "The thesis measures and compares locomotion methods. The nose appears in the background references."
+    },
+    {
+      "work": "10.1162/pres.a.409",
+      "title": "Navigation with Dynamic Visual Reference Reduces Cybersickness",
+      "reason": "Tests a dynamic navigation reference rather than a virtual nose."
+    },
+    {
+      "work": "10.22215/etd/2018-12917",
+      "title": "Discrete Viewpoint Control to Reduce Cybersickness in Virtual Environments",
+      "reason": "Tests discrete viewpoint control rather than rendering a nose."
+    },
+    {
+      "work": "10.1109/tvcg.2024.3448203",
+      "title": "A Testbed for Studying Cybersickness and its Mitigation in Immersive Virtual Reality",
+      "reason": "The trial validates scenarios for inducing sickness. It does not test a nose as the intervention."
+    },
+    {
+      "work": "10.48550/arxiv.2504.02675",
+      "title": "Cybersickness Assessment Framework(TestBed): Towards a Standardization of Experiments",
+      "reason": "A framework for comparing experiments, without a new virtual-nose comparison."
+    },
+    {
+      "work": "10.1109/access.2023.3263544",
+      "title": "Reducing VR Sickness by Directing User Gaze to Motion Singularity Point/Region as Effective Rest Frame",
+      "reason": "Tests directing gaze toward an optical-flow reference, a different intervention."
+    },
+    {
+      "work": "10.1007/s10055-024-01071-3",
+      "title": "Effects of cybersickness mitigation methods on behavior: a comparative study based on the skill–rule–knowledge model",
+      "reason": "Compares a different set of mitigation methods; the nose appears in related work."
+    },
+    {
+      "work": "10.1016/j.displa.2024.102807",
+      "title": "Towards benchmarking VR sickness: A novel methodological framework for assessing contributing factors and mitigation strategies through rapid VR sickness induction and recovery",
+      "reason": "Added through the paired OpenAlex search for evidence for the claim."
+    },
+    {
+      "work": "10.1145/3451255",
+      "title": "Virtual Reality Sickness Mitigation Methods: A Comparative Study in a Racing Game",
+      "reason": "The visual reference in the racing study is a target reticle, with no virtual-nose comparison."
+    },
+    {
+      "work": "10.2196/18020",
+      "title": "Using Visual Guides to Reduce Virtual Reality Sickness in First-Person Shooter Games: Correlation Analysis",
+      "reason": "Investigates visual guides rather than a virtual nose."
+    },
+    {
+      "work": "10.2196/36397",
+      "title": "A New Approach for Reducing Virtual Reality Sickness in Real Time: Design and Validation Study",
+      "reason": "Tests an avatar and dynamic field of view. A nose is mentioned in the background."
+    },
+    {
+      "work": "10.3390/app11146339",
+      "title": "A Study on Visually Induced VR Reduction Method for Virtual Reality Sickness",
+      "reason": "Tests a separate guiding avatar rather than a rendered nose."
+    },
+    {
+      "work": "10.1007/s10055-025-01116-1",
+      "title": "Investigating the effects of density and opacity of rest frames for VR sickness reduction",
+      "reason": "Investigates density and opacity of rest-frame overlays rather than a nose-versus-no-nose contrast."
+    },
+    {
+      "work": "10.1109/tvcg.2025.3549568",
+      "title": "Peripheral Teleportation: A Rest Frame Design to Mitigate Cybersickness During Virtual Locomotion",
+      "reason": "Tests a rest frame in peripheral teleportation rather than a nose."
+    },
+    {
+      "work": "10.3390/app11041593",
+      "title": "Impact of Different Types of Head-Centric Rest-Frames on VRISE and User Experience in Virtual Environments",
+      "reason": "Compares a virtual hat and glasses with neither present. The virtual nose appears in related work."
+    },
+    {
+      "work": "10.3390/virtualworlds5030036",
+      "title": "A VR Sickness Reduction Method Using Visual Guide Transparency",
+      "reason": "Tests guide transparency rather than inserting a nose."
+    },
+    {
+      "work": "10.1109/cog51982.2022.9893678",
+      "title": "VRCockpit: Mitigating Simulator Sickness in VR Games Using Multiple Egocentric 2D View Frames",
+      "reason": "Tests cockpit-like frames rather than a virtual nose."
+    }
+  ],
+  "note": "Screened the full results page by title. Checked abstracts or methods for plausible direct comparisons. Retained eligible comparisons regardless of which direction they favoured."
+}

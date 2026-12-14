@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "predicate": "replicates",
+  "subject": "paper/wienrich-2018-v2",
+  "object": "paper/whittinghill-2015",
+  "reason": "The proceedings identify the Whittinghill experiment as the target and test a nose in a different game.",
+  "evidence": [
+    {
+      "source": "paper/wienrich-2018-v2",
+      "quote": "replicate and extent the results of Whittinghill",
+      "locator": "§II, p. 106"
+    }
+  ]
+}

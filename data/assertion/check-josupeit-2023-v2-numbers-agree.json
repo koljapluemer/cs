@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "predicate": "check",
+  "subject": "paper/josupeit-2023-v2",
+  "check": "numbers-agree",
+  "answer": "can't tell",
+  "reason": "The global treatment tests are reported with bootstrap p values. Raw data and output for those tests are unverified. The duplicated statistic for terms unrelated to the nose is addressed by the reporting check.",
+  "evidence": [
+    {
+      "source": "paper/josupeit-2023-v2",
+      "quote": "MATS(6,107) = 0.22, pBS = .91",
+      "locator": "Inference Statistics, p. 6"
+    }
+  ]
+}

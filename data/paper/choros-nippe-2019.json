@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "label": "Choroś and Nippe (2019) · Software techniques against cybersickness in VR",
+  "title": "Software Techniques to Reduce Cybersickness Among Users of Immersive Virtual Reality Environments",
+  "doi": "10.1007/978-3-030-14799-0_55",
+  "year": 2019,
+  "venue": "not reported",
+  "authors": [
+    {
+      "person": "person/kazimierz-choros",
+      "org": "not reported"
+    },
+    {
+      "person": "person/piotr-nippe",
+      "org": "not reported"
+    }
+  ],
+  "funding": "not reported",
+  "url": "https://link.springer.com/chapter/10.1007/978-3-030-14799-0_55",
+  "foundVia": "Cited for virtual-nose implementations in Shi et al. (2021)"
+}

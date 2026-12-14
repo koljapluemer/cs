@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:57Z",
+  "about": "claim/nose-reduces-sickness-v3",
+  "lookedFor": "unpublished",
+  "where": [
+    "Open Science Framework Registrations API"
+  ],
+  "query": "filter[title]=virtual nose; page[size]=25",
+  "repeatable": true,
+  "results": 1,
+  "screened": 1,
+  "added": [],
+  "leftOut": [
+    {
+      "work": "https://osf.io/zcaes/",
+      "title": "Test of whether a virtual nose reduces cybersickness",
+      "reason": "This is the public registration for Yip et al. (2024), which is already in the graph."
+    }
+  ],
+  "note": "Exact phrase in registration titles. The query did not cover registrations indexed under another intervention name."
+}

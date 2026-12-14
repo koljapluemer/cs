@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:57Z",
+  "about": "claim/nose-reduces-sickness-v3",
+  "lookedFor": "anything",
+  "where": [
+    "Web search",
+    "Reference list of Shi et al. (2021)"
+  ],
+  "query": "\"virtual nose\" cybersickness studies; university project reports; cross-check references named as examples of virtual noses",
+  "repeatable": false,
+  "results": "not reported",
+  "screened": 6,
+  "added": [
+    "paper/bretschneider-hamburg-nose",
+    "paper/choros-nippe-2019"
+  ],
+  "leftOut": [
+    {
+      "work": "10.1109/vs-games.2018.8493408",
+      "title": "A Virtual Nose as a Rest-Frame - The Impact on Simulator Sickness and Game Experience",
+      "reason": "Already present. A copy of the complete proceedings was found and the findings were updated from it."
+    },
+    {
+      "work": "10.1016/j.entcom.2022.100514",
+      "title": "Repeated experience or a virtual nose to reduce simulator sickness?",
+      "reason": "Already present. The publisher provided an abstract and snippets but the full article was not verified."
+    },
+    {
+      "work": "10.4018/IJVPLE.2017070103",
+      "title": "Measuring Reduction Methods for VR Sickness in Virtual Environments",
+      "reason": "The accessible text mentions the nose as prior work. A nose-specific comparison in this study could not be verified."
+    },
+    {
+      "work": "https://www.gdcvault.com/play/1022287/Technical-Artist-Bootcamp-Nasum-Virtualis",
+      "title": "Nasum virtualis: A simple technique for reducing simulator sickness in head mounted VR",
+      "reason": "Already present as an unpublished report by Whittinghill et al. (2015)."
+    }
+  ],
+  "note": "Supplementary leads identified while checking the OpenAlex results and the five existing papers."
+}

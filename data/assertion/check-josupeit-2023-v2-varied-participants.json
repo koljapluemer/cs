@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "predicate": "check",
+  "subject": "paper/josupeit-2023-v2",
+  "check": "varied-participants",
+  "answer": "no",
+  "reason": "The sample varied in sex and VR experience, but campus and university-pool recruitment produced a mainly young sample. The authors also discuss possible self-selection by sickness susceptibility.",
+  "evidence": [
+    {
+      "source": "paper/josupeit-2023-v2",
+      "quote": "M = 23.8 years, SD = 5.7",
+      "locator": "Participants, p. 3"
+    }
+  ]
+}

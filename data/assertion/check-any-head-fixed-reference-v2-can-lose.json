@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T16:01:10Z",
+  "predicate": "check",
+  "subject": "claim/any-head-fixed-reference-v2",
+  "check": "can-lose",
+  "answer": "yes",
+  "reason": "A direct comparison in which a head-fixed reference produces more cybersickness than a virtual nose can count against the universal claim."
+}
