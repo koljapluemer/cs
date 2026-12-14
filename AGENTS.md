@@ -11,6 +11,10 @@ Once per clone: `npm install` and `git config core.hooksPath .githooks`
 - `npm run build`: type-check and build
 - `npm run wanted`: papers whose full text nobody has read yet
 
+## Instructions
+
+Make sure latest state is cleanly on main, with no leftover branches.
+
 ## Data model
 
 Each file in `data/` is one record. Its ID is its path, e.g. `paper/yip-2024`.
