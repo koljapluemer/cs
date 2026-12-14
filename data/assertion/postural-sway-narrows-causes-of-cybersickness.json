@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "predicate": "narrows-question",
+  "subject": "question/postural-sway",
+  "object": "question/causes-of-cybersickness",
+  "reason": "Baseline sway tests whether postural control predicts susceptibility to cybersickness."
+}

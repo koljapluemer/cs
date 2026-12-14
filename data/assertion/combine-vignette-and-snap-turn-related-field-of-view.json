@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "predicate": "related-question",
+  "subject": "question/combine-vignette-and-snap-turn",
+  "object": "question/field-of-view",
+  "reason": "The combined-setting experiment includes a motion vignette as a standalone comparison."
+}

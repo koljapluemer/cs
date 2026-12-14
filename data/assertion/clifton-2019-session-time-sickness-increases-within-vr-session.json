@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "predicate": "supports",
+  "subject": "finding/clifton-2019-session-time",
+  "object": "claim/sickness-increases-within-vr-session",
+  "reason": "Repeated ratings rose during continuous navigation tasks."
+}

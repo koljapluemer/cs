@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "label": "A black motion vignette did not clearly improve discomfort during the obstacle course",
+  "paper": "paper/nie-2025",
+  "study": "nie-2025",
+  "readFrom": "full text",
+  "comparison": "Black vignette vs unrestricted view",
+  "measure": "Average Discomfort Score (ADS)",
+  "n": 60,
+  "design": "Three between-subjects groups",
+  "exposure": "About 25 min planned",
+  "headset": "Meta Quest 2 via Oculus Link",
+  "task": "Joystick travel along paths with turns and obstacles",
+  "result": "Average discomfort was 4.63 with the black vignette and 4.53 with unrestricted view (p = .86, d = .05).",
+  "evidence": [
+    {
+      "source": "paper/nie-2025",
+      "quote": "Restrictor and Control’s ADS ratings were not significantly different",
+      "locator": "§5.2.1"
+    }
+  ]
+}

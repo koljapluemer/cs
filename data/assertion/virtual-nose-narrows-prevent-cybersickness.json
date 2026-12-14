@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "predicate": "narrows-question",
+  "subject": "question/virtual-nose",
+  "object": "question/prevent-cybersickness",
+  "reason": "A virtual nose is a head-fixed visual reference tested as a VR comfort feature."
+}

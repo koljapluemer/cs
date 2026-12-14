@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "predicate": "caveat",
+  "subject": "finding/palmisano-2023-display-lag",
+  "reason": "The lowest added delay was 44 ms. The experiment leaves smaller latency changes unmeasured."
+}

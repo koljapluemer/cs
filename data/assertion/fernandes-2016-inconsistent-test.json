@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "predicate": "red-flag",
+  "subject": "finding/fernandes-2016-vignette",
+  "flag": "reporting-inconsistency",
+  "evidence": [
+    {
+      "source": "paper/fernandes-2016",
+      "quote": "df = 22, t = 1.717, p = 0.00057",
+      "locator": "§7.1"
+    }
+  ],
+  "reason": "The reported t = 1.717 with 22 degrees of freedom does not correspond to the reported p = .00057. Six of 30 participants were excluded from the discomfort analyses after the authors inspected the data."
+}

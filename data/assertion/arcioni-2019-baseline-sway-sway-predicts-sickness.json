@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "predicate": "supports",
+  "subject": "finding/arcioni-2019-baseline-sway",
+  "object": "claim/sway-predicts-sickness",
+  "reason": "The group reporting sickness had more sway before exposure. This comparison measures an association."
+}

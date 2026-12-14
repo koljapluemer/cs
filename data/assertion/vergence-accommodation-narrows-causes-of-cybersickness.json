@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "predicate": "narrows-question",
+  "subject": "question/vergence-accommodation",
+  "object": "question/causes-of-cybersickness",
+  "reason": "Display optics can make the distance where the eyes focus differ from the depth they converge on."
+}

@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "label": "Johnson et al. (2026) · Focus and binocular depth mismatch",
+  "title": "Quantifying and characterizing vergence-accommodation-conflict-induced cybersickness in immersive environments",
+  "doi": "10.1007/s10055-026-01484-2",
+  "year": 2026,
+  "venue": "venue/virtual-reality",
+  "authors": [
+    {
+      "person": "person/mattie-johnson",
+      "org": "org/university-of-maryland-college-park"
+    },
+    {
+      "person": "person/sujal-bista",
+      "org": "org/university-of-maryland-college-park"
+    },
+    {
+      "person": "person/sida-li",
+      "org": "org/university-of-maryland-college-park"
+    },
+    {
+      "person": "person/jonathan-heagerty",
+      "org": "org/university-of-maryland-college-park"
+    },
+    {
+      "person": "person/ryan-beams",
+      "org": "org/united-states-food-and-drug-administration"
+    },
+    {
+      "person": "person/barbara-brawn",
+      "org": "org/university-of-maryland-college-park"
+    },
+    {
+      "person": "person/hiroshi-mukawa",
+      "org": "org/sony-group-corporation"
+    },
+    {
+      "person": "person/amitabh-varshney",
+      "org": "org/university-of-maryland-college-park"
+    }
+  ],
+  "funding": [
+    "Center for Medical Innovations in Extended Reality",
+    "U.S. National Science Foundation (2137229)"
+  ],
+  "preregistered": "not reported",
+  "read": "full text",
+  "foundVia": "Targeted search for optics and vergence–accommodation experiments. Full accepted manuscript from Springer Nature."
+}

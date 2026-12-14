@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "predicate": "red-flag",
+  "subject": "finding/johnson-2026-focus-conflict",
+  "flag": "confound",
+  "reason": "The baseline and near-target condition differed in content, luminance and fixation instructions, and were presented in fixed order."
+}

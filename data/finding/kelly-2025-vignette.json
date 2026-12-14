@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "label": "A motion vignette alone reduced sickness in Jurassic World Aftermath",
+  "paper": "paper/kelly-2025",
+  "study": "kelly-2025",
+  "readFrom": "full text",
+  "comparison": "FOV restriction alone vs no mitigation",
+  "measure": "Average Discomfort Score (ADS) and Simulator Sickness Questionnaire (SSQ)",
+  "n": 108,
+  "design": "Between-subjects 2 × 2 factorial study, 201 participants overall",
+  "exposure": "Up to 20 min",
+  "headset": "Meta Quest 2",
+  "task": "Explore and solve puzzles in Jurassic World Aftermath",
+  "result": "Both in-game average discomfort and post-game SSQ were lower (p = .013 for each comparison).",
+  "evidence": [
+    {
+      "source": "paper/kelly-2025",
+      "quote": "higher ADS than FOV restriction only",
+      "locator": "§§5.1–5.2, Table 1"
+    }
+  ]
+}

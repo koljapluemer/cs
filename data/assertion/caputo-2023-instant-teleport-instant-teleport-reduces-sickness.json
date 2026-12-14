@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "predicate": "supports",
+  "subject": "finding/caputo-2023-instant-teleport",
+  "object": "claim/instant-teleport-reduces-sickness",
+  "reason": "The pairwise comparison of instant teleportation and joystick steering favored instant teleportation."
+}

@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "predicate": "narrows-question",
+  "subject": "question/snap-turning",
+  "object": "question/vr-locomotion",
+  "reason": "Snap turning tests discrete changes in viewing direction instead of continuous visual rotation."
+}

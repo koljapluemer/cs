@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "predicate": "narrows-question",
+  "subject": "question/peripheral-rest-frame",
+  "object": "question/prevent-cybersickness",
+  "reason": "A stable peripheral view is a rendering technique for reducing sickness during virtual travel."
+}

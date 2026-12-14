@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "predicate": "inconclusive-on",
+  "subject": "finding/widdowson-2021-speed-1",
+  "object": "claim/constant-vr-speed-reduces-sickness",
+  "reason": "The tested speed profiles did not yield a clear sickness difference."
+}

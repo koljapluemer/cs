@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "predicate": "narrows-question",
+  "subject": "question/field-of-view",
+  "object": "question/prevent-cybersickness",
+  "reason": "A motion vignette limits peripheral vision as the virtual viewpoint moves."
+}

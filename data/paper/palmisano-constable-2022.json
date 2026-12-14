@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "label": "Palmisano and Constable (2022) · Repeated VR exposure",
+  "title": "Reductions in sickness with repeated exposure to HMD-based virtual reality appear to be game-specific",
+  "doi": "10.1007/s10055-022-00634-6",
+  "year": 2022,
+  "venue": "venue/virtual-reality",
+  "authors": [
+    {
+      "person": "person/stephen-palmisano",
+      "org": "org/university-of-wollongong"
+    },
+    {
+      "person": "person/rikeya-constable",
+      "org": "org/university-of-wollongong"
+    }
+  ],
+  "funding": [
+    "Australian Research Council (DP210101475)"
+  ],
+  "preregistered": "not reported",
+  "read": "full text",
+  "foundVia": "Targeted search for transfer of habituation. Publisher full text."
+}

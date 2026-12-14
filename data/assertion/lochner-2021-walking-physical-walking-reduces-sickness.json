@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "predicate": "inconclusive-on",
+  "subject": "finding/lochner-2021-walking",
+  "object": "claim/physical-walking-reduces-sickness",
+  "reason": "The study did not establish a sickness benefit for walking in its overlapping-room design."
+}

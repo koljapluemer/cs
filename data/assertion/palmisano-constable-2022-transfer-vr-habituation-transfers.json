@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "predicate": "inconclusive-on",
+  "subject": "finding/palmisano-constable-2022-transfer",
+  "object": "claim/vr-habituation-transfers",
+  "reason": "The study found no measurable benefit from an extra rollercoaster session before climbing."
+}

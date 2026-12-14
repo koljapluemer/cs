@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "label": "What the experiments show about causes",
+  "about": "question/causes-of-cybersickness",
+  "text": "Adding motion-to-photon delay during head turns increased sickness in controlled experiments. Ratings also rose over time in the navigation trials. Baseline sway predicted sickness in one experiment, with no clear association in two other samples. The near-target experiment leaves the effect of focus-depth mismatch uncertain because its baseline used different visual content.",
+  "reliesOn": [
+    "finding/palmisano-2023-display-lag",
+    "finding/clifton-2019-session-time",
+    "finding/arcioni-2019-baseline-sway",
+    "finding/widdowson-2021-sway-1",
+    "finding/widdowson-2021-sway-2",
+    "finding/johnson-2026-focus-conflict"
+  ]
+}

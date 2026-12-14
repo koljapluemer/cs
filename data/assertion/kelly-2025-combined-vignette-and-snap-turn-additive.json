@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "predicate": "opposes",
+  "subject": "finding/kelly-2025-combined",
+  "object": "claim/vignette-and-snap-turn-additive",
+  "reason": "Adding the vignette to snap turning worsened the post-game score in this game."
+}

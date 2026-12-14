@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "predicate": "supports",
+  "subject": "finding/palmisano-constable-2022-repeat",
+  "object": "claim/same-vr-scenario-habituation",
+  "reason": "Sickness decreased on the second visit among participants who initially felt sick and completed both sessions."
+}

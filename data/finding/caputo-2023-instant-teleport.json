@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "label": "Instant teleportation produced less sickness than animated teleportation or joystick travel",
+  "paper": "paper/caputo-2023",
+  "study": "caputo-2023",
+  "readFrom": "full text",
+  "comparison": "Instant teleportation, animated teleportation and continuous joystick movement",
+  "measure": "SSQ nausea, oculomotor and disorientation subscales",
+  "n": 24,
+  "design": "Exploratory within-subjects study",
+  "exposure": "5 min per navigation condition",
+  "headset": "HTC Vive Pro Eye",
+  "task": "Navigate a virtual gallery and locate artworks",
+  "result": "Instant teleporting scored lower on all three sickness subscales. Animated teleporting and joystick movement did not differ significantly.",
+  "evidence": [
+    {
+      "source": "paper/caputo-2023",
+      "quote": "the teleporting technique scores significantly lower with respect to the other two techniques",
+      "locator": "§4.1, Figure 4"
+    }
+  ]
+}

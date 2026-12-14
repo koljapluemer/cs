@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "predicate": "narrows-question",
+  "subject": "question/minimum-frame-rate",
+  "object": "question/prevent-cybersickness",
+  "reason": "Rendered frame rate is a configurable display parameter in VR."
+}

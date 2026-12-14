@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "label": "Fernandes and Feiner (2016) · Motion vignette during navigation",
+  "title": "Combating VR Sickness through Subtle Dynamic Field-of-View Modification",
+  "doi": "10.1109/3DUI.2016.7460053",
+  "year": 2016,
+  "venue": "venue/ieee-symposium-on-3d-user-interfaces",
+  "authors": [
+    {
+      "person": "person/ajoy-s-fernandes",
+      "org": "org/columbia-university"
+    },
+    {
+      "person": "person/steven-k-feiner",
+      "org": "org/columbia-university"
+    }
+  ],
+  "funding": [
+    "U.S. National Science Foundation (IIS-0905569, IIS-1514429)"
+  ],
+  "preregistered": "not reported",
+  "read": "full text",
+  "foundVia": "Citation tracing from Ang and Quarles (2023). Full text from Columbia University."
+}

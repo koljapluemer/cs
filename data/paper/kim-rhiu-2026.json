@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "label": "Kim and Rhiu (2026) · Mitigation meta-analysis",
+  "title": "Cybersickness Mitigation in Immersive Virtual Reality Environments: A Systematic Review and Exploratory Meta-Analysis",
+  "doi": "10.1080/10447318.2026.2744845",
+  "year": 2026,
+  "venue": "venue/international-journal-of-humancomputer-interaction",
+  "authors": [
+    {
+      "person": "person/wonjoon-kim",
+      "org": "not reported"
+    },
+    {
+      "person": "person/ilsun-rhiu",
+      "org": "not reported"
+    }
+  ],
+  "funding": "not reported",
+  "preregistered": "not reported",
+  "read": "abstract only",
+  "foundVia": "Search for recent mitigation meta-analyses. Published abstract indexed by Eurekamag and Canyam."
+}

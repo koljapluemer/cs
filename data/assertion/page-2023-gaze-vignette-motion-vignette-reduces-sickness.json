@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "predicate": "opposes",
+  "subject": "finding/page-2023-gaze-vignette",
+  "object": "claim/motion-vignette-reduces-sickness",
+  "reason": "The effect pointed toward worse sickness for this gaze-centered implementation, with a small sample and p = .063."
+}

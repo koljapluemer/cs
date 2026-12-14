@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "label": "Palmisano et al. (2023) · Head rotation and display lag",
+  "title": "Differences in virtual and physical head orientation predict sickness during active head-mounted display-based virtual reality",
+  "doi": "10.1007/s10055-022-00732-5",
+  "year": 2023,
+  "venue": "venue/virtual-reality",
+  "authors": [
+    {
+      "person": "person/stephen-palmisano",
+      "org": "org/university-of-wollongong"
+    },
+    {
+      "person": "person/robert-s-allison",
+      "org": "org/york-university"
+    },
+    {
+      "person": "person/joel-teixeira",
+      "org": "org/university-of-wollongong"
+    },
+    {
+      "person": "person/juno-kim",
+      "org": "org/university-of-new-south-wales"
+    }
+  ],
+  "funding": [
+    "Australian Research Council (DP210101475)"
+  ],
+  "preregistered": "not reported",
+  "read": "full text",
+  "foundVia": "Citation tracing from the display-lag and head-pose literature. Full text from PubMed Central."
+}

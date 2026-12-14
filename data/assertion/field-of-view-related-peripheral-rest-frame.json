@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "predicate": "related-question",
+  "subject": "question/field-of-view",
+  "object": "question/peripheral-rest-frame",
+  "reason": "Both techniques alter the periphery during virtual motion. One masks it and the other renders a stable view."
+}

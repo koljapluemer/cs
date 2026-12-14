@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "label": "Baseline sway did not clearly predict sickness from rotational VR motion",
+  "paper": "paper/widdowson-2021",
+  "study": "widdowson-2021-exp-2",
+  "readFrom": "full text",
+  "comparison": "Baseline postural measures vs post-exposure sickness",
+  "measure": "Simulator Sickness Questionnaire (SSQ)",
+  "n": 24,
+  "design": "Exploratory regression within a repeated-measures study",
+  "exposure": "2 min per trial",
+  "headset": "HTC Vive",
+  "task": "Passively view simulated rotational motion while standing",
+  "result": "The baseline postural measures were not significant predictors of total SSQ in this experiment.",
+  "evidence": [
+    {
+      "source": "paper/widdowson-2021",
+      "quote": "none of the baseline postural measures could predict SSQ scores",
+      "locator": "Abstract; experiment 2"
+    }
+  ]
+}

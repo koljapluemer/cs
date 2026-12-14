@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "label": "Prior rollercoaster exposure did not clearly reduce sickness in a VR climbing game",
+  "paper": "paper/palmisano-constable-2022",
+  "study": "palmisano-constable-2022",
+  "readFrom": "full text",
+  "comparison": "One vs two prior rollercoaster sessions before virtual climbing",
+  "measure": "In-session sickness rating (0–20)",
+  "n": 28,
+  "design": "Between-group transfer comparison",
+  "exposure": "15 min of virtual climbing",
+  "headset": "Oculus Rift CV1",
+  "task": "Use hand controllers to scale a virtual lighthouse while seated",
+  "result": "Mean climbing sickness was 3.54 after one rollercoaster session and 3.81 after two (p = .88, d = .04).",
+  "evidence": [
+    {
+      "source": "paper/palmisano-constable-2022",
+      "quote": "Mean sickness severity ratings were not found to differ significantly",
+      "locator": "§3.2.3"
+    }
+  ]
+}

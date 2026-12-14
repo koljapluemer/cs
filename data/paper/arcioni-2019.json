@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "label": "Arcioni et al. (2019) · Baseline postural sway",
+  "title": "Postural stability predicts the likelihood of cybersickness in active HMD-based virtual reality",
+  "doi": "10.1016/j.displa.2018.07.001",
+  "year": 2019,
+  "venue": "venue/displays",
+  "authors": [
+    {
+      "person": "person/benjamin-arcioni",
+      "org": "org/university-of-wollongong"
+    },
+    {
+      "person": "person/stephen-palmisano",
+      "org": "org/university-of-wollongong"
+    },
+    {
+      "person": "person/deborah-apthorp",
+      "org": "org/university-of-new-england"
+    },
+    {
+      "person": "person/juno-kim",
+      "org": "org/university-of-new-south-wales"
+    }
+  ],
+  "funding": "not reported",
+  "preregistered": "not reported",
+  "read": "full text",
+  "foundVia": "Citation tracing on postural instability. Full publisher PDF from Deborah Apthorp’s publications page."
+}

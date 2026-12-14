@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "predicate": "supports",
+  "subject": "finding/kelly-2025-snap-turn",
+  "object": "claim/snap-turning-reduces-sickness",
+  "reason": "The snap-turn-only group scored lower than the smooth-turn control on both measures."
+}

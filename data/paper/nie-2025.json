@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "label": "Nie et al. (2025) · Peripheral rest frame",
+  "title": "Peripheral Teleportation: A Rest Frame Design to Mitigate Cybersickness During Virtual Locomotion",
+  "doi": "10.1109/TVCG.2025.3549568",
+  "year": 2025,
+  "venue": "venue/ieee-transactions-on-visualization-and-computer-graphics",
+  "authors": [
+    {
+      "person": "person/tongyu-nie",
+      "org": "org/university-of-minnesota"
+    },
+    {
+      "person": "person/courtney-hutton-pospick",
+      "org": "org/university-of-minnesota"
+    },
+    {
+      "person": "person/ville-cantory",
+      "org": "org/university-of-minnesota"
+    },
+    {
+      "person": "person/danhua-zhang",
+      "org": "org/university-of-minnesota"
+    },
+    {
+      "person": "person/jasmine-joyce-deguzman",
+      "org": "org/university-of-central-florida"
+    },
+    {
+      "person": "person/victoria-interrante",
+      "org": "org/university-of-minnesota"
+    },
+    {
+      "person": "person/isayas-berhe-adhanom",
+      "org": "org/texas-state-university"
+    },
+    {
+      "person": "person/evan-suma-rosenberg",
+      "org": "org/university-of-minnesota"
+    }
+  ],
+  "funding": [
+    "U.S. National Science Foundation (1901423)"
+  ],
+  "preregistered": true,
+  "read": "full text",
+  "foundVia": "Forward search for field-of-view and rest-frame alternatives. Full author manuscript from UCF."
+}

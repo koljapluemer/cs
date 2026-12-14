@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "predicate": "inconclusive-on",
+  "subject": "finding/qi-2024-vignette-blur",
+  "object": "claim/motion-vignette-reduces-sickness",
+  "reason": "The seated rotation tasks showed no detectable benefit, without establishing equivalence."
+}

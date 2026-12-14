@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "predicate": "inconclusive-on",
+  "subject": "finding/widdowson-2021-sway-1",
+  "object": "claim/sway-predicts-sickness",
+  "reason": "This sample did not reproduce a clear baseline sway association with sickness."
+}

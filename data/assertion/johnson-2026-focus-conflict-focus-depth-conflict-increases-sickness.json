@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "predicate": "inconclusive-on",
+  "subject": "finding/johnson-2026-focus-conflict",
+  "object": "claim/focus-depth-conflict-increases-sickness",
+  "reason": "The before-and-after increase cannot isolate the effect of focus-depth mismatch from the other visual changes."
+}

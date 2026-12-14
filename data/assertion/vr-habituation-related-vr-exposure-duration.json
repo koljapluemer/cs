@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "predicate": "related-question",
+  "subject": "question/vr-habituation",
+  "object": "question/vr-exposure-duration",
+  "reason": "Symptoms can build within a VR session and change across repeated sessions."
+}

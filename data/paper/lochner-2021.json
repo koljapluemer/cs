@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "label": "Lochner and Gain (2021) · Physical walking vs controller travel",
+  "title": "VR Natural Walking in Impossible Spaces",
+  "doi": "10.1145/3487983.3488305",
+  "year": 2021,
+  "venue": "venue/acm-motion-interaction-and-games",
+  "authors": [
+    {
+      "person": "person/daniel-lochner",
+      "org": "org/university-of-cape-town"
+    },
+    {
+      "person": "person/james-gain",
+      "org": "org/university-of-cape-town"
+    }
+  ],
+  "funding": [
+    "National Research Foundation of South Africa (129257)"
+  ],
+  "preregistered": "not reported",
+  "read": "full text",
+  "foundVia": "Targeted search for natural walking comparisons. Full proceedings paper from University of Cape Town."
+}

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "label": "Page et al. (2023) · Vignette, airflow and vibration during flight",
+  "title": "Identifying Strategies to Mitigate Cybersickness in Virtual Reality Induced by Flying with an Interactive Travel Interface",
+  "doi": "10.3390/mti7050047",
+  "year": 2023,
+  "venue": "venue/multimodal-technologies-and-interaction",
+  "authors": [
+    {
+      "person": "person/daniel-page",
+      "org": "org/university-of-canterbury"
+    },
+    {
+      "person": "person/robert-w-lindeman",
+      "org": "org/university-of-canterbury"
+    },
+    {
+      "person": "person/stephan-lukosch",
+      "org": "org/university-of-canterbury"
+    }
+  ],
+  "funding": [],
+  "preregistered": "not reported",
+  "read": "full text",
+  "foundVia": "Targeted search for nonvisual mitigation in headset VR. Publisher full text."
+}

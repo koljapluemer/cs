@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "label": "Habituation may depend on the VR experience",
+  "about": "question/vr-habituation",
+  "text": "Returning participants felt less sick on their second ride on the same virtual rollercoaster. The extra rollercoaster visit did not clearly reduce sickness during climbing. Four people who were severely sick in their first session dropped out, so the result describes participants who returned.",
+  "reliesOn": [
+    "finding/palmisano-constable-2022-repeat",
+    "finding/palmisano-constable-2022-transfer"
+  ]
+}

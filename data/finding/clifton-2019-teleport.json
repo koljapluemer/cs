@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "label": "Teleportation lowered average sickness, with worse ratings for 9 of 24 people",
+  "paper": "paper/clifton-2019",
+  "study": "clifton-2019",
+  "readFrom": "full text",
+  "comparison": "Controller teleportation vs continuous steering",
+  "measure": "Fast Motion Sickness Scale (FMS)",
+  "n": 24,
+  "design": "Within-subjects. Locomotion and posture counterbalanced.",
+  "exposure": "Four 16-min trials over two days",
+  "headset": "not reported",
+  "task": "Follow a circular route in Nature Treks VR while seated or standing",
+  "result": "Mean sickness was 2.17 with teleportation and 3.10 with steering (p = .037). Nine participants felt worse during teleportation.",
+  "evidence": [
+    {
+      "source": "paper/clifton-2019",
+      "quote": "Of the 24 participants, 9 reported greater cybersickness during teleporting than steering locomotion.",
+      "locator": "§3.2"
+    }
+  ]
+}

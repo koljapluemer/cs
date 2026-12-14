@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "predicate": "related-question",
+  "subject": "question/display-latency",
+  "object": "question/minimum-frame-rate",
+  "reason": "Image update delay and rendered frame rate are separate technical variables that can vary together."
+}

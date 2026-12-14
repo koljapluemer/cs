@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "predicate": "narrows-question",
+  "subject": "question/display-latency",
+  "object": "question/causes-of-cybersickness",
+  "reason": "Motion-to-photon latency delays the image update that follows a physical head movement."
+}

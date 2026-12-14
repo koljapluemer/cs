@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "label": "Sickness scores rose after viewing a near target at odds with the headset’s focal distance",
+  "paper": "paper/johnson-2026",
+  "study": "johnson-2026",
+  "readFrom": "full text",
+  "comparison": "Moving near target with fixed display focus vs a baseline scene",
+  "measure": "Simulator Sickness Questionnaire (SSQ)",
+  "n": 38,
+  "design": "Within-subjects fixed-order baseline and exposure",
+  "exposure": "5 min for the experimental condition",
+  "headset": "Meta Quest 2",
+  "task": "Fixate on a patterned target moving in depth while seated",
+  "result": "Total SSQ rose after the near-target exposure (Holm-adjusted one-sided p = .00003, absolute dz = .81). Baseline and exposure differed on several visual dimensions.",
+  "evidence": [
+    {
+      "source": "paper/johnson-2026",
+      "quote": "These environments present content at distances well beyond the headset’s focal plane",
+      "locator": "§4.3; §6, Table 1"
+    }
+  ]
+}

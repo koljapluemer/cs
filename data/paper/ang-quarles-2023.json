@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "label": "Ang and Quarles (2023) · Systematic review of mitigation",
+  "title": "Reduction of cybersickness in head mounted displays use: A systematic review and taxonomy of current strategies",
+  "doi": "10.3389/frvir.2023.1027552",
+  "year": 2023,
+  "venue": "venue/frontiers-in-virtual-reality",
+  "authors": [
+    {
+      "person": "person/samuel-ang",
+      "org": "org/university-of-texas-at-san-antonio"
+    },
+    {
+      "person": "person/john-quarles",
+      "org": "org/university-of-texas-at-san-antonio"
+    }
+  ],
+  "funding": [
+    "U.S. National Science Foundation (IIS-2007041, IIS-2211785)"
+  ],
+  "preregistered": "not reported",
+  "read": "full text",
+  "foundVia": "Search for systematic reviews of VR cybersickness mitigation. Publisher full text."
+}

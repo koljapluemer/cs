@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "label": "A stable peripheral view did not clearly improve post-exposure sickness scores",
+  "paper": "paper/nie-2025",
+  "study": "nie-2025",
+  "readFrom": "full text",
+  "comparison": "Peripheral rest frame vs black vignette and unrestricted view",
+  "measure": "Simulator Sickness Questionnaire (SSQ)",
+  "n": 90,
+  "design": "Three between-subjects groups",
+  "exposure": "About 25 min planned",
+  "headset": "Meta Quest 2 via Oculus Link",
+  "task": "Joystick travel along paths with turns and obstacles",
+  "result": "SSQ change did not differ significantly among the rest frame, black vignette and unrestricted conditions (p = .69).",
+  "evidence": [
+    {
+      "source": "paper/nie-2025",
+      "quote": "indicated no significant difference among the",
+      "locator": "§5.1"
+    }
+  ]
+}

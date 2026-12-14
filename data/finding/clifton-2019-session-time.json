@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "label": "Cybersickness increased across 16-minute VR navigation trials",
+  "paper": "paper/clifton-2019",
+  "study": "clifton-2019",
+  "readFrom": "full text",
+  "comparison": "Earlier vs later ratings within navigation trials",
+  "measure": "Fast Motion Sickness Scale (FMS)",
+  "n": 24,
+  "design": "Within-subjects repeated ratings",
+  "exposure": "Four 16-min trials over two days",
+  "headset": "not reported",
+  "task": "Follow a route in Nature Treks VR",
+  "result": "Sickness ratings increased steadily during the trials (p < .001, partial η² = .451).",
+  "evidence": [
+    {
+      "source": "paper/clifton-2019",
+      "quote": "FMS scores increased steadily with the duration of each exposure to VR",
+      "locator": "§3.1"
+    }
+  ]
+}

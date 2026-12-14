@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:08:56Z",
+  "predicate": "inconclusive-on",
+  "subject": "finding/page-2023-flight-airflow",
+  "object": "claim/flight-airflow-vibration-reduces-sickness",
+  "reason": "The small trial found no clear benefit from the combination."
+}
