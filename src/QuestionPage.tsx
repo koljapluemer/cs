@@ -1,7 +1,9 @@
 import { Background, BaseEdge, Controls, EdgeLabelRenderer, getBezierPath, Handle, Position, ReactFlow, ReactFlowProvider, useReactFlow, type Edge, type EdgeProps, type NodeChangeset, type NodeProps } from '@xyflow/react'
+import { ArrowLeft, Highlighter } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { build, layout, scope, type GraphNode, type Layers, type Tally } from './graph.ts'
-import { choices, decode, describe, encode, type Rule } from './lens.ts'
+import { LeaveOut } from './LeaveOut.tsx'
+import { encode, type Rule } from './lens.ts'
 import { Icon, Kind } from './icons.tsx'
 import { NOT_REPORTED, type RecordOf } from './model.ts'
 import { Details } from './Details.tsx'
@@ -124,10 +126,10 @@ function Graph({ question, lens, layers, selected, highlighted, select }: {
   )
 }
 
-const LAYERS: { key: keyof Layers; label: string }[] = [
-  { key: 'conflicts', label: 'Conflicts' },
-  { key: 'flags', label: 'Red flags and caveats' },
-  { key: 'sources', label: 'Institutions and venues' },
+const LAYERS: { key: keyof Layers; label: string; icon: string }[] = [
+  { key: 'conflicts', label: 'Conflicts', icon: 'contradicts' },
+  { key: 'flags', label: 'Red flags and caveats', icon: 'red-flag' },
+  { key: 'sources', label: 'Institutions and venues', icon: 'org' },
 ]
 
 export function QuestionPage({ question, lens, setLens }: { question: RecordOf<'question'>; lens: Rule[]; setLens: (lens: Rule[]) => void }) {
@@ -154,36 +156,19 @@ export function QuestionPage({ question, lens, setLens }: { question: RecordOf<'
   return (
     <div className="page">
       <header>
-        <a href="#">All questions</a>
+        <a href="#" className="btn btn-sm btn-ghost -ml-3"><ArrowLeft className="icon" aria-hidden /> All questions</a>
         <h1>{question.label}</h1>
-        <div className="row">
+        <div className="toolbar">
           <fieldset>
             <legend>Show</legend>
-            {LAYERS.map(({ key, label }) => (
+            {LAYERS.map(({ key, label, icon }) => (
               <label key={key}>
-                <input type="checkbox" checked={layers[key]} onChange={() => setLayers({ ...layers, [key]: !layers[key] })} /> {label}
+                <input type="checkbox" className="toggle toggle-sm" checked={layers[key]} onChange={() => setLayers({ ...layers, [key]: !layers[key] })} />
+                <Icon of={icon} /> {label}
               </label>
             ))}
           </fieldset>
-          <label>
-            Leave out{' '}
-            <select value="" onChange={(e) => toggle(decode([e.target.value])[0])}>
-              <option value="" disabled>Choose…</option>
-              {choices(findings).filter((c) => c.values.length).map((c) => (
-                <optgroup key={c.field} label={c.group}>
-                  {c.values.map((value) => {
-                    const rule = { field: c.field, value }
-                    return <option key={value} value={encode(rule)} disabled={active.has(encode(rule))}>{describe(rule)}</option>
-                  })}
-                </optgroup>
-              ))}
-            </select>
-          </label>
-          {lens.map((rule) => (
-            <button key={encode(rule)} className="chip" onClick={() => toggle(rule)} title="Count this again">
-              {describe(rule)} <span aria-hidden>×</span>
-            </button>
-          ))}
+          <LeaveOut findings={findings} lens={lens} toggle={toggle} clear={() => setLens([])} />
         </div>
       </header>
       <div className="graph">
@@ -191,32 +176,41 @@ export function QuestionPage({ question, lens, setLens }: { question: RecordOf<'
           <Graph question={question.id} lens={lens} layers={layers} selected={selected} select={select} highlighted={readings.find((r) => r.id === reading)?.reliesOn ?? []} />
         </ReactFlowProvider>
       </div>
-      <aside>
+      {/* The key makes a newly selected record start at the top. */}
+      <aside key={selected} aria-label="Details">
         {selected ? (
-          <Details id={selected} select={select} lens={lens} toggle={toggle} />
+          <>
+            <button className="btn btn-sm btn-ghost -ml-3 mb-2" onClick={() => select()}><ArrowLeft className="icon" aria-hidden /> About this question</button>
+            <Details id={selected} select={select} lens={lens} toggle={toggle} />
+          </>
         ) : (
           <>
             {question.note && <p>{question.note}</p>}
-            {relatedQuestions.length > 0 && (
-              <>
-                <h2>Connected questions</h2>
-                <ul>
-                  {relatedQuestions.map(({ id, target, relation, reason }) => (
-                    <li key={id}>
-                      <span className="kind" title={reason}>{relation}</span>
-                      <a href={`#${target.id}`}>{target.label}</a>
-                    </li>
-                  ))}
-                </ul>
-              </>
-            )}
             <h2>Readings</h2>
-            <p className="quiet">Signed interpretations. Others can disagree by adding their own.</p>
+            <p className="quiet">{readings.length ? 'Signed interpretations. Others can disagree by adding their own.' : 'Nobody has written an interpretation of this evidence yet.'}</p>
             {readings.map((r) => (
-              <Details key={r.id} id={r.id} select={select} lens={lens} toggle={toggle}>
-                <button onClick={() => setReading(reading === r.id ? undefined : r.id)}>{reading === r.id ? 'Stop highlighting' : 'Highlight the findings it relies on'}</button>
-              </Details>
+              <div key={r.id} className="panel">
+                <Details id={r.id} select={select} lens={lens} toggle={toggle}>
+                  <button className="btn btn-sm" aria-pressed={reading === r.id} onClick={() => setReading(reading === r.id ? undefined : r.id)}>
+                    <Highlighter className="icon" aria-hidden /> {reading === r.id ? 'Stop highlighting' : 'Highlight the findings it relies on'}
+                  </button>
+                </Details>
+              </div>
             ))}
+            {relatedQuestions.length > 0 && <h2>Connected questions</h2>}
+            {['Broader', 'More specific', 'Related'].map((relation) => {
+              const group = relatedQuestions.filter((q) => q.relation === relation)
+              return group.length > 0 && (
+                <section key={relation}>
+                  <h3>{relation}</h3>
+                  <ul className="rows">
+                    {group.map(({ id, target, reason }) => (
+                      <li key={id} title={reason}><Icon of={relation} /><a href={`#${target.id}`}>{target.label}</a></li>
+                    ))}
+                  </ul>
+                </section>
+              )
+            })}
           </>
         )}
       </aside>

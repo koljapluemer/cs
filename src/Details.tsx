@@ -1,7 +1,8 @@
+import { ExternalLink, Eye } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { describe, encode, rulesAgainst, type Rule } from './lens.ts'
 import { Icon, Kind } from './icons.tsx'
-import { authorsOf, NOT_REPORTED, predicates, type RecordOf } from './model.ts'
+import { authorsOf, NOT_REPORTED, predicates, typeOf, type RecordOf } from './model.ts'
 import { about, accessOf, assertions, get, labelOf, ofType, readOf, records } from './store.ts'
 
 type Props = { id: string; select: (id?: string) => void; lens: Rule[]; toggle: (rule: Rule) => void; children?: ReactNode }
@@ -21,14 +22,14 @@ function Evidence({ items }: { items: RecordOf<'finding'>['evidence'] }) {
 
 function Toggle({ rule, lens, toggle }: { rule: Rule; lens: Rule[]; toggle: Props['toggle'] }) {
   const on = lens.some((r) => encode(r) === encode(rule))
-  return <button onClick={() => toggle(rule)}>{on ? 'Count again' : 'Leave out'}: {describe(rule)}</button>
+  return <button className="btn btn-sm" onClick={() => toggle(rule)}>{on ? <Eye className="icon" aria-hidden /> : <Icon of="left-out" />}<span>{on ? 'Count again' : 'Leave out'}: {describe(rule)}</span></button>
 }
 
 export function Details({ id, select, lens, toggle, children }: Props) {
   const r = records.get(id)
   if (!r) return null
   const link = (target: string) => <button className="text-link" onClick={() => select(target)}>{labelOf(target)}</button>
-  const toggles = (...rules: Rule[]) => <p className="buttons">{rules.map((rule) => <Toggle key={encode(rule)} rule={rule} lens={lens} toggle={toggle} />)}</p>
+  const toggles = (...rules: Rule[]) => <div className="buttons">{rules.map((rule) => <Toggle key={encode(rule)} rule={rule} lens={lens} toggle={toggle} />)}</div>
   const against = r.type === 'finding' ? rulesAgainst(lens, r) : []
   const comments = about(id, 'red-flag', 'caveat', 'disputes', 'possible-explanation')
   const access = r.type === 'paper' ? accessOf(id) : undefined
@@ -40,7 +41,7 @@ export function Details({ id, select, lens, toggle, children }: Props) {
     <article>
       <Kind record={r} />
       {r.type !== 'assertion' && <h2>{labelOf(id)}</h2>}
-      {against.length > 0 && <p className="notice"><Icon of="left-out" /> Left out: {against.map(describe).join('; ')}</p>}
+      {against.length > 0 && <p className="notice"><Icon of="left-out" /><span>Left out: {against.map(describe).join('; ')}</span></p>}
 
       {r.type === 'assertion' && (
         <>
@@ -63,21 +64,21 @@ export function Details({ id, select, lens, toggle, children }: Props) {
           ]} />
           <Evidence items={r.evidence} />
           <h3>What it says about the claims</h3>
-          <ul>{assertions.filter((a) => a.subject === id && ['supports', 'opposes', 'inconclusive-on'].includes(a.predicate)).map((a) => <li key={a.id}><Icon of={a.predicate} /> <b>{predicates[a.predicate].label}</b> “{labelOf(a.object!)}”. {a.reason}</li>)}</ul>
+          <ul className="rows">{assertions.filter((a) => a.subject === id && ['supports', 'opposes', 'inconclusive-on'].includes(a.predicate)).map((a) => <li key={a.id}><Icon of={a.predicate} /><div><b className="stance">{predicates[a.predicate].label}</b>{link(a.object!)}<p>{a.reason}</p></div></li>)}</ul>
         </>
       )}
       {r.type === 'paper' && (
         <>
           <p>{r.title}</p>
-          <p className="buttons">
-            {(r.doi !== NOT_REPORTED || r.url) && <a href={r.doi === NOT_REPORTED ? r.url : `https://doi.org/${r.doi}`} target="_blank" rel="noreferrer">Open the paper</a>}
-            {access?.status === 'free copy' && <a href={access.url} target="_blank" rel="noreferrer">Open a free copy</a>}
-          </p>
+          <div className="buttons">
+            {(r.doi !== NOT_REPORTED || r.url) && <a href={r.doi === NOT_REPORTED ? r.url : `https://doi.org/${r.doi}`} target="_blank" rel="noreferrer" className="btn btn-sm btn-primary"><ExternalLink className="icon" aria-hidden /> Open the paper</a>}
+            {access?.status === 'free copy' && <a href={access.url} target="_blank" rel="noreferrer" className="btn btn-sm"><ExternalLink className="icon" aria-hidden /> Open a free copy</a>}
+          </div>
           <Fields rows={[
             ['Year', r.year], ['Venue', r.venue === NOT_REPORTED ? r.venue : link(r.venue)], ['Publisher', publisher ? link(publisher) : NOT_REPORTED],
             ['Funding', r.funding === NOT_REPORTED ? NOT_REPORTED : r.funding.join(', ')],
             ['Preregistered', r.preregistered === NOT_REPORTED ? NOT_REPORTED : r.preregistered ? 'yes' : 'no'],
-            ['Access', access ? `${access.status}${access.abstract === 'public' ? '' : ', no public abstract'} (checked ${access.at.slice(0, 10)})` : 'not checked'],
+            ['Access', access ? <><Icon of={access.status} /> {access.status}{access.abstract === 'public' ? '' : ', no public abstract'} (checked {access.at.slice(0, 10)})</> : 'not checked'],
             ...(access?.note ? [['Access note', access.note] as [string, ReactNode]] : []),
             ['Read', readOf(r)],
             ...readings.map((x): [string, ReactNode] => ['Copy read', `${x.level}, ${x.copy}, version: ${x.version}${x.note ? `. ${x.note}` : ''}`]),
@@ -99,7 +100,7 @@ export function Details({ id, select, lens, toggle, children }: Props) {
       {r.type === 'claim' && (
         <>
           {r.note && <p>{r.note}</p>}
-          <ul>{assertions.filter((a) => a.object === id && a.predicate !== 'addresses').map((a) => <li key={a.id}><Icon of={a.predicate} /> <b>{predicates[a.predicate].label}</b>: {labelOf(get('finding', a.subject)!.paper)}, {link(a.subject)}. {a.reason}</li>)}</ul>
+          <ul className="rows">{assertions.filter((a) => a.object === id && a.predicate !== 'addresses').map((a) => <li key={a.id}><Icon of={a.predicate} /><div><b className="stance">{predicates[a.predicate].label}</b>{link(a.subject)}<p>{a.reason}</p><span className="quiet">{labelOf(get('finding', a.subject)!.paper)}</span></div></li>)}</ul>
         </>
       )}
       {children}
@@ -107,10 +108,10 @@ export function Details({ id, select, lens, toggle, children }: Props) {
       {comments.length > 0 && (
         <>
           <h3>Comments</h3>
-          <ul>{comments.map((a) => <li key={a.id}><Kind record={a} />{link(a.id)}</li>)}</ul>
+          <ul className="rows">{comments.map((a) => <li key={a.id}><div><Kind record={a} />{link(a.id)}</div></li>)}</ul>
         </>
       )}
-      <p className="quiet">Entered by {labelOf(r.by)}, {r.at.slice(0, 10)}</p>
+      <p className="byline"><Icon of={typeOf(r.by)} /> Entered by {labelOf(r.by)}, {r.at.slice(0, 10)}</p>
     </article>
   )
 }

@@ -1,5 +1,6 @@
 // One icon per record type and per predicate, the same everywhere.
 import {
+  ArrowDown, ArrowLeftRight, ArrowUp, Lock, LockOpen, SearchX,
   CircleDashed, CircleMinus, CirclePlus, CircleQuestionMark, Contrast, EyeOff, FileText, Flag, FlaskConical, Glasses, Landmark,
   Library, Lightbulb, MessageCircleX, MessageSquareText, Swords, TriangleAlert, User, Bot, type LucideIcon,
 } from 'lucide-react'
@@ -25,12 +26,21 @@ const ICONS: Record<string, LucideIcon> = {
   caveat: TriangleAlert,
   disputes: MessageCircleX,
   'left-out': EyeOff,
+  // How another question relates to this one
+  Broader: ArrowUp,
+  'More specific': ArrowDown,
+  Related: ArrowLeftRight,
+  // Access to a paper
+  open: LockOpen,
+  'free copy': LockOpen,
+  paywalled: Lock,
+  'not found': SearchX,
 }
 
-/** The icon for a record type, predicate or state. Only evidence has a colour, see style.css. */
+/** The icon for a record type, predicate, relation or state. Only evidence has a colour, see style.css. */
 export function Icon({ of }: { of: string }) {
   const Glyph = ICONS[of]
-  return Glyph ? <Glyph className={`icon ${of}`} aria-hidden /> : null
+  return Glyph ? <Glyph className={`icon ${of.replace(' ', '-')}`} aria-hidden /> : null
 }
 
 const iconKey = (r: AnyRecord) => (r.type === 'assertion' ? r.predicate : r.type)
