@@ -3,7 +3,7 @@ import type { Edge, Node } from '@xyflow/react'
 import ELK from 'elkjs/lib/elk.bundled.js'
 import { ratingGraph, rulesAgainst, type Rule } from './lens.ts'
 import { authorsOf, checks, NOT_REPORTED, STANCES, isStance, type AnyRecord, type RecordOf } from './model.ts'
-import { checkAnswer, findingChecks, isProblem, rateClaim, sharedDataGroups, type Rating } from './rate.ts'
+import { checkAnswer, findingChecks, independentGroups, isProblem, rateClaim, type Rating } from './rate.ts'
 import { about, assertions, get, ofType, records } from './store.ts'
 
 export type Layers = { conflicts: boolean; flags: boolean; sources: boolean }
@@ -12,7 +12,7 @@ export type ClaimData = { studies: Study[]; findings: number; conflicts: number;
 export type Relation = 'Broader' | 'More specific' | 'Related'
 /** Only on questions. `relation` is to the question that brought it in; the page's own question has none. */
 export type QuestionData = { open: boolean; claims: number; more: number; relation?: Relation }
-export type NodeData = { record: AnyRecord; column: number; off: boolean; question?: QuestionData; flagCount: number; caveatCount: number; commentsOpen: boolean; claim?: ClaimData; sameAuthors?: string[]; linked?: boolean }
+export type NodeData = { record: AnyRecord; column: number; off: boolean; question?: QuestionData; flagCount: number; caveatCount: number; commentsOpen: boolean; disagreement?: boolean; claim?: ClaimData; sameAuthors?: string[]; linked?: boolean }
 export type GraphNode = Node<NodeData>
 
 /** How `open` refers to a record's red flags and caveats, since a claim can also have findings to show. */
@@ -81,26 +81,14 @@ export function narrower(questionId: string, seen = new Set<string>()): string[]
 
 /** Independent studies on a question or any more specific one. */
 export function studiesUnder(questionId: string) {
-  const group = sharedDataGroups(assertions)
-  const sets: Map<string, Set<string>> = new Map()
+  const byStudy = new Map<string, Set<string>>()
   for (const f of scope([questionId, ...narrower(questionId)]).findings) {
     if (f.kind === 'pooled') continue
-    const papers = sets.get(f.study) ?? new Set<string>()
+    const papers = byStudy.get(f.study) ?? new Set<string>()
     papers.add(f.paper)
-    sets.set(f.study, papers)
+    byStudy.set(f.study, papers)
   }
-  let count = 0
-  for (const [study, papers] of sets) {
-    count++
-    for (const [other, candidates] of sets) {
-      if (other !== study && [...papers].some((p) => [...candidates].some((q) => p !== q && group(p) === group(q)))) {
-        for (const p of candidates) papers.add(p)
-        sets.delete(other)
-      }
-    }
-    sets.delete(study)
-  }
-  return count
+  return independentGroups([...byStudy.values()].map((papers) => ({ papers: [...papers] })), assertions).length
 }
 
 /**
@@ -116,37 +104,31 @@ export function pooledOn(claimId: string, lens: Rule[]): Study[] {
 }
 
 function evidenceDots(claimId: string, lens: Rule[], pooled: boolean): Study[] {
-  const byStudy = new Map<string, { finding: RecordOf<'finding'>; stance: string; counted: boolean }[]>()
   const graph = ratingGraph(lens)
-  const rating = rateClaim(claimId, graph)
-  for (const a of assertions) {
-    const finding = get('finding', a.subject)
-    if (!isStance(a.predicate) || a.object !== claimId || !finding || (finding.kind === 'pooled') !== pooled) continue
-    const counted = !rulesAgainst(lens, a).length && !rulesAgainst(lens, finding).length
-    byStudy.set(finding.study, [...(byStudy.get(finding.study) ?? []), { finding, stance: a.predicate, counted }])
-  }
   const order: string[] = [...STANCES, 'mixed']
-  return [...byStudy]
-    .filter(([study]) => !rating.studies.some((s) => s.study === study && !s.via && s.ignored?.startsWith('May share data')))
-    .map(([study, all]): Study => {
-      const trace = rating.studies.find((s) => s.study === study && !s.via && all.some((x) => s.papers.includes(x.finding.paper)))
-      const counted = all.filter((x) => x.counted && !trace?.ignored)
-      const measures = new Map<RecordOf<'finding'>, Set<string>>()
-      for (const x of counted.length ? counted : all) {
-        const votes = measures.get(x.finding) ?? new Set<string>()
-        votes.add(x.stance)
-        measures.set(x.finding, votes)
+  return rateClaim(claimId, graph).studies
+    .filter((study) => study.pooled === pooled && !study.ignored?.startsWith('May share data') && !study.ignored?.startsWith('A more direct route'))
+    .map((trace): Study => {
+      const byFinding = new Map<RecordOf<'finding'>, RecordOf<'assertion'>[]>()
+      for (const a of assertions) {
+        const f = get('finding', a.subject)
+        if (!isStance(a.predicate) || a.object !== (trace.via ?? claimId) || !f || f.study !== trace.study || (f.kind === 'pooled') !== pooled) continue
+        byFinding.set(f, [...(byFinding.get(f) ?? []), a])
       }
-      const stances = new Set([...measures.values()].map((votes) => votes.size > 1 ? 'inconclusive-on' : [...votes][0]))
-      const papers = [...new Set(all.map((x) => x.finding.paper))]
+      const counted = [...byFinding].filter(([f, a]) => graph.counts(f) && a.some(graph.counts))
+      const own = counted.length && !trace.ignored ? counted : [...byFinding]
+      const stances = new Set(own.map(([, links]) => {
+        const votes = new Set((trace.ignored ? links : links.filter(graph.counts)).map((a) => a.predicate))
+        return votes.size === 1 ? [...votes][0] : 'inconclusive-on'
+      }))
       return {
-        study,
-        stance: stances.size > 1 ? 'mixed' : [...stances][0],
-        counted: counted.length > 0,
+        study: `${trace.study}${trace.via ? ` via ${trace.via}` : ''}`,
+        stance: stances.size === 1 ? [...stances][0] : 'mixed',
+        counted: !trace.ignored,
         pooled,
-        readInFull: all.every((x) => x.finding.readFrom === 'full text'),
-        flags: new Set(all.flatMap((x) => findingChecks(x.finding, graph).filter(isProblem).flatMap((check) => check.judgments.map((a) => a.id)))).size,
-        papers,
+        readInFull: own.every(([f]) => f.readFrom === 'full text'),
+        flags: new Set(own.flatMap(([f]) => findingChecks(f, graph).filter(isProblem).flatMap((check) => check.judgments.map((a) => a.id)))).size,
+        papers: trace.papers,
       }
     })
     .sort((a, b) => order.indexOf(a.stance) - order.indexOf(b.stance))
@@ -201,7 +183,8 @@ export function build(page: string, lens: Rule[], layers: Layers, open: Readonly
     const emptied = !!claim?.studies.length && claim.studies.every((s) => !s.counted)
     const caveatCount = bySubject(record.id).filter((a) => a.predicate === 'caveat').length
     const question = record.type === 'question' ? questionData(record.id) : undefined
-    const data: NodeData = { record, column, off: off || emptied, flagCount, caveatCount, commentsOpen: open.has(commentsOf(record.id)), claim, question }
+    const disagreement = record.type === 'assertion' && judgmentDisagrees(record, lens)
+    const data: NodeData = { record, column, disagreement, off: off || emptied, flagCount, caveatCount, commentsOpen: open.has(commentsOf(record.id)), claim, question }
     nodes.set(record.id, { id: record.id, type: record.type, position: { x: 0, y: 0 }, data })
   }
   const edge = (id: string, source: string, target: string, kind: string, off = false, strength?: RecordOf<'assertion'>['strength']) =>
@@ -248,30 +231,31 @@ export function build(page: string, lens: Rule[], layers: Layers, open: Readonly
     const anchors = [...new Set([anchor, ...(a.also ?? [])])].filter((id) => nodes.has(id))
     if (!anchors.some((id) => layers.flags || nodes.get(id)?.data.commentsOpen)) continue
     node(a, COLUMN.rest, anchors.every(isOff) || rulesAgainst(lens, a).length > 0)
-    const kind = a.predicate === 'check' && a.answer === 'no' && checks[a.check!]?.no !== 'none' ? 'red-flag' : isStance(a.predicate) ? 'disputes' : a.predicate
+    const kind = a.predicate === 'check' && a.answer === 'no' && checks[a.check!]?.no && checks[a.check!].no !== 'none' ? 'red-flag' : isStance(a.predicate) ? 'disputes' : a.predicate
     for (const id of anchors) edge(`problem:${id}:${a.id}`, id, a.id, kind, isOff(a.id))
     comments(a.id, COMMENTS)
   }
   return { nodes: [...nodes.values()], edges }
 }
 
+function judgmentDisagrees(a: RecordOf<'assertion'>, lens: Rule[]) {
+  const live = about(a.subject).filter(ratingGraph(lens).counts)
+  if (a.predicate === 'check') return checkAnswer(live.filter((b) => b.predicate === 'check' && b.check === a.check)).disagreement
+  if (!isStance(a.predicate)) return false
+  const peers = live.filter((b) => b.object === a.object && isStance(b.predicate))
+  return new Set(peers.map((b) => b.predicate)).size > 1 || new Set(peers.map((b) => b.strength ?? 'weak')).size > 1
+}
+
 export function problemAssertions(lens: Rule[]) {
-  const graph = ratingGraph(lens)
-  const live = assertions.filter(graph.counts)
+  const live = assertions.filter(ratingGraph(lens).counts)
   const settled = new Set(live.filter((a) => a.predicate === 'settles').map((a) => a.object))
   return live.filter((a) => {
     if (a.predicate === 'caveat' || a.predicate === 'disputes') return true
     if (a.predicate === 'open-check') return !settled.has(a.id)
-    if (a.predicate === 'check') {
-      const rule = checks[a.check!]
-      const check = { rule, key: a.check!, ...checkAnswer(live.filter((b) => b.predicate === 'check' && b.subject === a.subject && b.check === a.check)) }
-      return check.disagreement || isProblem(check)
-    }
-    if (isStance(a.predicate)) {
-      const peers = live.filter((b) => b.subject === a.subject && b.object === a.object && isStance(b.predicate))
-      return new Set(peers.map((b) => b.predicate)).size > 1 || new Set(peers.map((b) => b.strength ?? 'weak')).size > 1
-    }
-    return false
+    if (judgmentDisagrees(a, lens)) return true
+    if (a.predicate !== 'check' || a.answer !== 'no') return false
+    const rule = checks[a.check!]
+    return isProblem({ rule, key: a.check!, answer: a.answer, judgments: [a], disagreement: false })
   })
 }
 

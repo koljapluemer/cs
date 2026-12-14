@@ -18,6 +18,19 @@ function Fields({ rows }: { rows: [string, ReactNode][] }) {
   return <dl>{rows.map(([name, value], i) => <div key={i}><dt>{name}</dt><dd className={value === NOT_REPORTED ? 'quiet' : ''}>{value}</dd></div>)}</dl>
 }
 
+function SearchFields({ search: r, link }: { search: RecordOf<'search'>; link: (id: string) => ReactNode }) {
+  return <>
+    <Fields rows={[
+      ['Where', r.where.join(', ')], ['Query', r.query],
+      ['Repeatable', r.repeatable ? 'yes' : 'no'], ['Results', r.results], ['Screened', r.screened],
+    ]} />
+    {r.note && <p>{r.note}</p>}
+    {r.added.length > 0 && <><h4>Added</h4><ul>{r.added.map((paper) => <li key={paper}>{link(paper)}</li>)}</ul></>}
+    <h4>Left out</h4>
+    {r.leftOut.length ? <ul>{r.leftOut.map((work) => <li key={work.work}><a href={work.work.startsWith('10.') ? `https://doi.org/${work.work}` : work.work}>{work.title}</a><p>{work.reason}</p></li>)}</ul> : <p>No potentially relevant works were left out.</p>}
+  </>
+}
+
 function Toggle({ rule, lens, toggle }: { rule: Rule; lens: Rule[]; toggle: (rule: Rule) => void }) {
   const on = lens.some((r) => encode(r) === encode(rule))
   return <button className="btn btn-sm" onClick={() => toggle(rule)}>{on ? <Eye className="icon" aria-hidden /> : <Icon of="left-out" />}<span>{on ? 'Count again' : 'Leave out'}: {describe(rule)}</span></button>
@@ -34,6 +47,7 @@ export function Details({ id, select, lens, toggle, page }: Props) {
   const proposals = assertions.filter((a) => a.predicate === 'proposes' && a.object === id)
   const paperChecks = r.type === 'person' ? ofType('paper').filter((p) => authorsOf(p).some((a) => a.person === id)).flatMap((p) => recordChecks(p, ratingGraph(lens))) : []
   const relatedClaims = r.type === 'claim' ? assertions.filter((a) => a.predicate === 'narrows-claim' && (a.subject === id || a.object === id)) : []
+  const checksShown = ['paper', 'finding', 'claim', 'org', 'venue'].includes(r.type)
   const access = r.type === 'paper' ? accessOf(id) : undefined
   const publisher = r.type === 'paper' ? get('venue', r.venue)?.publisher : undefined
   const readings = r.type === 'paper' ? ofType('reading').filter((x) => x.paper === id) : []
@@ -71,8 +85,9 @@ export function Details({ id, select, lens, toggle, page }: Props) {
             ['Participants', r.n], ['Design', r.design], ['Exposure', r.exposure], ['Headset', r.headset], ['Task', r.task],
           ]} />
           <Evidence items={r.evidence} />
+          <CheckDetails record={r} lens={lens} />
           <h3>What it says about the claims</h3>
-          <ul className="rows">{assertions.filter((a) => a.subject === id && ['supports', 'opposes', 'inconclusive-on'].includes(a.predicate)).map((a) => <li key={a.id}><Icon of={a.predicate} /><div><b className="stance">{predicates[a.predicate].label}</b>{link(a.object!)}<p>{a.reason}</p></div></li>)}</ul>
+          <ul className="rows">{assertions.filter((a) => a.subject === id && ['supports', 'opposes', 'inconclusive-on'].includes(a.predicate)).map((a) => <li key={a.id}><Icon of={a.predicate} /><div><button className="stance text-link" onClick={() => select(a.id)}>{predicates[a.predicate].label}{a.strength && ` · ${a.strength} fit`}</button>{link(a.object!)}<p>{a.reason}</p></div></li>)}</ul>
         </>
       )}
       {r.type === 'paper' && (
@@ -91,6 +106,7 @@ export function Details({ id, select, lens, toggle, page }: Props) {
             ...readings.map((x): [string, ReactNode] => ['Copy read', `${x.level}, ${x.copy}, version: ${x.version}${x.note ? `. ${x.note}` : ''}`]),
             ['Found via', r.foundVia],
           ]} />
+          <CheckDetails record={r} lens={lens} />
           <h3>Authors</h3>
           {r.authors === NOT_REPORTED && <p className="quiet">{NOT_REPORTED}</p>}
           <ul>{authorsOf(r).map((a) => <li key={a.person}>{link(a.person)}, {a.org === NOT_REPORTED ? 'institution not reported' : link(a.org)}</li>)}</ul>
@@ -133,22 +149,19 @@ export function Details({ id, select, lens, toggle, page }: Props) {
         </>
       )}
 
-      <CheckDetails record={r} lens={lens} />
+      {checksShown && r.type !== 'paper' && r.type !== 'finding' && <CheckDetails record={r} lens={lens} />}
       {proposals.length > 0 && <section><h3>Proposed by</h3><ul className="rows">
         {proposals.map((a) => <li key={a.id}><Icon of="proposes" /><div>{link(a.subject)}<p>{a.reason}</p>{a.evidence && <Evidence items={a.evidence} />}</div></li>)}
       </ul></section>}
       {searchList.length > 0 && <section><h3>Searches</h3>
-        {searchList.map((search) => <p key={search.id}>{link(search.id)} · {search.at.slice(0, 10)}</p>)}
+        {searchList.map((search) => <details key={search.id}>
+          <summary>{search.lookedFor} · {search.where.join(', ')} · {search.at.slice(0, 10)}</summary>
+          <SearchFields search={search} link={link} />
+        </details>)}
       </section>}
       {r.type === 'search' && <>
-        <Fields rows={[
-          ['About', link(r.about)], ['Looked for', r.lookedFor], ['Where', r.where.join(', ')], ['Query', r.query],
-          ['Repeatable', r.repeatable ? 'yes' : 'no'], ['Results', r.results], ['Screened', r.screened],
-        ]} />
-        {r.note && <p>{r.note}</p>}
-        {r.added.length > 0 && <><h3>Added</h3><ul>{r.added.map((paper) => <li key={paper}>{link(paper)}</li>)}</ul></>}
-        <h3>Left out</h3>
-        {r.leftOut.length ? <ul>{r.leftOut.map((work) => <li key={work.work}><a href={work.work.startsWith('10.') ? `https://doi.org/${work.work}` : work.work}>{work.title}</a><p>{work.reason}</p></li>)}</ul> : <p>No potentially relevant works were left out.</p>}
+        <Fields rows={[[ 'About', link(r.about)], ['Looked for', r.lookedFor]]} />
+        <SearchFields search={r} link={link} />
       </>}
       {comments.length > 0 && (
         <>

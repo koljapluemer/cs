@@ -1,7 +1,7 @@
 // A lens is a list of rules that set evidence aside. It lives in the URL, so a view can be shared.
 import { authorsOf, checks, FREE, NOT_REPORTED, type RecordOf } from './model.ts'
 import { checkAnswer, type Graph } from './rate.ts'
-import { about, accessOf, get, labelOf, newest, ofType, records } from './store.ts'
+import { about, accessOf, get, labelOf, newest, records } from './store.ts'
 
 export type Field = 'paper' | 'person' | 'org' | 'venue' | 'publisher' | 'check' | 'read' | 'access' | 'by' | 'smaller-than' | 'older-than'
 export type Rule = { field: Field; value: string }
@@ -62,6 +62,12 @@ const distinct = (values: (string | undefined)[]) => [...new Set(values.filter((
 /** Everything a question's findings could be devalued by. */
 export function choices(findings: RecordOf<'finding'>[]): { group: string; field: Field; values: string[] }[] {
   const papers = distinct(findings.map((f) => f.paper)).map((id) => get('paper', id)!)
+  const judgments = findings.flatMap((f) => about(f.id))
+  const judges = distinct([
+    ...findings.map((f) => f.by), ...judgments.map((a) => a.by),
+    ...papers.flatMap((p) => about(p.id, 'check').map((a) => a.by)),
+    ...judgments.flatMap((a) => a.object?.startsWith('claim/') ? about(a.object, 'check').map((c) => c.by) : []),
+  ])
   const venues = distinct(papers.map((p) => p.venue))
   const found = (field: Field, values: string[]) => values.filter((value) => findings.some((f) => matches({ field, value }, f)))
   return [
@@ -74,7 +80,7 @@ export function choices(findings: RecordOf<'finding'>[]): { group: string; field
     { group: 'Venue', field: 'venue', values: venues },
     { group: 'Institution', field: 'org', values: distinct(papers.flatMap((p) => authorsOf(p).map((a) => a.org))) },
     { group: 'Author', field: 'person', values: distinct(papers.flatMap((p) => authorsOf(p).map((a) => a.person))) },
-    { group: 'Who entered it', field: 'by', values: ofType('agent').map((a) => a.id).filter((id) => findings.some((f) => f.by === id)) },
+    { group: 'Who entered it', field: 'by', values: judges },
   ]
 }
 

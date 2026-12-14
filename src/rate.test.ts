@@ -99,3 +99,13 @@ test('claim checks can block rating or add a wording notice without changing evi
   assert.ok(rating.limits.includes('Potentially misleading wording.'))
   assert.equal(rateClaim(claim, graph([...records, clear])).state, "can't be rated")
 })
+
+test('paper-only retraction excludes its findings from the weighted count', () => {
+  const a = finding('a')
+  const paper = { ...base, type: 'paper', id: a.paper, label: 'Paper' } as RecordOf<'paper'>
+  const retracted = link('check', paper.id, undefined, { check: 'not-retracted', answer: 'no' })
+  const rating = rateClaim(claim, graph([...evidence(a), paper, retracted]))
+  assert.equal(rating.for, 0)
+  assert.equal(rating.state, "couldn't tell")
+  assert.equal(rating.studies[0].ignored, 'Disqualified by a check')
+})

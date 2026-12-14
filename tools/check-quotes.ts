@@ -15,7 +15,8 @@ const newestSource = newestId(source)
 let checked = 0
 let missing = 0
 for (const r of loadCurrent()) {
-  for (const e of ('evidence' in r && r.evidence) || []) {
+  const origin = r.type === 'claim' && typeof r.origin === 'object' && 'source' in r.origin ? [r.origin] : []
+  for (const e of [...(('evidence' in r && r.evidence) || []), ...origin]) {
     if (e.source !== newestSource) continue
     checked++
     // "…" marks an omission; each part must occur, in order.

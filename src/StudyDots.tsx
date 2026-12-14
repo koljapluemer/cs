@@ -5,6 +5,7 @@ import type { Rule } from './lens.ts'
 import type { RecordOf } from './model.ts'
 import { labelOf } from './store.ts'
 
+const noLens: Rule[] = []
 const STANCE_LABELS: Record<string, string> = { supports: 'for', opposes: 'against', 'inconclusive-on': 'inconclusive', mixed: 'mixed' }
 
 const tally = (studies: Study[]) =>
@@ -52,7 +53,7 @@ export function StudyDots({ studies, pooled = [], claim }: { studies: Study[]; p
 
 /** One group per claim, because "for" and "against" only mean something for a specific claim. */
 export function ClaimDots({ claims }: { claims: RecordOf<'claim'>[] }) {
-  const rows = claims.map((claim) => ({ claim, studies: studiesOn(claim.id, []) })).filter((r) => r.studies.length)
+  const rows = claims.map((claim) => ({ claim, studies: studiesOn(claim.id, noLens) })).filter((r) => r.studies.length)
   return rows.length > 0 && <span className="claim-dots">{rows.map(({ claim, studies }) => <StudyDots key={claim.id} studies={studies} claim={claim.label} />)}</span>
 }
 

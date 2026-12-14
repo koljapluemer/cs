@@ -27,7 +27,7 @@ const FIELD_OF: Partial<Record<string, Field>> = { paper: 'paper', org: 'org', v
 function Card({ data, selected }: NodeProps<GraphNode>) {
   const { record: r, off, flagCount, caveatCount, commentsOpen, claim, question, sameAuthors: shared, linked } = data
   const { fold, select, lens, toggle, allFlags } = useContext(CardContext)
-  const kind = r.type === 'assertion' ? (r.check && r.answer === 'no' && checks[r.check]?.no !== 'none' ? 'red-flag' : r.predicate) : r.type
+  const kind = r.type === 'assertion' ? (r.check && r.answer === 'no' && checks[r.check]?.no && checks[r.check].no !== 'none' ? 'red-flag' : r.predicate) : r.type
   const actions: Action[] = [{ label: 'Details', icon: Info, pressed: selected, onClick: () => select(selected ? undefined : r.id) }]
   if (r.type === 'paper' && paperUrl(r)) actions.push({ label: 'Open the paper in a new tab', icon: ExternalLink, href: paperUrl(r)!, external: true })
   if (question?.relation) actions.push({ label: 'Open on its own', icon: Maximize2, href: `#${r.id}` })
@@ -46,20 +46,20 @@ function Card({ data, selected }: NodeProps<GraphNode>) {
     pills.push({ key: 'findings', open: claim.open, count: claim.findings, label, toggle: () => fold(r.id) })
   }
   const remarks = [flagCount && plural(flagCount, 'problem or open check', 'problems and open checks'), caveatCount && plural(caveatCount, 'caveat')].filter(Boolean).join(' and ')
-  if (remarks && r.type !== 'assertion' && !allFlags) pills.push({ key: 'comments', icon: flagCount ? 'red-flag' : 'caveat', open: commentsOpen, count: flagCount + caveatCount, label: remarks, toggle: () => fold(commentsOf(r.id)) })
+  if (remarks && r.type !== 'assertion' && !allFlags) pills.push({ key: 'comments', icon: flagCount ? 'open-check' : 'caveat', open: commentsOpen, count: flagCount + caveatCount, label: remarks, toggle: () => fold(commentsOf(r.id)) })
   return (
     <div className={`record ${kind} ${off ? 'off' : ''} ${question && !question.open ? 'folded' : ''} ${selected ? 'selected' : ''}`}>
       <Handle type="target" position={Position.Left} isConnectable={false} />
       {r.type === 'paper' && <Footprint paper={r.id} />}
       {question?.relation ? <span className="kind"><Icon of={question.relation} /><span>{question.relation} question</span></span> : <Kind record={r} />}
-      {r.type === 'assertion' ? <span className="line-clamp-4">{r.label ?? r.reason}</span> : <strong>{labelOf(r.id)}</strong>}
+      {r.type === 'assertion' ? <span className="line-clamp-4">{data.disagreement && <b>Judges disagree · </b>}{r.label ?? r.reason}</span> : <strong>{labelOf(r.id)}</strong>}
       {r.type === 'finding' && <span className="quiet">{r.measure && `${r.measure} · `}n {r.n === NOT_REPORTED ? 'not reported' : `= ${r.n}`}</span>}
       {r.type === 'paper' && readOf(r) !== 'full text' && <span className="quiet">{readOf(r)}</span>}
       {question?.relation && <span className="quiet">{countStudies(studiesUnder(r.id))}</span>}
       {(r.type === 'paper' || r.type === 'finding') && <CheckMarks record={r} lens={lens} />}
       {claim && <><StudyDots studies={claim.studies} pooled={claim.pooled} /><ClaimRating rating={claim.rating} /></>}
       {claim && claim.conflicts > 0 && <span className="remark"><Icon of="contradicts" /> {claim.conflicts} conflict{claim.conflicts > 1 ? 's' : ''} between findings</span>}
-      {flagCount > 0 && <span className="remark"><Icon of="red-flag" /> {plural(flagCount, 'problem or open check', 'problems and open checks')}</span>}
+      {flagCount > 0 && <span className="remark"><Icon of="open-check" /> {plural(flagCount, 'problem or open check', 'problems and open checks')}</span>}
       {caveatCount > 0 && <span className="remark"><Icon of="caveat" /> {plural(caveatCount, 'caveat')}</span>}
       {off && <span className="remark"><Icon of="left-out" /> Left out</span>}
       <Handle type="source" position={Position.Right} isConnectable={false} />
@@ -140,7 +140,7 @@ function Graph({ question, lens, layers, open, selected }: { question: string; l
 
 const LAYERS: { key: keyof Layers; label: string; icon: string }[] = [
   { key: 'conflicts', label: 'Conflicts', icon: 'contradicts' },
-  { key: 'flags', label: 'Problems and open checks', icon: 'red-flag' },
+  { key: 'flags', label: 'Problems and open checks', icon: 'open-check' },
   { key: 'sources', label: 'Institutions and venues', icon: 'org' },
 ]
 

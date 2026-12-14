@@ -9,7 +9,7 @@
     "wanted": "node tools/wanted.ts",
     "often-cited": "node tools/often-cited.ts",
     "suggest-links": "node tools/suggest-links.ts",
-    "test": "node --test src/*.test.ts",
+    "test": "node --test --test-isolation=none src/*.test.ts",
     "ratings": "node tools/ratings.ts",
     "gaps": "node tools/gaps.ts"
   },

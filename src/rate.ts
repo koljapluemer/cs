@@ -18,7 +18,7 @@ export type State = typeof STATES[number]
 type Side = 'for' | 'against'
 type Assertion = RecordOf<'assertion'>
 type Finding = RecordOf<'finding'>
-export type StudyRating = { study: string; for: number; against: number; via?: string; ignored?: string; steps: string[]; papers: string[] }
+export type StudyRating = { study: string; for: number; against: number; via?: string; ignored?: string; steps: string[]; papers: string[]; pooled: boolean }
 export type Rating = {
   state: State
   side?: Side
@@ -49,19 +49,35 @@ export function checkAnswer(judgments: Assertion[]) {
   return { answer: answers.size > 1 ? "can't tell" as const : judgments[0]?.answer, disagreement: answers.size > 1, judgments }
 }
 
+const comparisonKind = (finding: Finding) => finding.kind ?? 'comparison'
+const appliesTo = (rule: typeof checks[string], kind: ReturnType<typeof comparisonKind>) =>
+  !rule.kinds || rule.kinds.includes(kind)
+
 export function recordChecks(record: AnyRecord, graph: Graph) {
   const own = assertionsIn(graph).filter((a) => a.subject === record.id && a.predicate === 'check')
-  return Object.entries(checks).flatMap(([key, rule]) =>
-    rule.on.includes(record.type) && (record.type !== 'finding' || !rule.kinds || rule.kinds.includes(record.kind ?? 'comparison'))
-      ? [{ key, rule, ...checkAnswer(own.filter((a) => a.check === key)) }] : [],
-  )
+  const kinds = record.type === 'paper' ? new Set([...graph.records.values()].flatMap((r) =>
+    r.type === 'finding' && r.paper === record.id ? [comparisonKind(r)] : [],
+  )) : undefined
+  return Object.entries(checks).flatMap(([key, rule]) => {
+    if (!rule.on.includes(record.type)) return []
+    const judgments = own.filter((a) => a.check === key)
+    if (record.type === 'finding' && !appliesTo(rule, comparisonKind(record))) return []
+    if (kinds && rule.kinds && !judgments.length && ![...kinds].some((kind) => appliesTo(rule, kind))) return []
+    return [{ key, rule, ...checkAnswer(judgments) }]
+  })
 }
 
 /** A finding's own judgment takes precedence over a paper-wide judgment on the same check. */
 export function findingChecks(finding: Finding, graph: Graph) {
   const paper = graph.records.get(finding.paper)
+  const own = new Map(recordChecks(finding, graph).map((check) => [check.key, check]))
   const inherited = new Map(paper ? recordChecks(paper, graph).map((check) => [check.key, check]) : [])
-  return recordChecks(finding, graph).map((check) => check.answer ? check : inherited.get(check.key) ?? check)
+  return Object.keys(checks).flatMap((key) => {
+    const check = own.get(key)
+    const paperCheck = inherited.get(key)
+    const effective = check?.answer ? check : paperCheck ?? check
+    return effective && appliesTo(effective.rule, comparisonKind(finding)) ? [effective] : []
+  })
 }
 
 export function isProblem(check: ReturnType<typeof recordChecks>[number]) {
@@ -81,6 +97,19 @@ export function sharedDataGroups(links: Assertion[]) {
     if (first !== second) parent.set(second, first)
   }
   return group
+}
+
+/** Different study keys in the same paper can represent different participants. */
+export function independentGroups<T extends { papers: string[] }>(studies: T[], links: Assertion[]): T[][] {
+  const group = sharedDataGroups(links)
+  const shared = (a: T, b: T) => a.papers.some((p) => b.papers.some((q) => p !== q && group(p) === group(q)))
+  const components: T[][] = []
+  for (const study of studies) {
+    const joined = components.filter((c) => c.some((other) => shared(study, other)))
+    for (const c of joined) components.splice(components.indexOf(c), 1)
+    components.push([study, ...joined.flat()])
+  }
+  return components
 }
 
 function routesTo(claim: string, links: Assertion[]) {
@@ -134,7 +163,7 @@ function weighFinding(finding: Finding, links: Assertion[], graph: Graph, limits
   return { for: stance === 'supports' ? weight : 0, against: stance === 'opposes' ? weight : 0, steps, disqualified: quality === 0 }
 }
 
-type StudyCandidate = StudyRating & { depth: number; pooled: boolean }
+type StudyCandidate = StudyRating & { depth: number }
 
 const ratings = new WeakMap<Graph, Map<string, Rating>>()
 export function rateClaim(claimId: string, graph: Graph): Rating {
@@ -211,20 +240,9 @@ function calculateClaim(claimId: string, graph: Graph): Rating {
   }
 
   const activeIndividuals = candidates.filter((s) => !s.pooled && !s.ignored)
-  const group = sharedDataGroups(links)
-  const components: { groups: Set<string>; studies: StudyCandidate[] }[] = []
-  for (const study of activeIndividuals) {
-    const keys = new Set(study.papers.map(group))
-    const joined = components.filter((c) => [...keys].some((key) => c.groups.has(key)))
-    // Different study keys in the same paper can be independent. Join only when
-    // the vocabulary explicitly links different papers as potentially sharing data.
-    const shared = joined.filter((c) => c.studies.some((s) => s.papers.some((p) => study.papers.some((q) => p !== q && group(p) === group(q)))))
-    for (const c of shared) components.splice(components.indexOf(c), 1)
-    components.push({ groups: new Set([...keys, ...shared.flatMap((c) => [...c.groups])]), studies: [study, ...shared.flatMap((c) => c.studies)] })
-  }
   const heaviest = (a: StudyCandidate, b: StudyCandidate) => weightOf(b) - weightOf(a) || a.depth - b.depth || a.study.localeCompare(b.study)
-  for (const component of components) {
-    for (const s of component.studies.sort(heaviest).slice(1)) s.ignored = 'May share data with a study that contributes more weight'
+  for (const component of independentGroups(activeIndividuals, links)) {
+    for (const s of component.sort(heaviest).slice(1)) s.ignored = 'May share data with a study that contributes more weight'
   }
   const pooled = candidates.filter((s) => s.pooled && !s.ignored).sort(heaviest)
   for (const s of pooled.slice(activeIndividuals.length ? 0 : 1))

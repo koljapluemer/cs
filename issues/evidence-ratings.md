@@ -1,7 +1,7 @@
 # Evidence ratings: checks, searches and calculated ratings
 
-**Status:** agreed with the user on 2026-12-14, not started. Written to be carried out in a
-new session without that conversation. It replaces the proposal in
+**Status:** steps 1–5 implemented on 2026-12-14. The virtual-nose trial is at the review
+point before the remaining questions. It replaces the proposal in
 [problem-nodes.md](problem-nodes.md), and covers the counting part of
 [pooled-results.md](pooled-results.md) and the data part of [paper-links.md](paper-links.md).
 
@@ -251,7 +251,7 @@ older than two years, links without a strength, and claims without an origin.
 
 ## 3. The site
 
-Read "Principles the user set for the interface" in [README.md](README.md) first. Also keep the
+Read "Principles the user set for the interface" in [issues/README.md](README.md) first. Also keep the
 rule in `src/icons.tsx` and `src/style.css` that colour never says anything alone.
 
 - **Row of checks**, a new `src/CheckMarks.tsx`, on paper and finding cards and in their details.
