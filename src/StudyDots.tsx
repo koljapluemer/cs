@@ -1,6 +1,6 @@
 // A claim's evidence at a glance: one dot per independent study, so thin evidence looks thin.
 import { ChevronDown, Info } from 'lucide-react'
-import { studiesOn, type Study } from './graph.ts'
+import { pooledOn, studiesOn, type Study } from './graph.ts'
 import type { Rule } from './lens.ts'
 import type { RecordOf } from './model.ts'
 import { labelOf } from './store.ts'
@@ -18,18 +18,18 @@ const describeStudy = (s: Study) =>
     s.papers.map(labelOf).join('; '),
     STANCE_LABELS[s.stance],
     s.readInFull ? 'read in full' : 'not read in full',
-    ...(s.flags ? [`${s.flags} red flag${s.flags > 1 ? 's' : ''}`] : []),
+    ...(s.flags ? [`${s.flags} weighted check${s.flags > 1 ? 's' : ''} answered no`] : []),
     ...(s.counted ? [] : ['left out']),
   ].join('\n')
 
-type Look = Pick<Study, 'stance' | 'readInFull' | 'flags' | 'counted'>
+type Look = Pick<Study, 'stance' | 'readInFull' | 'flags' | 'counted' | 'pooled'>
 
 /** The same signs as the stance icons, drawn so that they can also be hollow and carry a flag. */
-function Dot({ look: { stance, readInFull, flags, counted }, title }: { look: Look; title?: string }) {
+function Dot({ look: { stance, readInFull, flags, counted, pooled }, title }: { look: Look; title?: string }) {
   return (
     <svg viewBox="0 0 18 18" className={`dot ${stance} ${readInFull ? 'full' : ''} ${counted ? '' : 'off'}`} aria-hidden>
       {title && <title>{title}</title>}
-      <circle className="ring" cx="8" cy="10" r="6.25" />
+      {pooled ? <rect className="ring" x="2.5" y="4.5" width="11" height="11" rx="1" /> : <circle className="ring" cx="8" cy="10" r="6.25" />}
       {stance === 'inconclusive-on' && readInFull && <circle className="core" cx="8" cy="10" r="3.5" />}
       {stance === 'mixed' && <path className="half" d="M8 3.75a6.25 6.25 0 0 1 0 12.5z" />}
       {(stance === 'supports' || stance === 'opposes') && <path className="sign" d={stance === 'supports' ? 'M5 10h6M8 7v6' : 'M5 10h6'} />}
@@ -39,12 +39,13 @@ function Dot({ look: { stance, readInFull, flags, counted }, title }: { look: Lo
 }
 
 /** Pass `claim` where the claim's text isn't next to the dots, so that hovering tells what they are about. */
-export function StudyDots({ studies, claim }: { studies: Study[]; claim?: string }) {
-  if (!studies.length) return <span className="quiet">No studies yet</span>
+export function StudyDots({ studies, pooled = [], claim }: { studies: Study[]; pooled?: Study[]; claim?: string }) {
+  if (!studies.length && !pooled.length) return <span className="quiet">No studies yet</span>
   const words = tally(studies).map((t) => `${t.counted} ${STANCE_LABELS[t.stance]}`).join(', ')
   return (
-    <span className="dots" role="img" aria-label={`${claim ?? 'Studies'}: ${words}`}>
-      {studies.map((s) => <Dot key={s.study} look={s} title={claim ? `${claim}\n\n${describeStudy(s)}` : describeStudy(s)} />)}
+    <span className="dots" role="img" aria-label={`${claim ?? 'Studies'}: ${[words, pooled.length ? `${pooled.length} pooled results` : ''].filter(Boolean).join(', ')}`}>
+      {!studies.length && <span className="quiet">Only pooled results</span>}
+      {[...studies, ...pooled].map((s) => <Dot key={`${s.pooled}:${s.study}`} look={s} title={claim ? `${claim}\n\n${describeStudy(s)}` : describeStudy(s)} />)}
     </span>
   )
 }
@@ -60,7 +61,7 @@ export function TallyLine({ claim, lens }: { claim: string; lens: Rule[] }) {
   const studies = studiesOn(claim, lens)
   return (
     <span className="tally">
-      <StudyDots studies={studies} />
+      <StudyDots studies={studies} pooled={pooledOn(claim, lens)} />
       {tally(studies).map((t) => (
         <span key={t.stance} className={t.counted ? '' : 'off'}>
           {t.counted} {STANCE_LABELS[t.stance]}
@@ -77,7 +78,8 @@ const LEGEND: [Partial<Look>, string][] = [
   [{ stance: 'inconclusive-on' }, 'inconclusive'],
   [{ stance: 'mixed' }, 'mixed results'],
   [{ readInFull: false }, 'hollow: we haven’t read it in full'],
-  [{ flags: 1 }, 'has red flags'],
+  [{ flags: 1 }, 'a weighted check was answered no'],
+  [{ pooled: true }, 'pooled result'],
 ]
 
 export function Legend({ grouped = false }: { grouped?: boolean }) {
@@ -85,9 +87,9 @@ export function Legend({ grouped = false }: { grouped?: boolean }) {
     <>
       <button className="btn btn-sm" popoverTarget="legend" style={{ anchorName: '--legend' }}><Info className="icon" aria-hidden /> Legend <ChevronDown className="icon" aria-hidden /></button>
       <div id="legend" popover="auto" className="menu-panel legend" style={{ positionAnchor: '--legend' }}>
-        <p>Each dot is one study.</p>
+        <p>Each circle is one study.</p>
         <ul>{LEGEND.map(([look, text]) => <li key={text}><Dot look={{ stance: 'supports', readInFull: true, flags: 0, counted: true, ...look }} /> {text}</li>)}</ul>
-        <p className="quiet">No flag can also mean that nobody has looked closely yet.{grouped && ' Each group of dots is about one claim; hover to see which. The broadest questions only show a count.'}</p>
+        <p className="quiet">Unchecked items have no pennant.{grouped && ' Each group of dots is about one claim; hover to see which. The broadest questions only show a count.'}</p>
         {!grouped && <p className="quiet">Point at a paper to see its links to the others. Arrows lead to the papers it cites. Public reference lists have gaps, so there may be more.</p>}
         {grouped && <p className="quiet">Bigger cards have more studies, counting those under more specific questions. More studies doesn’t mean a clearer answer.</p>}
       </div>

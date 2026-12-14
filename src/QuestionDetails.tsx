@@ -5,6 +5,7 @@ import type { Rule } from './lens.ts'
 import { predicates, type RecordOf } from './model.ts'
 import { cardOf, Sketch } from './Sketch.tsx'
 import { about, labelOf, plural } from './store.ts'
+import { QuestionRating } from './Ratings.tsx'
 import { TallyLine } from './StudyDots.tsx'
 
 export const countStudies = (n: number) => (n === 0 ? 'No studies yet' : plural(n, 'study', 'studies'))
@@ -31,6 +32,7 @@ export function QuestionDetails({ question, lens, select }: { question: RecordOf
     <>
       <Sketch of={cardOf(question.id)} />
       <p className="quiet">{countStudies(studiesUnder(question.id))}{specific.length > 0 && ', including more specific questions'}</p>
+      <QuestionRating id={question.id} lens={lens} />
       {question.note && <p>{question.note}</p>}
       {about(question.id, 'key-question').map((a) => <div key={a.id} className="panel"><KeyMark /><p>{a.reason}</p><Reviews of={a.id} /></div>)}
       <h3>Claims</h3>

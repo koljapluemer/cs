@@ -1,11 +1,13 @@
 // How a paper is linked to the other papers we have.
 import { questionsWith } from './graph.ts'
 import { Icon } from './icons.tsx'
-import { citations, labelOf, referencesOf, sameAuthors } from './store.ts'
+import { PAPER_LINKS, predicates } from './model.ts'
+import { assertions, citations, labelOf, referencesOf, sameAuthors } from './store.ts'
 import { hashFor } from './url.ts'
 
 export function PaperLinks({ id, page, select }: { id: string; page?: string; select: (id: string) => void }) {
   const list = referencesOf(id)
+  const judged = assertions.filter((a) => PAPER_LINKS.includes(a.predicate) && (a.subject === id || a.object === id))
   const cites = citations.filter((c) => c.citing === id).map((c) => ({ paper: c.cited, names: [] as string[] }))
   const citedBy = citations.filter((c) => c.cited === id).map((c) => ({ paper: c.citing, names: [] as string[] }))
   const group = (title: string, icon: string, papers: typeof cites, none?: string) =>
@@ -41,6 +43,18 @@ export function PaperLinks({ id, page, select }: { id: string; page?: string; se
           </ul>
         </section>
       )}
+      {judged.length > 0 && <section>
+        <h3>Other paper links</h3>
+        <ul className="rows">{judged.map((a) => {
+          const outgoing = a.subject === id
+          const other = outgoing ? a.object! : a.subject
+          return <li key={a.id}><Icon of={a.predicate} /><div>
+            <b className="stance">{outgoing || a.predicate === 'may-share-data-with' ? predicates[a.predicate].label : `Incoming · ${predicates[a.predicate].label}`}</b>
+            <button className="text-link" onClick={() => select(other)}>{labelOf(other)}</button>
+            <p>{a.reason}</p>
+          </div></li>
+        })}</ul>
+      </section>}
       {group('Cites', 'cites', cites, list ? 'No citation of another paper here was found.' : 'No public reference list was found.')}
       {group('Cited by', 'cited-by', citedBy, 'No citation by another paper here was found.')}
       {list && <p className="quiet small">Only papers on this site are listed. {Math.min(list.cites.length, list.entries)} of this paper’s {list.entries} references could be identified, through {list.sources.join(' and ')} on {list.at.slice(0, 10)}.</p>}

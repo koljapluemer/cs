@@ -6,7 +6,7 @@ import { BendingEdge } from './BendingEdge.tsx'
 import { ActionRow, TOUCH, ZoomForStyles, type Action } from './CardActions.tsx'
 import { Details } from './Details.tsx'
 import { DetailsPopup } from './DetailsPopup.tsx'
-import { narrower, scope, studiesUnder } from './graph.ts'
+import { narrower, proposedUnder, scope, studiesUnder } from './graph.ts'
 import { Icon } from './icons.tsx'
 import { mapLayout } from './mapLayout.ts'
 import type { RecordOf } from './model.ts'
@@ -46,6 +46,15 @@ const roots = summaries.filter((s) => !narrows.some((a) => a.subject === s.quest
 const isBroadest = (s: Summary) => roots.includes(s) && childrenOf(s.question.id).length > 0
 const Dots = ({ of }: { of: Summary }) => !isBroadest(of) && <ClaimDots claims={of.claims} />
 
+const keyArea = new Set(summaries.filter((s) => s.keyReasons.length).flatMap((s) => [s.question.id, ...narrower(s.question.id)]))
+function Opportunities({ question }: { question: string }) {
+  const claims = proposedUnder(question)
+  if (!claims.length) return null
+  return <span className={`opportunities ${keyArea.has(question) ? 'key-opportunity' : 'quiet'}`}>
+    {claims.map((claim) => <span key={claim.id}><Icon of="proposes" /> Untested proposal · {claim.label}</span>)}
+  </span>
+}
+
 const sizeOf = (studies: number) => (studies <= BARELY ? 'small' : studies < 5 ? 'medium' : 'large')
 
 function MapCard({ data: { summary, off, linked }, selected }: NodeProps<MapNode>) {
@@ -64,6 +73,7 @@ function MapCard({ data: { summary, off, linked }, selected }: NodeProps<MapNode
         <strong className={card ? 'short' : ''}>{card?.short ?? question.label}</strong>
         <span className="quiet">{countStudies(studies)}</span>
         <Dots of={summary} />
+        <Opportunities question={question.id} />
       </div>
       <Handle type="source" position={Position.Right} isConnectable={false} />
       <ActionRow actions={actions} />
@@ -127,7 +137,7 @@ function QuestionList({ items, matches }: { items: Summary[]; matches: Set<strin
         const { question, studies, keyReasons } = summary
         return <li key={question.id}>
           <a href={evidenceUrl(question.id)}>{question.label}</a>
-          <span className="quiet">{countStudies(studies)}<Dots of={summary} />{keyReasons.length > 0 && <KeyMark />}</span>
+          <span className="quiet">{countStudies(studies)}<Dots of={summary} /><Opportunities question={question.id} />{keyReasons.length > 0 && <KeyMark />}</span>
           <QuestionList items={childrenOf(question.id)} matches={matches} />
         </li>
       })}

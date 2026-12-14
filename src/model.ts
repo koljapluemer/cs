@@ -7,6 +7,22 @@ type PredicateRule = { subject: string[]; object?: string[]; flag?: boolean; lab
 export const predicates: Record<string, PredicateRule> = vocabulary.predicates
 export const flags: Record<string, string> = vocabulary.flags
 
+export const FINDING_KINDS = ['comparison', 'association', 'qualitative', 'pooled'] as const
+export const STANCES = ['supports', 'opposes', 'inconclusive-on'] as const
+export const isStance = (predicate: string) => STANCES.some((stance) => stance === predicate)
+export const PAPER_LINKS = ['pools', 'replicates', 'responds-to', 'may-share-data-with']
+type CheckWeight = 'none' | 'weak' | 'moderate' | 'strong' | 'disqualifying'
+export type CheckRule = {
+  question: string
+  label: string
+  problem: string
+  on: string[]
+  kinds?: string[]
+  yes?: CheckWeight
+  no?: CheckWeight
+}
+export const checks: Record<string, CheckRule> = vocabulary.checks as Record<string, CheckRule>
+
 export const NOT_REPORTED = 'not reported'
 const orNotReported = <T extends z.ZodType>(type: T) => z.union([type, z.literal(NOT_REPORTED)])
 const id = z.string().regex(/^[a-z-]+\/[a-z0-9.-]+$/)
@@ -41,7 +57,24 @@ const entity = { ...base, label: z.string().min(1) }
 
 export const recordTypes = {
   question: z.strictObject({ ...entity, note: z.string().optional() }),
-  claim: z.strictObject({ ...entity, note: z.string().optional() }),
+  claim: z.strictObject({
+    ...entity,
+    note: z.string().optional(),
+    origin: z.union([z.literal('worded by us'), evidence, evidence.omit({ source: true }).extend({ url: z.url() })]).optional(),
+  }),
+  search: z.strictObject({
+    ...base,
+    about: id,
+    lookedFor: z.enum(['anything', 'evidence for', 'evidence against', 'unpublished']),
+    where: z.array(z.string()).min(1),
+    query: z.string(),
+    repeatable: z.boolean(),
+    results: orNotReported(z.int().nonnegative()),
+    screened: z.int().nonnegative(),
+    added: z.array(id),
+    leftOut: z.array(z.strictObject({ work: z.string(), title: z.string(), reason: z.string() })),
+    note: z.string().optional(),
+  }),
   // How a question looks on the map: a short name, and a drawing of its topic if it can be drawn.
   card: z.strictObject({
     ...base,
@@ -58,7 +91,7 @@ export const recordTypes = {
     venue: orNotReported(id),
     authors: orNotReported(z.array(z.strictObject({ person: id, org: orNotReported(id) })).min(1)),
     funding: orNotReported(z.array(z.string())),
-    preregistered: orNotReported(z.boolean()),
+    preregistered: orNotReported(z.boolean()).optional(),
     // Only on papers from before "reading" records existed. Use readLevel().
     read: z.enum(['full text', 'abstract only', 'not read']).optional(),
     foundVia: z.string(),
@@ -107,8 +140,9 @@ export const recordTypes = {
     // Studies sharing this key are not independent evidence.
     study: z.string(),
     readFrom: z.enum(['full text', 'abstract', 'another paper']),
-    comparison: z.string(),
-    measure: z.string(),
+    kind: z.enum(FINDING_KINDS).optional(),
+    comparison: z.string().optional(),
+    measure: z.string().optional(),
     n: orNotReported(z.int().positive()),
     design: orNotReported(z.string()),
     exposure: orNotReported(z.string()),
@@ -129,6 +163,11 @@ export const recordTypes = {
     subject: id,
     object: id.optional(),
     flag: z.string().optional(),
+    check: z.string().optional(),
+    answer: z.enum(['yes', 'no', "can't tell"]).optional(),
+    strength: z.enum(['weak', 'moderate', 'strong']).optional(),
+    also: z.array(id).optional(),
+    label: z.string().min(1).optional(),
     reason: z.string().optional(),
     confidence: z.number().min(0).max(1).optional(),
     evidence: z.array(evidence).optional(),
@@ -170,7 +209,9 @@ export function latestAccess(paperId: string, records: Iterable<AnyRecord>): Rec
 export function references(r: AnyRecord): string[] {
   const refs = [r.by, r.supersedes]
   if ('evidence' in r) refs.push(...(r.evidence ?? []).map((e) => e.source))
-  if (r.type === 'assertion') refs.push(r.subject, r.object)
+  if (r.type === 'assertion') refs.push(r.subject, r.object, ...(r.also ?? []))
+  if (r.type === 'search') refs.push(r.about, ...r.added)
+  if (r.type === 'claim' && r.origin && typeof r.origin !== 'string' && 'source' in r.origin) refs.push(r.origin.source)
   if (r.type === 'finding' || r.type === 'access' || r.type === 'reading' || r.type === 'footprint' || r.type === 'references') refs.push(r.paper)
   if (r.type === 'references') refs.push(...r.cites.filter((c) => c.startsWith('paper/')))
   if (r.type === 'venue') refs.push(r.publisher)
@@ -195,6 +236,17 @@ export function assertionProblems(a: RecordOf<'assertion'>): string[] {
   if (rule.object && a.object && !allowed(rule.object, a.object)) problems.push(`"${a.predicate}" can't have object ${a.object}`)
   if (rule.flag && !(a.flag && Object.hasOwn(flags, a.flag))) problems.push(`needs a flag from vocabulary.json, got "${a.flag}"`)
   if (!rule.flag && a.flag) problems.push(`"${a.predicate}" takes no flag`)
+  if (a.strength && !isStance(a.predicate)) problems.push(`"${a.predicate}" takes no strength`)
+  if (a.also && !['open-check', 'caveat'].includes(a.predicate)) problems.push(`"${a.predicate}" takes no also`)
+  if (a.label && a.predicate !== 'open-check') problems.push(`"${a.predicate}" takes no label`)
+  if (a.predicate === 'open-check' && !a.label) problems.push('an open check needs a label')
+  if (a.predicate === 'proposes' && !a.evidence?.length) problems.push('proposes needs evidence')
+  if (a.predicate === 'check') {
+    const check = a.check && Object.hasOwn(checks, a.check) ? checks[a.check] : undefined
+    if (!check) problems.push('needs a check from vocabulary.json')
+    else if (!allowed(check.on, a.subject)) problems.push(`${a.check} can't have subject ${a.subject}`)
+    if (!a.answer) problems.push('a check needs an answer')
+  } else if (a.check !== undefined || a.answer !== undefined) problems.push(`"${a.predicate}" takes no check or answer`)
   if (a.predicate !== 'addresses' && !a.reason) problems.push(`"${a.predicate}" needs a reason`)
   return problems
 }
@@ -220,7 +272,10 @@ export function currentRecords(all: AnyRecord[]): AnyRecord[] {
   // Whoever endorsed the old wording hasn't seen the new one, so an endorsement doesn't move to the newest version.
   const outdated = (r: AnyRecord) => r.type === 'assertion' && r.predicate === 'endorses' && newest(r.subject) !== r.subject
   const live = all.filter((r) => newest(r.id) === r.id && !outdated(r)).map((r): AnyRecord => {
-    if (r.type === 'assertion') return { ...r, subject: newest(r.subject), object: r.object && newest(r.object), evidence: r.evidence && sources(r.evidence) }
+    if (r.type === 'assertion') return { ...r, subject: newest(r.subject), object: r.object && newest(r.object), also: r.also?.map(newest), evidence: r.evidence && sources(r.evidence) }
+    if (r.type === 'search') return { ...r, about: newest(r.about), added: r.added.map(newest) }
+    if (r.type === 'claim' && r.origin && typeof r.origin !== 'string' && 'source' in r.origin)
+      return { ...r, origin: { ...r.origin, source: newest(r.origin.source) } }
     if (r.type === 'finding') return { ...r, paper: newest(r.paper), evidence: sources(r.evidence) }
     if (r.type === 'access' || r.type === 'reading' || r.type === 'footprint') return { ...r, paper: newest(r.paper) }
     if (r.type === 'references') return { ...r, paper: newest(r.paper), cites: r.cites.map(newest) }

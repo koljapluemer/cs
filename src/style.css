@@ -248,3 +248,20 @@ blockquote footer { color: var(--quiet); font-size: 0.85rem; margin-top: 0.2rem;
   .react-flow__node:focus-within { z-index: 1000 !important; }
   .react-flow__node:focus-within .action-row { opacity: 1; pointer-events: all; }
 }
+
+.check-marks { display: flex; flex-wrap: wrap; gap: 2px; margin-block: 0.3rem; }
+.check-mark { width: 12px; height: 12px; color: var(--quiet); stroke: currentColor; stroke-width: 1.15; }
+.check-mark.problem { color: var(--color-flag); }
+.check-detail { margin-block: 0.65rem; }
+.claim-rating { display: grid; gap: 0.15rem; font-size: 0.85em; }
+.rating-scale { display: flex; align-items: center; gap: 0.4em; color: var(--quiet); max-width: 18rem; }
+.rating-track { position: relative; flex: 1; height: 1px; background: var(--quiet); }
+.rating-track::before { content: ''; position: absolute; left: 50%; top: -4px; height: 9px; border-left: 1px solid var(--quiet); }
+.rating-band { position: absolute; height: 5px; top: -2px; background: var(--text); border-radius: 2px; }
+.question-rating { max-width: 32rem; margin-block: 0.35rem; font-size: 0.82rem; }
+.question-rating-bar { display: flex; gap: 2px; width: min(100%, 16rem); }
+.question-rating-bar span { height: 5px; flex-basis: 0; background: var(--quiet); border-radius: 1px; }
+.question-rating ul { display: flex; gap: 0.25em 0.75em; flex-wrap: wrap; list-style: none; padding: 0; margin: 0.2em 0 0; }
+.rating-study { margin-block: 0.4rem; }
+.opportunities { display: grid; gap: 0.3em; font-size: 0.85em; }
+.key-opportunity { font-weight: 650; }

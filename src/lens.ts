@@ -1,8 +1,9 @@
 // A lens is a list of rules that set evidence aside. It lives in the URL, so a view can be shared.
-import { authorsOf, flags, FREE, NOT_REPORTED, type RecordOf } from './model.ts'
-import { about, accessOf, get, labelOf, newest, ofType } from './store.ts'
+import { authorsOf, checks, FREE, NOT_REPORTED, type RecordOf } from './model.ts'
+import { checkAnswer, type Graph } from './rate.ts'
+import { about, accessOf, get, labelOf, newest, ofType, records } from './store.ts'
 
-export type Field = 'paper' | 'person' | 'org' | 'venue' | 'publisher' | 'flag' | 'read' | 'access' | 'by' | 'smaller-than' | 'older-than'
+export type Field = 'paper' | 'person' | 'org' | 'venue' | 'publisher' | 'check' | 'read' | 'access' | 'by' | 'smaller-than' | 'older-than'
 export type Rule = { field: Field; value: string }
 
 export const sameTarget = (a: Rule, b: Rule) => a.field === b.field && a.value === b.value
@@ -11,7 +12,7 @@ const READ_LABELS: Record<string, string> = { 'abstract': 'read only as an abstr
 
 export function describe(rule: Rule): string {
   switch (rule.field) {
-    case 'flag': return `red flag: ${flags[rule.value] ?? rule.value}`
+    case 'check': return checks[rule.value]?.problem ?? rule.value
     case 'read': return READ_LABELS[rule.value] ?? rule.value
     case 'access': return 'paper not free to read'
     case 'smaller-than': return `fewer than ${rule.value} people`
@@ -22,7 +23,7 @@ export function describe(rule: Rule): string {
   }
 }
 
-function matches(rule: Rule, finding: RecordOf<'finding'>): boolean {
+function matches(rule: Rule, finding: RecordOf<'finding'>, rules: Rule[] = []): boolean {
   const paper = get('paper', finding.paper)
   switch (rule.field) {
     case 'paper': return finding.paper === rule.value
@@ -40,17 +41,21 @@ function matches(rule: Rule, finding: RecordOf<'finding'>): boolean {
     // An unknown sample size is not evidence of a small one; "read only as an abstract" covers those.
     case 'smaller-than': return finding.n !== NOT_REPORTED && finding.n < Number(rule.value)
     case 'older-than': return !!paper && paper.year !== NOT_REPORTED && paper.year < Number(rule.value)
-    case 'flag': {
+    case 'check': {
       const venue = get('venue', paper?.venue)
-      const subjects = [finding.id, paper?.id, venue?.id, venue?.publisher, ...(paper ? authorsOf(paper).flatMap((a) => [a.person, a.org]) : [])]
-      return subjects.some((s) => s && about(s, 'red-flag').some((a) => a.flag === rule.value))
+      const subjects = [finding.id, paper?.id, venue?.id, venue?.publisher]
+      const own = about(finding.id, 'check').filter((a) => a.check === rule.value && !rulesAgainst(rules, a).length)
+      if (own.length) return checkAnswer(own).answer === 'no'
+      const check = checks[rule.value]
+      if (check?.kinds && !check.kinds.includes(finding.kind ?? 'comparison')) return false
+      return subjects.slice(1).some((s) => s && checkAnswer(about(s, 'check').filter((a) => a.check === rule.value && !rulesAgainst(rules, a).length)).answer === 'no')
     }
   }
 }
 
 /** The rules that set a finding or assertion aside. Empty means it counts. */
 export const rulesAgainst = (lens: Rule[], r: RecordOf<'finding'> | RecordOf<'assertion'>) =>
-  lens.filter((rule) => (r.type === 'finding' ? matches(rule, r) : rule.field === 'by' && rule.value === r.by))
+  lens.filter((rule) => (r.type === 'finding' ? matches(rule, r, lens) : rule.field === 'by' && rule.value === r.by))
 
 const distinct = (values: (string | undefined)[]) => [...new Set(values.filter((v) => v !== undefined && v !== NOT_REPORTED))] as string[]
 
@@ -63,7 +68,7 @@ export function choices(findings: RecordOf<'finding'>[]): { group: string; field
     { group: 'How it was read', field: 'read', values: found('read', Object.keys(READ_LABELS)) },
     { group: 'Access', field: 'access', values: found('access', ['closed']) },
     { group: 'Sample size', field: 'smaller-than', values: found('smaller-than', ['20', '50', '100']) },
-    { group: 'Red flag', field: 'flag', values: found('flag', Object.keys(flags)) },
+    { group: 'Check answered no', field: 'check', values: found('check', Object.keys(checks)) },
     { group: 'Paper', field: 'paper', values: papers.map((p) => p.id) },
     { group: 'Publisher', field: 'publisher', values: distinct(venues.map((v) => get('venue', v)?.publisher)) },
     { group: 'Venue', field: 'venue', values: venues },
@@ -73,7 +78,7 @@ export function choices(findings: RecordOf<'finding'>[]): { group: string; field
   ]
 }
 
-const FIELDS: Field[] = ['paper', 'person', 'org', 'venue', 'publisher', 'flag', 'read', 'access', 'by', 'smaller-than', 'older-than']
+const FIELDS: Field[] = ['paper', 'person', 'org', 'venue', 'publisher', 'check', 'read', 'access', 'by', 'smaller-than', 'older-than']
 
 export const encode = (r: Rule) => `${r.field}:${r.value}`
 export function decode(entries: string[]): Rule[] {
@@ -81,4 +86,17 @@ export function decode(entries: string[]): Rule[] {
     const [field, value] = entry.split(':')
     return FIELDS.includes(field as Field) && value ? [{ field: field as Field, value: newest(value) }] : []
   })
+}
+
+
+const graphs = new WeakMap<Rule[], Graph>()
+export function ratingGraph(lens: Rule[]): Graph {
+  const existing = graphs.get(lens)
+  if (existing) return existing
+  const graph: Graph = {
+    records,
+    counts: (r) => r.type === 'finding' || r.type === 'assertion' ? !rulesAgainst(lens, r).length : !lens.some((rule) => rule.field === 'by' && rule.value === r.by),
+  }
+  graphs.set(lens, graph)
+  return graph
 }

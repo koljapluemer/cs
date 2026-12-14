@@ -3,12 +3,14 @@ import { ArrowLeft, ExternalLink, Eye, EyeOff, Info, Maximize2, RotateCcw } from
 import { createContext, useContext, useMemo, useRef, useState } from 'react'
 import { BendingEdge } from './BendingEdge.tsx'
 import { ActionRow, Pills, TOUCH, ZoomForStyles, type Action, type Pill } from './CardActions.tsx'
-import { build, claimsShowing, commentsOf, layout, questionsOn, scope, STANCES, studiesUnder, type GraphNode, type Layers } from './graph.ts'
+import { build, claimsShowing, commentsOf, layout, questionsOn, scope, studiesUnder, type GraphNode, type Layers } from './graph.ts'
 import { LeaveOut } from './LeaveOut.tsx'
 import { Footprint } from './Footprint.tsx'
 import { decode, encode, type Field, type Rule } from './lens.ts'
 import { Icon, Kind } from './icons.tsx'
-import { NOT_REPORTED, predicates, type RecordOf } from './model.ts'
+import { CheckMarks } from './CheckMarks.tsx'
+import { ClaimRating, QuestionRating } from './Ratings.tsx'
+import { checks, isStance, NOT_REPORTED, predicates, type RecordOf } from './model.ts'
 import { Details } from './Details.tsx'
 import { DetailsPopup } from './DetailsPopup.tsx'
 import { countStudies } from './QuestionDetails.tsx'
@@ -25,7 +27,7 @@ const FIELD_OF: Partial<Record<string, Field>> = { paper: 'paper', org: 'org', v
 function Card({ data, selected }: NodeProps<GraphNode>) {
   const { record: r, off, flagCount, caveatCount, commentsOpen, claim, question, sameAuthors: shared, linked } = data
   const { fold, select, lens, toggle, allFlags } = useContext(CardContext)
-  const kind = r.type === 'assertion' ? r.predicate : r.type
+  const kind = r.type === 'assertion' ? (r.check && r.answer === 'no' && checks[r.check]?.no !== 'none' ? 'red-flag' : r.predicate) : r.type
   const actions: Action[] = [{ label: 'Details', icon: Info, pressed: selected, onClick: () => select(selected ? undefined : r.id) }]
   if (r.type === 'paper' && paperUrl(r)) actions.push({ label: 'Open the paper in a new tab', icon: ExternalLink, href: paperUrl(r)!, external: true })
   if (question?.relation) actions.push({ label: 'Open on its own', icon: Maximize2, href: `#${r.id}` })
@@ -40,23 +42,24 @@ function Card({ data, selected }: NodeProps<GraphNode>) {
     pills.push({ key: 'question', open: question.open, count: question.claims, label, toggle: () => fold(r.id) })
   }
   if (claim && claim.findings > 0) {
-    const label = `${plural(claim.findings, 'finding')} from ${plural(claim.studies.length, 'study', 'studies')}`
+    const label = plural(claim.findings, 'finding')
     pills.push({ key: 'findings', open: claim.open, count: claim.findings, label, toggle: () => fold(r.id) })
   }
-  const remarks = [flagCount && plural(flagCount, 'red flag'), caveatCount && plural(caveatCount, 'caveat')].filter(Boolean).join(' and ')
+  const remarks = [flagCount && plural(flagCount, 'problem or open check', 'problems and open checks'), caveatCount && plural(caveatCount, 'caveat')].filter(Boolean).join(' and ')
   if (remarks && r.type !== 'assertion' && !allFlags) pills.push({ key: 'comments', icon: flagCount ? 'red-flag' : 'caveat', open: commentsOpen, count: flagCount + caveatCount, label: remarks, toggle: () => fold(commentsOf(r.id)) })
   return (
     <div className={`record ${kind} ${off ? 'off' : ''} ${question && !question.open ? 'folded' : ''} ${selected ? 'selected' : ''}`}>
       <Handle type="target" position={Position.Left} isConnectable={false} />
       {r.type === 'paper' && <Footprint paper={r.id} />}
       {question?.relation ? <span className="kind"><Icon of={question.relation} /><span>{question.relation} question</span></span> : <Kind record={r} />}
-      {r.type === 'assertion' ? <span className="line-clamp-4">{r.reason}</span> : <strong>{labelOf(r.id)}</strong>}
-      {r.type === 'finding' && <span className="quiet">{r.measure} · n {r.n === NOT_REPORTED ? 'not reported' : `= ${r.n}`}</span>}
+      {r.type === 'assertion' ? <span className="line-clamp-4">{r.label ?? r.reason}</span> : <strong>{labelOf(r.id)}</strong>}
+      {r.type === 'finding' && <span className="quiet">{r.measure && `${r.measure} · `}n {r.n === NOT_REPORTED ? 'not reported' : `= ${r.n}`}</span>}
       {r.type === 'paper' && readOf(r) !== 'full text' && <span className="quiet">{readOf(r)}</span>}
       {question?.relation && <span className="quiet">{countStudies(studiesUnder(r.id))}</span>}
-      {claim && <StudyDots studies={claim.studies} />}
+      {(r.type === 'paper' || r.type === 'finding') && <CheckMarks record={r} lens={lens} />}
+      {claim && <><StudyDots studies={claim.studies} pooled={claim.pooled} /><ClaimRating rating={claim.rating} /></>}
       {claim && claim.conflicts > 0 && <span className="remark"><Icon of="contradicts" /> {claim.conflicts} conflict{claim.conflicts > 1 ? 's' : ''} between findings</span>}
-      {flagCount > 0 && <span className="remark"><Icon of="red-flag" /> {plural(flagCount, 'red flag')}</span>}
+      {flagCount > 0 && <span className="remark"><Icon of="red-flag" /> {plural(flagCount, 'problem or open check', 'problems and open checks')}</span>}
       {caveatCount > 0 && <span className="remark"><Icon of="caveat" /> {plural(caveatCount, 'caveat')}</span>}
       {off && <span className="remark"><Icon of="left-out" /> Left out</span>}
       <Handle type="source" position={Position.Right} isConnectable={false} />
@@ -68,12 +71,12 @@ function Card({ data, selected }: NodeProps<GraphNode>) {
 }
 
 /** The stance icon sits at the finding's end, where edges of the same claim have fanned out. */
-function StanceEdge({ id, data, ...e }: EdgeProps<Edge<{ kind: string; off: boolean }>>) {
+function StanceEdge({ id, data, ...e }: EdgeProps<Edge<{ kind: string; off: boolean; strength?: 'weak' | 'moderate' | 'strong' }>>) {
   const { select, selected } = useContext(CardContext)
   const [path] = getBezierPath(e)
   return (
     <>
-      <BaseEdge path={path} interactionWidth={0} />
+      <BaseEdge path={path} interactionWidth={0} style={{ strokeWidth: data?.strength === 'strong' ? 3.5 : data?.strength === 'moderate' ? 2.5 : 1.5 }} />
       <EdgeLabelRenderer>
         <button
           className={`stance-badge nodrag nopan ${data?.off ? 'off' : ''} ${selected === id ? 'selected' : ''}`}
@@ -137,7 +140,7 @@ function Graph({ question, lens, layers, open, selected }: { question: string; l
 
 const LAYERS: { key: keyof Layers; label: string; icon: string }[] = [
   { key: 'conflicts', label: 'Conflicts', icon: 'contradicts' },
-  { key: 'flags', label: 'Red flags and caveats', icon: 'red-flag' },
+  { key: 'flags', label: 'Problems and open checks', icon: 'red-flag' },
   { key: 'sources', label: 'Institutions and venues', icon: 'org' },
 ]
 
@@ -188,7 +191,7 @@ export function QuestionPage({ question, url: { params, trail } }: { question: R
   /** What has to be unfolded for a record to show, if it can show here at all. */
   const hiding = (id: string): string[] => {
     const r = records.get(id)
-    if (r?.type === 'assertion') return [...hiding(r.subject), ...(r.predicate === 'red-flag' || r.predicate === 'caveat' ? [commentsOf(r.subject)] : [])]
+    if (r?.type === 'assertion') return [...hiding(r.subject), ...(['check', 'open-check', 'caveat'].includes(r.predicate) ? [commentsOf(r.subject)] : [])]
     const by = claimsShowing(questions, [id])
     return by.some((claim) => open.has(claim)) ? [] : by
   }
@@ -196,7 +199,7 @@ export function QuestionPage({ question, url: { params, trail } }: { question: R
   const cardFor = (id: string | undefined): string | undefined => {
     const r = id ? records.get(id) : undefined
     if (!r) return undefined
-    if (r.type === 'assertion') return STANCES.includes(r.predicate) ? r.subject : layers.flags || layers.conflicts || open.has(commentsOf(r.subject)) ? r.id : cardFor(r.subject)
+    if (r.type === 'assertion') return onPage.has(r.id) ? r.id : isStance(r.predicate) ? r.subject : cardFor(r.subject)
     return onPage.has(r.id) ? r.id : undefined
   }
   const onPage = useMemo(() => new Set(build(question.id, lens, layers, open).nodes.map((n) => n.id)), [question.id, lens, layers, open])
@@ -219,6 +222,7 @@ export function QuestionPage({ question, url: { params, trail } }: { question: R
       <header>
         <a href="#" className="btn btn-sm btn-ghost -ml-3"><ArrowLeft className="icon" aria-hidden /> All questions</a>
         <h1>{question.label}</h1>
+        <QuestionRating id={question.id} lens={lens} />
         <div className="toolbar">
           <fieldset>
             <legend>Show</legend>
