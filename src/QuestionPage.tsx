@@ -1,25 +1,43 @@
 import { Background, BaseEdge, Controls, EdgeLabelRenderer, getBezierPath, Handle, Position, ReactFlow, ReactFlowProvider, type Edge, type EdgeProps, type NodeProps } from '@xyflow/react'
-import { ArrowLeft, ChevronLeft, ChevronRight, Highlighter } from 'lucide-react'
+import { ArrowLeft, ExternalLink, Eye, EyeOff, Highlighter, Info } from 'lucide-react'
 import { createContext, useContext, useMemo, useState } from 'react'
-import { build, claimsShowing, layout, scope, type GraphNode, type Layers } from './graph.ts'
+import { ActionRow, Pills, TOUCH, ZoomForStyles, type Action, type Pill } from './CardActions.tsx'
+import { build, claimsShowing, commentsOf, layout, scope, type GraphNode, type Layers } from './graph.ts'
 import { LeaveOut } from './LeaveOut.tsx'
 import { Footprint } from './Footprint.tsx'
-import { encode, type Rule } from './lens.ts'
+import { encode, type Field, type Rule } from './lens.ts'
 import { Icon, Kind } from './icons.tsx'
 import { NOT_REPORTED, type RecordOf } from './model.ts'
 import { Details } from './Details.tsx'
 import { ConnectedQuestions } from './ConnectedQuestions.tsx'
 import { cardOf, Sketch } from './Sketch.tsx'
-import { labelOf, ofType, readOf } from './store.ts'
+import { labelOf, ofType, paperUrl, plural, readOf } from './store.ts'
 import { Legend, StudyDots } from './StudyDots.tsx'
 import { useLayout } from './useLayout.ts'
 
-const ToggleClaim = createContext<(claimId: string) => void>(() => {})
+type Actions = { fold: (id: string) => void; select: (id?: string) => void; lens: Rule[]; toggle: (rule: Rule) => void; allFlags: boolean }
+const CardContext = createContext<Actions>({ fold: () => {}, select: () => {}, lens: [], toggle: () => {}, allFlags: false })
+
+const FIELD_OF: Partial<Record<string, Field>> = { paper: 'paper', org: 'org', venue: 'venue' }
 
 function Card({ data, selected }: NodeProps<GraphNode>) {
-  const { record: r, off, highlighted, flagCount, claim } = data
-  const toggleClaim = useContext(ToggleClaim)
+  const { record: r, off, highlighted, flagCount, caveatCount, commentsOpen, claim } = data
+  const { fold, select, lens, toggle, allFlags } = useContext(CardContext)
   const kind = r.type === 'assertion' ? r.predicate : r.type
+  const actions: Action[] = [{ label: 'Details', icon: Info, pressed: selected, onClick: () => select(selected ? undefined : r.id) }]
+  if (r.type === 'paper' && paperUrl(r)) actions.push({ label: 'Open the paper in a new tab', icon: ExternalLink, href: paperUrl(r)!, external: true })
+  const field = FIELD_OF[r.type]
+  if (field) {
+    const leftOut = lens.some((rule) => rule.field === field && rule.value === r.id)
+    actions.push({ label: leftOut ? 'Count again' : 'Leave out', icon: leftOut ? Eye : EyeOff, onClick: () => toggle({ field, value: r.id }) })
+  }
+  const pills: Pill[] = []
+  if (claim && claim.findings > 0) {
+    const label = `${plural(claim.findings, 'finding')} from ${plural(claim.studies.length, 'study', 'studies')}`
+    pills.push({ key: 'findings', open: claim.open, count: claim.findings, label, toggle: () => fold(r.id) })
+  }
+  const remarks = [flagCount && plural(flagCount, 'red flag'), caveatCount && plural(caveatCount, 'caveat')].filter(Boolean).join(' and ')
+  if (remarks && r.type !== 'assertion' && !allFlags) pills.push({ key: 'comments', icon: flagCount ? 'red-flag' : 'caveat', open: commentsOpen, count: flagCount + caveatCount, label: remarks, toggle: () => fold(commentsOf(r.id)) })
   return (
     <div className={`record ${kind} ${off ? 'off' : ''} ${highlighted ? 'highlighted' : ''} ${selected ? 'selected' : ''}`}>
       <Handle type="target" position={Position.Left} isConnectable={false} />
@@ -30,15 +48,12 @@ function Card({ data, selected }: NodeProps<GraphNode>) {
       {r.type === 'paper' && readOf(r) !== 'full text' && <span className="quiet">{readOf(r)}</span>}
       {claim && <StudyDots studies={claim.studies} />}
       {claim && claim.conflicts > 0 && <span className="remark"><Icon of="contradicts" /> {claim.conflicts} conflict{claim.conflicts > 1 ? 's' : ''} between findings</span>}
-      {flagCount > 0 && <span className="remark"><Icon of="red-flag" /> {flagCount} red flag{flagCount > 1 ? 's' : ''}</span>}
+      {flagCount > 0 && <span className="remark"><Icon of="red-flag" /> {plural(flagCount, 'red flag')}</span>}
+      {caveatCount > 0 && <span className="remark"><Icon of="caveat" /> {plural(caveatCount, 'caveat')}</span>}
       {off && <span className="remark"><Icon of="left-out" /> Left out</span>}
-      {claim && claim.findings > 0 && (
-        <button className="open-claim nodrag nopan" aria-expanded={claim.open} onClick={(e) => { e.stopPropagation(); toggleClaim(r.id) }}>
-          {claim.open ? <ChevronLeft className="icon" aria-hidden /> : <ChevronRight className="icon" aria-hidden />}
-          {claim.open ? 'Hide' : 'Show'} {claim.findings} finding{claim.findings > 1 ? 's' : ''}
-        </button>
-      )}
       <Handle type="source" position={Position.Right} isConnectable={false} />
+      <ActionRow actions={actions} />
+      <Pills pills={pills} />
     </div>
   )
 }
@@ -71,14 +86,14 @@ function Graph({ question, lens, layers, open, selected, highlighted, select }: 
   select: (id?: string) => void
 }) {
   const graph = useMemo(() => build(question, lens, layers, open), [question, lens, layers, open])
-  const { place, onNodesChange } = useLayout(graph, layout)
+  const { place, placed, onNodesChange } = useLayout(graph, layout, open)
 
   const nodes = graph.nodes.map((n) => ({
     ...place(n),
     data: { ...n.data, highlighted: highlighted.includes(n.id) },
     selected: n.id === selected,
   }))
-  const edges = graph.edges.map((e) => ({ ...e, selected: e.id === selected }))
+  const edges = graph.edges.filter(placed).map((e) => ({ ...e, selected: e.id === selected }))
 
   return (
     <ReactFlow
@@ -87,13 +102,14 @@ function Graph({ question, lens, layers, open, selected, highlighted, select }: 
       nodeTypes={nodeTypes}
       edgeTypes={edgeTypes}
       onNodesChange={onNodesChange}
-      onNodeClick={(_, n) => select(n.id)}
       onEdgeClick={(_, e) => e.selectable && select(e.id)}
-      onPaneClick={() => select()}
       nodesDraggable={false}
       nodesConnectable={false}
+      nodesFocusable={TOUCH}
+      elementsSelectable={false}
       minZoom={0.15}
     >
+      <ZoomForStyles />
       <Background />
       <Controls showInteractive={false} />
     </ReactFlow>
@@ -116,7 +132,7 @@ export function QuestionPage({ question, lens, setLens }: { question: RecordOf<'
   // Claims start closed, so the page opens as an overview. A single claim has nothing to be an overview of.
   const [open, setOpen] = useState(new Set(claims.length === 1 ? openable : []))
   const allOpen = openable.every((id) => open.has(id))
-  const toggleClaim = (id: string) => setOpen((old) => (old.has(id) ? new Set([...old].filter((x) => x !== id)) : new Set([...old, id])))
+  const fold = (id: string) => setOpen((old) => (old.has(id) ? new Set([...old].filter((x) => x !== id)) : new Set([...old, id])))
   /** Open what hides these records, unless they already show under another claim. */
   const reveal = (ids: string[]) =>
     setOpen((old) => {
@@ -164,9 +180,9 @@ export function QuestionPage({ question, lens, setLens }: { question: RecordOf<'
       </header>
       <div className="graph">
         <ReactFlowProvider>
-          <ToggleClaim value={toggleClaim}>
+          <CardContext value={{ fold, select, lens, toggle, allFlags: layers.flags }}>
             <Graph question={question.id} lens={lens} layers={layers} open={open} selected={selected} select={select} highlighted={readings.find((r) => r.id === reading)?.reliesOn ?? []} />
-          </ToggleClaim>
+          </CardContext>
         </ReactFlowProvider>
       </div>
       {/* The key makes a newly selected record start at the top. */}

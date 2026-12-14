@@ -183,13 +183,24 @@ aside > .sketch { display: block; width: 7rem; margin: 0 0 0.8rem -0.4rem; }
 .react-flow { --xy-background-color: var(--bg); --xy-controls-button-background-color: var(--panel); --xy-controls-button-background-color-hover: var(--bg); --xy-controls-button-color: var(--text); --xy-controls-button-color-hover: var(--text); --xy-controls-button-border-color: var(--line); }
 .react-flow__handle { opacity: 0; }
 .react-flow__node.measuring { opacity: 0; }
-.record { width: 250px; padding: 0.55rem 0.75rem; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-box); font-size: 14px; line-height: 1.35; cursor: pointer; color: var(--text); }
+.record { width: 250px; padding: 0.55rem 0.75rem; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-box); font-size: 14px; line-height: 1.35; color: var(--text); }
 .record strong { display: block; font-weight: 600; margin-top: 0.1rem; }
 .record > .quiet, .record > .remark, .map-card .quiet { display: block; font-size: 12.5px; margin-top: 0.2rem; }
 .record > .dots { display: flex; margin-top: 0.3rem; }
-.open-claim { display: flex; align-items: center; gap: 0.2rem; margin: 0.3rem 0 0 -0.2rem; font-size: 12.5px; color: var(--quiet); cursor: pointer; }
-.open-claim:hover { color: var(--text); }
-.record:hover { border-color: var(--quiet); }
+
+/* Only buttons react to clicks, so the card keeps the default cursor. */
+.react-flow__node { pointer-events: all !important; cursor: default; }
+.react-flow__node:is(:hover, :focus-within) { z-index: 1000 !important; }
+.action-row { position: absolute; right: 0; bottom: 100%; display: flex; padding: 2px; background: var(--panel); color: var(--text); border: 1px solid var(--quiet); border-radius: var(--radius-field); box-shadow: 0 2px 8px rgb(0 0 0 / 0.15); opacity: 0; pointer-events: none; scale: calc(1 / var(--zoom, 1)); transform-origin: bottom right; }
+.react-flow__node:is(:hover, :focus-within) .action-row { opacity: 1; pointer-events: all; }
+.action-row > * { display: grid; place-items: center; width: 32px; height: 30px; border-radius: calc(var(--radius-field) - 2px); color: inherit; font-size: 15px; cursor: pointer; }
+.action-row > :hover, .action-row > [aria-pressed="true"] { background: var(--line); }
+.pills { position: absolute; left: 100%; top: 50%; translate: 0 -50%; display: grid; justify-items: start; gap: 4px; padding-left: 6px; scale: clamp(1, calc(0.8 / var(--zoom, 1)), 1.6); transform-origin: left center; }
+.pills button { display: flex; align-items: center; justify-content: center; min-width: 26px; height: 24px; padding: 0 5px 0 8px; background: var(--panel); color: var(--text); border: 1px solid var(--quiet); border-radius: 12px; font-size: 13px; font-weight: 600; line-height: 1; cursor: pointer; }
+.pills button[aria-expanded="true"] { padding: 0 5px; }
+.pills button:hover { background: var(--text); color: var(--bg); }
+.pills button.red-flag { border-color: var(--color-flag); }
+.pills button > .icon:first-child:not(:only-child) { margin-right: 4px; }
 .record.selected { outline: 3px solid var(--text); outline-offset: 1px; }
 .record.highlighted { box-shadow: 0 0 0 7px color-mix(in srgb, var(--text) 22%, transparent); }
 .record.question { background: var(--color-neutral); color: var(--color-neutral-content); }

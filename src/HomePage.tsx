@@ -103,7 +103,7 @@ const graph: { nodes: MapNode[]; edges: Edge[] } = {
 }
 function QuestionMap({ selected, matches }: { selected?: string; matches: Set<string> }) {
   const [hovered, setHovered] = useState<string>()
-  const { place, onNodesChange } = useLayout(graph, mapLayout)
+  const { place, placed, onNodesChange } = useLayout(graph, mapLayout)
   const active = hovered ?? selected
   const shown = related.filter((a) => a.subject === active || a.object === active)
   const linked = new Set(shown.flatMap((a) => [a.subject, a.object!]))
@@ -113,8 +113,8 @@ function QuestionMap({ selected, matches }: { selected?: string; matches: Set<st
     selected: n.id === selected,
   }))
   const edges: Edge[] = [
-    ...graph.edges,
-    ...shown.map((a) => ({ id: a.id, source: a.subject, target: a.object!, type: 'map', className: `related ${reviewClass(a.id)}`, selectable: false, focusable: false })),
+    ...graph.edges.filter(placed),
+    ...shown.filter((a) => placed({ id: a.id, source: a.subject, target: a.object! })).map((a) => ({ id: a.id, source: a.subject, target: a.object!, type: 'map', className: `related ${reviewClass(a.id)}`, selectable: false, focusable: false })),
   ]
   return (
     <ReactFlow

@@ -8,8 +8,11 @@ import { about, assertions, get, records } from './store.ts'
 export type Layers = { conflicts: boolean; flags: boolean; sources: boolean }
 export type Study = { study: string; stance: string; counted: boolean; readInFull: boolean; flags: number; papers: string[] }
 export type ClaimData = { studies: Study[]; findings: number; conflicts: number; open: boolean }
-export type NodeData = { record: AnyRecord; column: number; off: boolean; highlighted?: boolean; flagCount: number; claim?: ClaimData }
+export type NodeData = { record: AnyRecord; column: number; off: boolean; highlighted?: boolean; flagCount: number; caveatCount: number; commentsOpen: boolean; claim?: ClaimData }
 export type GraphNode = Node<NodeData>
+
+/** How `open` refers to a record's red flags and caveats, since a claim can also have findings to show. */
+export const commentsOf = (id: string) => `about:${id}`
 
 const STANCES = ['supports', 'opposes', 'inconclusive-on']
 const COMMENTS = ['possible-explanation', 'caveat', 'disputes']
@@ -78,7 +81,7 @@ export function claimsShowing(questionId: string, ids: string[]): string[] {
   return [...new Set(stances.filter((a) => ids.includes(a.subject) || ids.includes(get('finding', a.subject)!.paper)).map((a) => a.object!))]
 }
 
-/** `open` holds the claims whose findings are shown. */
+/** `open` holds what is unfolded: claims show their findings, other records their red flags and caveats. */
 export function build(questionId: string, lens: Rule[], layers: Layers, open: Set<string>): { nodes: GraphNode[]; edges: Edge[] } {
   const all = scope(questionId)
   const { claims } = all
@@ -101,7 +104,8 @@ export function build(questionId: string, lens: Rule[], layers: Layers, open: Se
     const claim = record.type === 'claim' ? claimData(record.id) : undefined
     // A claim is left out once none of its studies count any more.
     const emptied = !!claim?.studies.length && claim.studies.every((s) => !s.counted)
-    const data: NodeData = { record, column, off: off || emptied, flagCount, claim }
+    const caveatCount = about(record.id, 'caveat').length
+    const data: NodeData = { record, column, off: off || emptied, flagCount, caveatCount, commentsOpen: open.has(commentsOf(record.id)), claim }
     nodes.set(record.id, { id: record.id, type: record.type, position: { x: 0, y: 0 }, data })
   }
   const edge = (id: string, source: string, target: string, kind: string, off = false, selectable = false) =>
@@ -143,9 +147,7 @@ export function build(questionId: string, lens: Rule[], layers: Layers, open: Se
       }
     }
   }
-  if (layers.flags) {
-    for (const n of [...nodes.values()]) if (n.data.record.type !== 'assertion') comments(n.id, ['red-flag', 'caveat'])
-  }
+  for (const n of [...nodes.values()]) if (n.data.record.type !== 'assertion' && (layers.flags || n.data.commentsOpen)) comments(n.id, ['red-flag', 'caveat'])
   return { nodes: [...nodes.values()], edges }
 }
 
@@ -158,7 +160,7 @@ export async function layout(nodes: GraphNode[], edges: Edge[]): Promise<Map<str
       'elk.algorithm': 'layered',
       'elk.direction': 'RIGHT',
       'elk.partitioning.activate': 'true',
-      'elk.layered.spacing.nodeNodeBetweenLayers': '70',
+      'elk.layered.spacing.nodeNodeBetweenLayers': '95',
       'elk.spacing.nodeNode': '22',
       'elk.layered.nodePlacement.strategy': 'NETWORK_SIMPLEX',
       // Claims keep their order when their findings open or close.
