@@ -4,7 +4,7 @@ import { build, layout, scope, type GraphNode, type Layers, type Tally } from '.
 import { choices, decode, describe, encode, type Rule } from './lens.ts'
 import { flags, NOT_REPORTED, predicates, type RecordOf } from './model.ts'
 import { Details } from './Details.tsx'
-import { ofType } from './store.ts'
+import { assertions, get, ofType } from './store.ts'
 
 const STANCE_LABELS: Record<string, string> = { supports: 'for', opposes: 'against', 'inconclusive-on': 'inconclusive', mixed: 'mixed' }
 
@@ -125,6 +125,14 @@ export function QuestionPage({ question, lens, setLens }: { question: RecordOf<'
   const [selected, setSelected] = useState<string>()
   const [reading, setReading] = useState<string>()
   const readings = ofType('interpretation').filter((i) => i.about === question.id)
+  const relatedQuestions = assertions.flatMap((a) => {
+    if (a.predicate !== 'narrows-question' && a.predicate !== 'related-question') return []
+    const outgoing = a.subject === question.id
+    const target = get('question', outgoing ? a.object : a.object === question.id ? a.subject : undefined)
+    if (!target) return []
+    const relation = a.predicate === 'related-question' ? 'Related' : outgoing ? 'Broader' : 'More specific'
+    return [{ id: a.id, target, relation, reason: a.reason }]
+  })
   const findings = useMemo(() => scope(question.id).findings, [question.id])
   const active = new Set(lens.map(encode))
   const toggle = (rule: Rule) => setLens(active.has(encode(rule)) ? lens.filter((r) => encode(r) !== encode(rule)) : [...lens, rule])
@@ -178,6 +186,20 @@ export function QuestionPage({ question, lens, setLens }: { question: RecordOf<'
           <Details id={selected} select={select} lens={lens} toggle={toggle} />
         ) : (
           <>
+            {question.note && <p>{question.note}</p>}
+            {relatedQuestions.length > 0 && (
+              <>
+                <h2>Connected questions</h2>
+                <ul>
+                  {relatedQuestions.map(({ id, target, relation, reason }) => (
+                    <li key={id}>
+                      <span className="kind" title={reason}>{relation}</span>
+                      <a href={`#${target.id}`}>{target.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
             <h2>Readings</h2>
             <p className="quiet">Signed interpretations. Others can disagree by adding their own.</p>
             {readings.map((r) => (
@@ -185,7 +207,6 @@ export function QuestionPage({ question, lens, setLens }: { question: RecordOf<'
                 <button onClick={() => setReading(reading === r.id ? undefined : r.id)}>{reading === r.id ? 'Show everything' : 'Show the findings it relies on'}</button>
               </Details>
             ))}
-            {question.note && <p className="quiet">{question.note}</p>}
           </>
         )}
       </aside>

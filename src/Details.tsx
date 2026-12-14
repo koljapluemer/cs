@@ -32,6 +32,7 @@ export function Details({ id, select, lens, toggle, children }: Props) {
   const toggles = (...rules: Rule[]) => <p className="buttons">{rules.map((rule) => <Toggle key={encode(rule)} rule={rule} lens={lens} toggle={toggle} />)}</p>
   const against = r.type === 'finding' ? rulesAgainst(lens, r) : []
   const comments = about(id, 'red-flag', 'caveat', 'disputes', 'possible-explanation')
+  const citedPapers = r.type === 'interpretation' ? r.reliesOn.flatMap((id) => get('paper', id) ?? []) : []
 
   return (
     <article>
@@ -82,6 +83,9 @@ export function Details({ id, select, lens, toggle, children }: Props) {
       {r.type === 'org' && toggles({ field: 'org', value: id }, { field: 'publisher', value: id })}
       {r.type === 'venue' && toggles({ field: 'venue', value: id })}
       {r.type === 'interpretation' && r.text.split('\n\n').map((p) => <p key={p}>{p}</p>)}
+      {citedPapers.length > 0 && (
+        <ul>{citedPapers.map((p) => <li key={p.id}>{link(p.id)}</li>)}</ul>
+      )}
       {r.type === 'claim' && (
         <>
           {r.note && <p>{r.note}</p>}
