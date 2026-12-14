@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T17:36:36.035Z",
+  "label": "Reuten et al. (2024) · spoken and tactile advance warnings during fore–aft sled motion",
+  "title": "Mitigating Motion Sickness by Anticipatory Cues",
+  "year": 2024,
+  "doi": "10.3390/vibration7040065",
+  "url": "https://doi.org/10.3390/vibration7040065",
+  "authors": [
+    {
+      "person": "person/anna-j-c-reuten",
+      "org": "not reported"
+    },
+    {
+      "person": "person/jelte-e-bos",
+      "org": "not reported"
+    },
+    {
+      "person": "person/marieke-h-martens",
+      "org": "not reported"
+    },
+    {
+      "person": "person/jessica-rausch",
+      "org": "not reported"
+    },
+    {
+      "person": "person/jeroen-b-j-smeets",
+      "org": "not reported"
+    }
+  ],
+  "venue": "not reported",
+  "funding": [
+    "Ford Research and Advanced Engineering"
+  ],
+  "foundVia": "Targeted web search for null effects of predictive auditory cues"
+}

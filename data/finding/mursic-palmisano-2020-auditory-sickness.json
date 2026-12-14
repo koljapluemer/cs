@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T17:39:08.227Z",
+  "label": "Stronger illusory self-motion during pitch sounds was associated with more motion sickness in 31 stationary blindfolded listeners",
+  "paper": "paper/mursic-palmisano-2020-auditory-sickness",
+  "study": "mursic-palmisano-2020-auditory-sickness",
+  "kind": "association",
+  "readFrom": "abstract",
+  "n": 31,
+  "design": "Laboratory comparison of five sounds with an association between perceived self-motion and symptoms",
+  "exposure": "not reported",
+  "headset": "None",
+  "task": "Listen while stationary and blindfolded",
+  "measure": "Self-reported illusory self-motion, Fast Motion Sickness Scale and Simulator Sickness Questionnaire",
+  "result": "The abstract reports that motion sickness likelihood and severity rose with illusory self-motion strength. It gives no effect estimate for that association.",
+  "evidence": [
+    {
+      "source": "paper/mursic-palmisano-2020-auditory-sickness",
+      "quote": "the likelihood and severity of sickness for these stimuli was found to increase with the strength of the auditory vection",
+      "locator": "Abstract"
+    }
+  ]
+}

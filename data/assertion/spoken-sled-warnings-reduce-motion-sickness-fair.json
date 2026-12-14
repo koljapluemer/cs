@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T17:36:36.035Z",
+  "predicate": "check",
+  "subject": "claim/spoken-sled-warnings-reduce-motion-sickness",
+  "check": "fair",
+  "answer": "yes",
+  "reason": "The claim is limited to the laboratory motion and spoken warnings studied."
+}

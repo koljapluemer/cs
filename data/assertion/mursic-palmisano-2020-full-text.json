@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T17:39:08.227Z",
+  "predicate": "open-check",
+  "subject": "paper/mursic-palmisano-2020-auditory-sickness",
+  "label": "How did the pitch sounds differ in motion sickness among blindfolded stationary listeners?",
+  "reason": "Read the full paper and check the symptom comparisons across the pitch sounds and two controls. The abstract reports a correlation with illusory self-motion, and the comparisons would establish whether to encode a separate effect of the sounds on symptoms."
+}

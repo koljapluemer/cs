@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T17:39:42.005Z",
+  "predicate": "check",
+  "subject": "paper/pohlmann-2023-rotation-audio",
+  "check": "dropouts-accounted",
+  "answer": "yes",
+  "reason": "Nineteen of 23 participants completed the experiment. The paper attributes all four early withdrawals to symptoms and describes condition-level stops separately.",
+  "evidence": [
+    {
+      "source": "paper/pohlmann-2023-rotation-audio",
+      "quote": "Four participants terminated… the experiment early",
+      "locator": "Section 3.3, Participants"
+    }
+  ]
+}

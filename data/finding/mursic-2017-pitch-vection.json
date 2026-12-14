@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T17:36:36.035Z",
+  "label": "Continuously rising or falling pitch patterns induced illusory self-motion compared with white noise in 20 stationary blindfolded listeners",
+  "paper": "paper/mursic-2017-pitch-vection",
+  "study": "mursic-2017-pitch-vection",
+  "readFrom": "full text",
+  "kind": "comparison",
+  "n": 20,
+  "design": "Within-participant laboratory comparison",
+  "exposure": "30 seconds per trial",
+  "headset": "not reported",
+  "task": "Report perceived self-motion while listening blindfolded",
+  "comparison": "Four monaural Shepard–Risset pitch patterns versus white noise",
+  "measure": "Self-reported occurrence and strength of illusory self-motion",
+  "result": "All four pitch patterns induced illusory self-motion compared with white noise. Nine participants also reported illusory motion during white noise.",
+  "evidence": [
+    {
+      "source": "paper/mursic-2017-pitch-vection",
+      "quote": "the white-noise control stimulus were significantly lower",
+      "locator": "Main experiment: audio only trials"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T17:36:36.035Z",
+  "predicate": "related-question",
+  "subject": "question/sound-induced-self-motion",
+  "reason": "The ability of sound to change perceived self-motion is relevant to how auditory cues might alter sensory conflict in headset VR.",
+  "object": "question/sound-for-cybersickness"
+}

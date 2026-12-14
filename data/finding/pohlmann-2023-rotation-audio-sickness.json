@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T17:36:36.035Z",
+  "label": "Spatial sound alone did not significantly reduce motion sickness versus no motion cues during headset VR reading on a rotating chair",
+  "paper": "paper/pohlmann-2023-rotation-audio",
+  "study": "pohlmann-2023-rotation-audio",
+  "readFrom": "full text",
+  "kind": "comparison",
+  "n": 19,
+  "design": "Within-participant experiment with counterbalanced rotation conditions",
+  "exposure": "Up to 15 minutes per condition",
+  "headset": "Vive Focus 3",
+  "task": "Read and answer questions in headset VR during physical chair rotation",
+  "comparison": "Spatial sound alone versus no motion cues, with visual-only and audiovisual conditions also tested",
+  "measure": "Misery Scale during exposure and Simulator Sickness Questionnaire afterward",
+  "result": "Mean and maximum sickness and post-session questionnaire scores had no significant auditory-only versus no-cue contrast. Adding sound to visual motion cues also had no significant pairwise advantage on these measures. Four of 23 participants did not finish the study because of symptoms.",
+  "evidence": [
+    {
+      "source": "paper/pohlmann-2023-rotation-audio",
+      "quote": "resulting in similar MISC and SSQ scores as condition C5-NC",
+      "locator": "Section 5.1.2"
+    }
+  ]
+}

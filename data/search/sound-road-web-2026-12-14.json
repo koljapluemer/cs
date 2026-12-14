@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T17:38:15.072Z",
+  "about": "claim/road-speech-warnings-reduce-car-sickness",
+  "lookedFor": "evidence against",
+  "where": [
+    "Web search"
+  ],
+  "query": "\"Anticipatory cues can mitigate car sickness on the road\" audio Reuten results auditory",
+  "repeatable": false,
+  "results": "not reported",
+  "screened": 2,
+  "added": [
+    "paper/reuten-2024-road-audio"
+  ],
+  "leftOut": [
+    {
+      "work": "Anticipatory vibrotactile cues mitigate motion sickness in car passengers: an implementation study on public roads",
+      "title": "Anticipatory vibrotactile cues mitigate motion sickness in car passengers: an implementation study on public roads",
+      "reason": "Tests tactile alerts rather than spoken warnings."
+    }
+  ]
+}

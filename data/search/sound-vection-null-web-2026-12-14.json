@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T17:39:08.227Z",
+  "about": "claim/pitch-glides-induce-auditory-vection",
+  "lookedFor": "evidence against",
+  "where": [
+    "Web search"
+  ],
+  "query": "Mursic Palmisano Shepard Risset glissando vection white noise replication null Something in the Sway results",
+  "repeatable": false,
+  "results": "not reported",
+  "screened": 2,
+  "added": [
+    "paper/mursic-palmisano-2020-auditory-sickness"
+  ],
+  "leftOut": [
+    {
+      "work": "10.1163/22134808-bja10081",
+      "title": "Something in the Sway: Effects of the Shepard-Risset Glissando on Postural Activity and Vection",
+      "reason": "The abstract reported stronger vection than in the controls, with a design focused on postural dynamics. Deferred for full-text review."
+    }
+  ]
+}

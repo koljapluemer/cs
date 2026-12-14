@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T17:36:36.035Z",
+  "predicate": "supports",
+  "subject": "finding/mursic-2017-pitch-vection",
+  "strength": "strong",
+  "reason": "The blindfolded, stationary listening comparison directly tests perceived self-motion from the stated pitch patterns against white noise.",
+  "object": "claim/pitch-glides-induce-auditory-vection"
+}

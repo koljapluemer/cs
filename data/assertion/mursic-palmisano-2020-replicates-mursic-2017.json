@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T17:39:08.227Z",
+  "predicate": "replicates",
+  "subject": "paper/mursic-palmisano-2020-auditory-sickness",
+  "reason": "Both studies exposed blindfolded stationary listeners to a descending Shepard–Risset glissando and white noise, and the later abstract reports stronger illusory self-motion with the glissando.",
+  "object": "paper/mursic-2017-pitch-vection"
+}

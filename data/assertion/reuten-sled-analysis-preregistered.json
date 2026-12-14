@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T17:39:42.005Z",
+  "predicate": "check",
+  "subject": "paper/reuten-2024-audio-warnings",
+  "check": "preregistered",
+  "answer": "can't tell",
+  "reason": "The paper links to an Open Science Framework registration and identifies its primary analysis as preregistered. The analysis has not been compared against the archived plan.",
+  "evidence": [
+    {
+      "source": "paper/reuten-2024-audio-warnings",
+      "quote": "The two parts of the analysis described in this section were preregistered.",
+      "locator": "Section 2.5, Data Analysis"
+    }
+  ]
+}

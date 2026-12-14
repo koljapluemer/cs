@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T17:36:36.035Z",
+  "label": "Mursic et al. (2017) · illusory self-motion from continuously changing pitch",
+  "title": "The Shepard–Risset glissando: music that moves you",
+  "year": 2017,
+  "doi": "10.1007/s00221-017-5033-1",
+  "url": "https://doi.org/10.1007/s00221-017-5033-1",
+  "authors": [
+    {
+      "person": "person/rebecca-a-mursic",
+      "org": "not reported"
+    },
+    {
+      "person": "person/bernhard-e-riecke",
+      "org": "not reported"
+    },
+    {
+      "person": "person/deborah-apthorp",
+      "org": "not reported"
+    },
+    {
+      "person": "person/stephen-palmisano",
+      "org": "not reported"
+    }
+  ],
+  "venue": "not reported",
+  "funding": "not reported",
+  "foundVia": "Targeted web search for Shepard–Risset glissando and vection"
+}

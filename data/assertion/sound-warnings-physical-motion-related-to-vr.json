@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T17:36:36.035Z",
+  "predicate": "related-question",
+  "subject": "question/sound-warnings-physical-motion-sickness",
+  "reason": "Advance sound cues can convey the timing and direction of motion in both travel and headset VR. A moving seat supplies vestibular acceleration that stationary headset VR does not.",
+  "object": "question/sound-for-cybersickness"
+}

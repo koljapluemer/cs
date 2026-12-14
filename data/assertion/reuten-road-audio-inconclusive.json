@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T17:38:15.072Z",
+  "predicate": "inconclusive-on",
+  "subject": "finding/reuten-2024-road-audio-sickness",
+  "reason": "The small within-participant comparison favored the warning but did not establish a reduction in car sickness.",
+  "object": "claim/road-speech-warnings-reduce-car-sickness"
+}

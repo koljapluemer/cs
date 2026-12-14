@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T17:39:24.607Z",
+  "predicate": "open-check",
+  "subject": "paper/dam-jeon-2026-automated-driving-audio",
+  "also": [
+    "question/sound-warnings-physical-motion-sickness"
+  ],
+  "label": "Did advance spatial sound reduce motion sickness during simulated automated driving?",
+  "reason": "Read the results for the cue versus no-cue comparison during the easy and hard passenger tasks. The abstract describes the intervention but does not quantify the symptom contrast. The comparison would establish how to link this simulator study to the automated-travel question."
+}

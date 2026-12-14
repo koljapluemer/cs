@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T17:39:08.227Z",
+  "label": "Mursic and Palmisano (2020) · pitch-induced illusory self-motion and motion sickness without VR",
+  "title": "The Shepard-Risset Glissando: Identifying the Origins of Metaphorical Auditory Vection and Motion Sickness",
+  "doi": "10.1163/22134808-20191450",
+  "year": 2020,
+  "venue": "not reported",
+  "authors": [
+    {
+      "person": "person/rebecca-a-mursic",
+      "org": "not reported"
+    },
+    {
+      "person": "person/stephen-palmisano",
+      "org": "not reported"
+    }
+  ],
+  "funding": "not reported",
+  "foundVia": "Search for null findings and replications of pitch-induced illusory self-motion"
+}

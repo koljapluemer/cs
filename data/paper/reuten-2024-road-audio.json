@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T17:38:15.072Z",
+  "label": "Reuten et al. (2024) · spoken advance warnings for car passengers on a test track",
+  "title": "Anticipatory cues can mitigate car sickness on the road",
+  "year": 2024,
+  "doi": "10.1016/j.trf.2024.07.006",
+  "url": "https://doi.org/10.1016/j.trf.2024.07.006",
+  "authors": [
+    {
+      "person": "person/anna-j-c-reuten",
+      "org": "not reported"
+    },
+    {
+      "person": "person/i-yunus",
+      "org": "not reported"
+    },
+    {
+      "person": "person/jelte-e-bos",
+      "org": "not reported"
+    },
+    {
+      "person": "person/marieke-h-martens",
+      "org": "not reported"
+    },
+    {
+      "person": "person/jeroen-b-j-smeets",
+      "org": "not reported"
+    }
+  ],
+  "venue": "not reported",
+  "funding": [
+    "Volvo Car Corporation",
+    "Ford Motor Company",
+    "TNO",
+    "Vrije Universiteit Amsterdam",
+    "Amsterdam Movement Sciences"
+  ],
+  "foundVia": "Targeted web search for on-road predictive auditory cues"
+}

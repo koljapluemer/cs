@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T17:36:36.035Z",
+  "about": "question/sound-warnings-physical-motion-sickness",
+  "lookedFor": "anything",
+  "where": [
+    "Web search"
+  ],
+  "query": "predictive auditory cues motion sickness automated vehicles 2020 2021 2022 Karjanto Reuten sound study; \"You spin me right\" multi sensory motion sickness auditory paper pdf",
+  "repeatable": false,
+  "results": "not reported",
+  "screened": 3,
+  "added": [
+    "paper/kuiper-2020-audio-warnings",
+    "paper/pohlmann-2023-rotation-audio",
+    "paper/dam-jeon-2026-automated-driving-audio"
+  ],
+  "leftOut": [],
+  "note": "Screened count covers the distinct title-relevant reports adjudicated in this batch."
+}

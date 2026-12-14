@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T17:36:36.035Z",
+  "label": "Spoken advance warnings did not significantly reduce motion sickness compared with uninformative speech during 15 minutes of fore–aft sled motion",
+  "paper": "paper/reuten-2024-audio-warnings",
+  "study": "reuten-2024-audio-warnings",
+  "readFrom": "full text",
+  "kind": "comparison",
+  "n": 24,
+  "design": "Counterbalanced within-participant comparison",
+  "exposure": "15 minutes per session",
+  "headset": "not reported",
+  "task": "Seated in an enclosed cabin on a linear sled",
+  "comparison": "Direction-specific speech one second before motion versus speech during motion, in a study also testing tactile cues",
+  "measure": "Reduction in Misery Scale scores over the session",
+  "result": "The preregistered auditory comparison estimated a reduction of 0.08 on the study’s relative reduction measure, with one-sided p = .133.",
+  "evidence": [
+    {
+      "source": "paper/reuten-2024-audio-warnings",
+      "quote": "neither of the anticipatory cues generated a significant reduction in motion sickness",
+      "locator": "Section 3, Results"
+    }
+  ]
+}

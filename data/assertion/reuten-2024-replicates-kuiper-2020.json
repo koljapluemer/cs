@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T17:36:36.035Z",
+  "predicate": "replicates",
+  "subject": "paper/reuten-2024-audio-warnings",
+  "reason": "Reuten et al. reused the fore–aft sled motion profile, spoken directional warnings and one-second lead time from Kuiper et al., and added tactile conditions and a different primary analysis.",
+  "object": "paper/kuiper-2020-audio-warnings"
+}

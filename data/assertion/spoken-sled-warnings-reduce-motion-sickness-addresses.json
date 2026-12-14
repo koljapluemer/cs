@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T17:36:36.035Z",
+  "predicate": "addresses",
+  "subject": "claim/spoken-sled-warnings-reduce-motion-sickness",
+  "object": "question/sound-warnings-physical-motion-sickness"
+}

@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T17:36:36.035Z",
+  "label": "Pöhlmann et al. (2023) · spatial sound during headset VR reading on a rotating chair",
+  "title": "You Spin Me Right Round, Baby, Right Round: Examining the Impact of Multi-Sensory Self-Motion Cues on Motion Sickness During a VR Reading Task",
+  "year": 2023,
+  "doi": "10.1145/3544548.3580966",
+  "url": "https://doi.org/10.1145/3544548.3580966",
+  "authors": [
+    {
+      "person": "person/katharina-pohlmann",
+      "org": "not reported"
+    },
+    {
+      "person": "person/gang-li",
+      "org": "not reported"
+    },
+    {
+      "person": "person/mark-mcgill",
+      "org": "not reported"
+    },
+    {
+      "person": "person/reuben-markoff",
+      "org": "not reported"
+    },
+    {
+      "person": "person/stephen-brewster",
+      "org": "not reported"
+    }
+  ],
+  "venue": "venue/chi-conference-on-human-factors-in-computing-systems",
+  "funding": [
+    "European Research Council"
+  ],
+  "foundVia": "Targeted web search for motion cues during headset VR reading"
+}

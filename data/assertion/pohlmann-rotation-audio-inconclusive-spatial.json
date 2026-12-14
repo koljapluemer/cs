@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T17:36:36.035Z",
+  "predicate": "inconclusive-on",
+  "subject": "finding/pohlmann-2023-rotation-audio-sickness",
+  "reason": "The study measured symptoms while participants wore a headset and physically rotated. The audio-only and combined-cue contrasts do not establish an independent benefit from audio.",
+  "object": "claim/spatial-scene-sound-reduces-vr-cybersickness"
+}

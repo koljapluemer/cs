@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T17:36:36.035Z",
+  "about": "question/sound-induced-self-motion",
+  "lookedFor": "anything",
+  "where": [
+    "Web search"
+  ],
+  "query": "auditory vection rotating sound Väljamäe Riecke 2009 2011 full text auditory self motion; \"The Shepard–Risset glissando\" Mursic vection doi full text",
+  "repeatable": false,
+  "results": "not reported",
+  "screened": 3,
+  "added": [
+    "paper/mursic-2017-pitch-vection"
+  ],
+  "leftOut": [
+    {
+      "work": "10.1163/22134808-bja10081",
+      "title": "Something in the Sway: Effects of the Shepard-Risset Glissando on Postural Activity and Vection",
+      "reason": "Relevant later study of pitch glides and balance, deferred from this batch."
+    },
+    {
+      "work": "AES 14809",
+      "title": "Auditory Landmarks Enhance Circular Vection in Multimodal Virtual Reality",
+      "reason": "The visual and biomechanical cues in the multimodal experiment put it outside the sound-alone question."
+    }
+  ],
+  "note": "Screened count covers the distinct title-relevant reports adjudicated in this batch."
+}

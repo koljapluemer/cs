@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T17:36:36.035Z",
+  "label": "Kuiper et al. (2020) · spoken advance warnings during fore–aft sled motion",
+  "title": "Knowing what’s coming: Anticipatory audio cues can mitigate motion sickness",
+  "year": 2020,
+  "doi": "10.1016/j.apergo.2020.103068",
+  "url": "https://doi.org/10.1016/j.apergo.2020.103068",
+  "authors": [
+    {
+      "person": "person/ouren-x-kuiper",
+      "org": "not reported"
+    },
+    {
+      "person": "person/jelte-e-bos",
+      "org": "not reported"
+    },
+    {
+      "person": "person/cyriel-diels",
+      "org": "not reported"
+    },
+    {
+      "person": "person/eike-a-schmidt",
+      "org": "not reported"
+    }
+  ],
+  "venue": "not reported",
+  "funding": [
+    "Ford Research and Advanced Engineering"
+  ],
+  "foundVia": "Targeted web search for predictive auditory cues in automated travel"
+}

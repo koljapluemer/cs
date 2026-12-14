@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T17:39:24.607Z",
+  "label": "Dam and Jeon (2026) · advance spatial sound in a moving automated-driving simulator",
+  "title": "Effects of anticipatory auditory cues and non-driving related tasks on motion sickness in automated vehicles",
+  "doi": "10.1016/j.apergo.2026.104748",
+  "year": 2026,
+  "venue": "not reported",
+  "authors": [
+    {
+      "person": "person/abhraneil-dam",
+      "org": "not reported"
+    },
+    {
+      "person": "person/myounghoon-jeon",
+      "org": "not reported"
+    }
+  ],
+  "funding": "not reported",
+  "foundVia": "Targeted web search for null effects of predictive auditory cues in automated driving"
+}

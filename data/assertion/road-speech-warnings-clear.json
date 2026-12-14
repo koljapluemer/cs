@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T17:38:15.072Z",
+  "predicate": "check",
+  "subject": "claim/road-speech-warnings-reduce-car-sickness",
+  "check": "clear",
+  "answer": "yes",
+  "reason": "The claim specifies cue content, passenger position and the symptom outcome."
+}

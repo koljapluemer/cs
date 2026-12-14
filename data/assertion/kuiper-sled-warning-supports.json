@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T17:36:36.035Z",
+  "predicate": "supports",
+  "subject": "finding/kuiper-2020-audio-warnings-sickness",
+  "strength": "strong",
+  "reason": "Both conditions used spoken cues and the same physical motion profile. The comparison varies the information conveyed by the speech.",
+  "object": "claim/spoken-sled-warnings-reduce-motion-sickness"
+}

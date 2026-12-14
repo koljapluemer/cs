@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T17:36:36.035Z",
+  "label": "Spoken advance warnings reduced motion sickness compared with uninformative speech during 15 minutes of fore–aft sled motion",
+  "paper": "paper/kuiper-2020-audio-warnings",
+  "study": "kuiper-2020-audio-warnings",
+  "readFrom": "full text",
+  "kind": "comparison",
+  "n": 20,
+  "design": "Counterbalanced within-participant comparison",
+  "exposure": "Two 15-minute conditions",
+  "headset": "not reported",
+  "task": "Seated in an enclosed cabin on a linear sled",
+  "comparison": "Direction-specific speech one second before motion versus speech with random timing and direction",
+  "measure": "Misery Scale during exposure",
+  "result": "Scores were lower across the session with warnings (condition p = .025). At 15 minutes the group means were 3.45 with warnings and 4.15 with uninformative speech.",
+  "evidence": [
+    {
+      "source": "paper/kuiper-2020-audio-warnings",
+      "quote": "participants reported significantly lower sickness",
+      "locator": "Discussion"
+    }
+  ]
+}
