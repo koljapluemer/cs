@@ -2,6 +2,7 @@
   "predicates": {
     "narrows-question": { "subject": ["question"], "object": ["question"], "label": "more specific question" },
     "related-question": { "subject": ["question"], "object": ["question"], "label": "related question" },
+    "not-related": { "subject": ["question"], "object": ["question"], "label": "not related" },
     "addresses": { "subject": ["claim"], "object": ["question"], "label": "addresses" },
     "supports": { "subject": ["finding"], "object": ["claim"], "label": "supports" },
     "opposes": { "subject": ["finding"], "object": ["claim"], "label": "opposes" },
@@ -11,6 +12,7 @@
     "red-flag": { "subject": ["*"], "flag": true, "label": "red flag" },
     "caveat": { "subject": ["*"], "label": "caveat" },
     "disputes": { "subject": ["assertion"], "label": "disputed" },
+    "endorses": { "subject": ["assertion"], "label": "endorsed" },
     "retracts": { "subject": ["*"], "label": "retracted" }
   },
   "flags": {

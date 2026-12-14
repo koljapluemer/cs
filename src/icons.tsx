@@ -2,7 +2,7 @@
 import {
   ArrowDown, ArrowLeftRight, ArrowUp, Lock, LockOpen, SearchX,
   CircleDashed, CircleMinus, CirclePlus, CircleQuestionMark, Contrast, EyeOff, FileText, Flag, FlaskConical, Glasses, Landmark,
-  Library, Lightbulb, MessageCircleX, MessageSquareText, Swords, TriangleAlert, User, Bot, type LucideIcon,
+  Library, Lightbulb, MessageCircleCheck, MessageCircleX, MessageSquareText, Swords, TriangleAlert, User, Bot, type LucideIcon,
 } from 'lucide-react'
 import { flags, predicates, type AnyRecord } from './model.ts'
 
@@ -25,6 +25,7 @@ const ICONS: Record<string, LucideIcon> = {
   'red-flag': Flag,
   caveat: TriangleAlert,
   disputes: MessageCircleX,
+  endorses: MessageCircleCheck,
   'left-out': EyeOff,
   // How another question relates to this one
   Broader: ArrowUp,

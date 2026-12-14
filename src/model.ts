@@ -181,7 +181,9 @@ export function newestVersion(all: AnyRecord[]): (recordId: string) => string {
 export function currentRecords(all: AnyRecord[]): AnyRecord[] {
   const newest = newestVersion(all)
   const sources = <T extends { source: string }>(items: T[]) => items.map((e) => ({ ...e, source: newest(e.source) }))
-  const live = all.filter((r) => newest(r.id) === r.id).map((r): AnyRecord => {
+  // Whoever endorsed the old wording hasn't seen the new one, so an endorsement doesn't move to the newest version.
+  const outdated = (r: AnyRecord) => r.type === 'assertion' && r.predicate === 'endorses' && newest(r.subject) !== r.subject
+  const live = all.filter((r) => newest(r.id) === r.id && !outdated(r)).map((r): AnyRecord => {
     if (r.type === 'assertion') return { ...r, subject: newest(r.subject), object: r.object && newest(r.object), evidence: r.evidence && sources(r.evidence) }
     if (r.type === 'finding') return { ...r, paper: newest(r.paper), evidence: sources(r.evidence) }
     if (r.type === 'access' || r.type === 'reading') return { ...r, paper: newest(r.paper) }

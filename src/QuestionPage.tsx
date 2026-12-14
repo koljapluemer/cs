@@ -5,9 +5,9 @@ import { build, layout, scope, type GraphNode, type Layers, type Tally } from '.
 import { LeaveOut } from './LeaveOut.tsx'
 import { encode, type Rule } from './lens.ts'
 import { Icon, Kind } from './icons.tsx'
-import { NOT_REPORTED, type RecordOf } from './model.ts'
+import { NOT_REPORTED, predicates, type RecordOf } from './model.ts'
 import { Details } from './Details.tsx'
-import { assertions, get, labelOf, ofType, readOf } from './store.ts'
+import { about, assertions, get, labelOf, ofType, readOf } from './store.ts'
 
 const STANCE_LABELS: Record<string, string> = { supports: 'for', opposes: 'against', 'inconclusive-on': 'inconclusive', mixed: 'mixed' }
 
@@ -205,7 +205,15 @@ export function QuestionPage({ question, lens, setLens }: { question: RecordOf<'
                   <h3>{relation}</h3>
                   <ul className="rows">
                     {group.map(({ id, target, reason }) => (
-                      <li key={id} title={reason}><Icon of={relation} /><a href={`#${target.id}`}>{target.label}</a></li>
+                      <li key={id} title={reason}>
+                        <Icon of={relation} />
+                        <div>
+                          <a href={`#${target.id}`}>{target.label}</a>
+                          {about(id, 'endorses', 'disputes').map((a) => (
+                            <p key={a.id} className="quiet"><Icon of={a.predicate} /> Link {predicates[a.predicate].label} by {labelOf(a.by)}: {a.reason}</p>
+                          ))}
+                        </div>
+                      </li>
                     ))}
                   </ul>
                 </section>

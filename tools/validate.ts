@@ -32,6 +32,7 @@ for (const file of files) {
 for (const r of records.values()) {
   for (const ref of references(r)) if (!records.has(ref)) problems.push(`${r.id}: refers to ${ref}, which doesn't exist`)
   if (r.type === 'assertion') for (const p of assertionProblems(r)) problems.push(`${r.id}: ${p}`)
+  if (r.type === 'assertion' && r.predicate === 'endorses' && records.get(r.subject)?.by === r.by) problems.push(`${r.id}: ${r.by} can't endorse its own assertion`)
   if (!['agent', 'person'].includes(r.by.split('/')[0])) problems.push(`${r.id}: "by" must be an agent or a person`)
   if (r.supersedes && r.supersedes.split('/')[0] !== r.type) problems.push(`${r.id}: can only supersede another ${r.type}`)
 }

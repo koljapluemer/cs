@@ -31,7 +31,7 @@ export function Details({ id, select, lens, toggle, children }: Props) {
   const link = (target: string) => <button className="text-link" onClick={() => select(target)}>{labelOf(target)}</button>
   const toggles = (...rules: Rule[]) => <div className="buttons">{rules.map((rule) => <Toggle key={encode(rule)} rule={rule} lens={lens} toggle={toggle} />)}</div>
   const against = r.type === 'finding' ? rulesAgainst(lens, r) : []
-  const comments = about(id, 'red-flag', 'caveat', 'disputes', 'possible-explanation')
+  const comments = about(id, 'red-flag', 'caveat', 'disputes', 'endorses', 'possible-explanation')
   const access = r.type === 'paper' ? accessOf(id) : undefined
   const publisher = r.type === 'paper' ? get('venue', r.venue)?.publisher : undefined
   const readings = r.type === 'paper' ? ofType('reading').filter((x) => x.paper === id) : []

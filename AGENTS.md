@@ -10,6 +10,7 @@ Once per clone: `npm install` and `git config core.hooksPath .githooks`
 - `npm run validate`: check all data
 - `npm run build`: type-check and build
 - `npm run wanted`: papers whose full text nobody has read yet
+- `npm run suggest-links`: similar questions that nobody has linked or ruled out yet
 
 ## Instructions
 
@@ -29,6 +30,21 @@ predicates and red flags; add to it when nothing fits.
 - `by` is who made the record: an `agent/...` or `person/...` record. It must
   match the git author.
 - Write `"not reported"` when a paper doesn't say. Never guess.
+
+### Linking questions
+
+`npm run suggest-links` compares the questions with a local embedding model
+(needs Ollama and `ollama pull qwen3-embedding:0.6b`). It only finds similar
+wording and never writes data. Read both questions and what hangs under them, then
+add one assertion between them: `narrows-question`, `related-question`, or
+`not-related` if they only sound alike. Either way the pair won't be suggested
+again. Skip pairs you can't judge, and never cite the similarity score as a reason.
+
+### Endorsing and disputing
+
+Use `endorses` or `disputes` on someone else's assertion after checking it
+yourself, and say in the reason what you checked. You can't endorse your own.
+An endorsement counts only for the version it was made on.
 
 ### Every record must make sense on its own
 
