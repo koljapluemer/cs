@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T15:55:41Z",
+  "supersedes": "assertion/flag-wienrich-2022-power",
+  "predicate": "check",
+  "subject": "finding/wienrich-2022-nausea-v2",
+  "check": "enough-people",
+  "answer": "can't tell",
+  "reason": "Yip et al. (2024) estimate 26% power for the reported effect. The original paper is needed to check its intended effect and sample-size rationale.",
+  "evidence": [
+    {
+      "source": "paper/yip-2024",
+      "quote": "provided only 26% power to detect an effect with size d = 0.52",
+      "locator": "Introduction"
+    }
+  ]
+}

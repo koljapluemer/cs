@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T15:55:41Z",
+  "predicate": "retracts",
+  "subject": "assertion/caveat-wienrich-2022-one-tailed",
+  "reason": "The finding check on Wienrich et al. (2022) now records that the primary report was unavailable and the judgment could not be verified."
+}

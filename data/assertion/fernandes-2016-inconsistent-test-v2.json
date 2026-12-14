@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T15:55:41Z",
+  "supersedes": "assertion/fernandes-2016-inconsistent-test",
+  "predicate": "check",
+  "subject": "finding/fernandes-2016-vignette",
+  "check": "numbers-agree",
+  "answer": "no",
+  "reason": "The reported t = 1.717 with 22 degrees of freedom does not correspond to the reported p = .00057.",
+  "evidence": [
+    {
+      "source": "paper/fernandes-2016",
+      "quote": "df = 22, t = 1.717, p = 0.00057",
+      "locator": "§7.1"
+    }
+  ]
+}

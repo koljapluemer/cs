@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T15:55:41Z",
+  "supersedes": "assertion/flag-josupeit-2023-effect-size",
+  "predicate": "check",
+  "subject": "paper/josupeit-2023",
+  "check": "effect-size-reported",
+  "answer": "no",
+  "reason": "No effect size or interval for the nose, only a global test that combines sickness with head and eye tracking.",
+  "evidence": [
+    {
+      "source": "paper/josupeit-2023-v2",
+      "quote": "MATS(6,107) = 0.33, pBS = .87, n.s.",
+      "locator": "p. 7, Inference Statistics"
+    }
+  ]
+}

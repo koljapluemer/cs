@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T15:55:41Z",
+  "supersedes": "assertion/johnson-2026-unmatched-baseline",
+  "predicate": "check",
+  "subject": "finding/johnson-2026-focus-conflict",
+  "check": "free-of-confounds",
+  "answer": "no",
+  "reason": "The baseline and near-target condition differed in content, luminance and fixation instructions, and were presented in fixed order."
+}

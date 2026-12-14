@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T15:55:41Z",
+  "predicate": "retracts",
+  "subject": "assertion/flag-josupeit-2023-statistic",
+  "reason": "The reporting check on Josupeit (2023) now records both the recruitment discrepancy and the duplicated statistic."
+}

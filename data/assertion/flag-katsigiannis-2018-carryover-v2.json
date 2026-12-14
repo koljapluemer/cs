@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T15:55:41Z",
+  "supersedes": "assertion/flag-katsigiannis-2018-carryover",
+  "predicate": "check",
+  "subject": "paper/katsigiannis-2018",
+  "check": "free-of-carryover",
+  "answer": "no",
+  "reason": "Sickness was scored after every 60-second condition, with only 30 seconds of baseline riding in between. Symptoms can last longer than that.",
+  "evidence": [
+    {
+      "source": "paper/katsigiannis-2018",
+      "quote": "the users would first pedal around the virtual environment at the baseline high quality setting (HH) for 30 sec in order to allow time for any effects of the previous test setting to disappear",
+      "locator": "Section IV-B"
+    }
+  ]
+}

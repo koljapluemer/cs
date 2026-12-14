@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T15:55:41Z",
+  "supersedes": "assertion/flag-josupeit-2023-recruited",
+  "predicate": "check",
+  "subject": "paper/josupeit-2023",
+  "check": "consistent-reporting",
+  "answer": "no",
+  "reason": "The publisher abstract says 124 people were recruited, while the article says 122, with 110 analysed in both. The time effect and gender-by-time interaction in the pre/post-VR model also share a reported test statistic of 875.36 despite different bootstrap p values. Neither discrepancy concerns the nose comparison directly.",
+  "evidence": [
+    {
+      "source": "paper/josupeit-2023",
+      "quote": "A total of 122 participants volunteered for this study.",
+      "locator": "p. 2, Participants"
+    },
+    {
+      "source": "paper/josupeit-2023",
+      "quote": "A total of 124 participants were recruited, of which 110 were eligible for the analyses",
+      "locator": "abstract on the publisher's page"
+    },
+    {
+      "source": "paper/josupeit-2023",
+      "quote": "a significant effect of time (MATS(6,107)= 875.36, pBS < .001) was found. Of the potential interactions the gender x time interaction got significant (MATS(6,107)= 875.36, pBS = .02).",
+      "locator": "p. 6, Inference Statistics"
+    }
+  ]
+}

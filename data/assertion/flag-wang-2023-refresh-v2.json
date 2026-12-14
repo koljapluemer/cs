@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T15:55:41Z",
+  "supersedes": "assertion/flag-wang-2023-refresh",
+  "predicate": "check",
+  "subject": "paper/wang-2023",
+  "check": "free-of-confounds",
+  "answer": "no",
+  "reason": "The 60 fps condition ran on a 90 Hz display, while the others matched the display's refresh rate. 60 doesn't divide evenly into 90, so uneven frame timing could account for some of the extra sickness at 60 fps.",
+  "evidence": [
+    {
+      "source": "paper/wang-2023",
+      "quote": "we had to set the frame rate of the application to 60fps under the lowest 90Hz refresh rate provided by the Pimax HMD",
+      "locator": "p. 4"
+    }
+  ]
+}

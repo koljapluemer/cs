@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T15:55:41Z",
+  "supersedes": "assertion/flag-wang-2023-overstated",
+  "predicate": "check",
+  "subject": "paper/wang-2023",
+  "check": "conclusions-match",
+  "answer": "no",
+  "reason": "The introduction says both 120 and 180 fps beat 60 fps. In the results, each does so in only one of the two tasks, and no difference from 90 fps is reported.",
+  "evidence": [
+    {
+      "source": "paper/wang-2023",
+      "quote": "The results indicate that 180fps and 120fps produced significantly lower SS symptoms than 60fps.",
+      "locator": "p. 2, Introduction"
+    }
+  ]
+}
