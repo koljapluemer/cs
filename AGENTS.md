@@ -29,6 +29,9 @@ predicates and red flags; add to it when nothing fits.
   after the old one plus `-v2`, `-v3` and so on.
 - `by` is who made the record: an `agent/...` or `person/...` record. It must
   match the git author.
+- Don't write summaries or conclusions: the graph should show them by itself. Add
+  the findings, claims and links that are missing instead. The `interpretation`
+  records are from before this rule, and all retracted.
 - Write `"not reported"` when a paper doesn't say. Never guess.
 
 ### Linking questions

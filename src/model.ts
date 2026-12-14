@@ -109,6 +109,7 @@ export const recordTypes = {
     result: z.string(),
     evidence: z.array(evidence).min(1),
   }),
+  // No longer used, and all retracted. Only here because old records are never deleted and still have to parse.
   interpretation: z.strictObject({ ...entity, about: id, text: z.string(), reliesOn: z.array(id).min(1) }),
   person: z.strictObject(entity),
   org: z.strictObject(entity),

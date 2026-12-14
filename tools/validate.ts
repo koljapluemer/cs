@@ -38,6 +38,7 @@ for (const r of records.values()) {
 }
 
 const current = currentRecords([...records.values()])
+for (const r of current) if (r.type === 'interpretation') problems.push(`${r.id}: interpretations are no longer used; add findings, claims and links instead`)
 const taken = new Map<string, string>()
 for (const r of current) {
   if (r.type !== 'card' && r.type !== 'footprint') continue
