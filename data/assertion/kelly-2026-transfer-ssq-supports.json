@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:18:51Z",
+  "predicate": "supports",
+  "subject": "finding/kelly-2026-transfer-ssq",
+  "object": "claim/vr-habituation-transfers",
+  "reason": "The puzzle-to-survival comparison supports transfer on SSQ, with less clear evidence for the climbing-to-survival comparison."
+}

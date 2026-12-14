@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:18:51Z",
+  "predicate": "narrows-question",
+  "subject": "question/habituation-with-mitigation",
+  "object": "question/vr-habituation",
+  "reason": "Prior exposures can be made less provocative by restricting the visual field."
+}

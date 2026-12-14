@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:18:51Z",
+  "label": "Teixeira et al. (2022) · Unexpected self-motion",
+  "title": "Unexpected Vection Exacerbates Cybersickness During HMD-Based Virtual Reality",
+  "doi": "10.3389/frvir.2022.860919",
+  "year": 2022,
+  "venue": "venue/frontiers-in-virtual-reality",
+  "authors": [
+    {
+      "person": "person/joel-teixeira",
+      "org": "org/university-of-wollongong"
+    },
+    {
+      "person": "person/sebastien-miellet",
+      "org": "org/university-of-wollongong"
+    },
+    {
+      "person": "person/stephen-palmisano",
+      "org": "org/university-of-wollongong"
+    }
+  ],
+  "funding": [
+    "Australian Research Council (DP210101475)"
+  ],
+  "preregistered": "not reported",
+  "read": "full text",
+  "foundVia": "Targeted search for active control, anticipation, and visually induced self-motion. Publisher full text."
+}

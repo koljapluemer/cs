@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:18:51Z",
+  "label": "Saredakis et al. (2020) · Risk factors and dropouts",
+  "title": "Factors Associated With Virtual Reality Sickness in Head-Mounted Displays: A Systematic Review and Meta-Analysis",
+  "doi": "10.3389/fnhum.2020.00096",
+  "year": 2020,
+  "venue": "venue/frontiers-in-human-neuroscience",
+  "authors": [
+    {
+      "person": "person/dimitrios-saredakis",
+      "org": "org/university-of-south-australia"
+    },
+    {
+      "person": "person/ancret-szpak",
+      "org": "org/university-of-south-australia"
+    },
+    {
+      "person": "person/brandon-birckhead",
+      "org": "org/cedars-sinai-health-system"
+    },
+    {
+      "person": "person/hannah-a-d-keage",
+      "org": "org/university-of-south-australia"
+    },
+    {
+      "person": "person/albert-rizzo",
+      "org": "org/university-of-southern-california"
+    },
+    {
+      "person": "person/tobias-loetscher",
+      "org": "org/university-of-south-australia"
+    }
+  ],
+  "funding": [
+    "Australian Government Research Training Program Scholarship",
+    "NHMRC Dementia Research Leadership Fellowships (GNT1136269, GNT1135676)"
+  ],
+  "preregistered": "not reported",
+  "read": "full text",
+  "foundVia": "Targeted search for baseline HMD sickness meta-analyses and differential attrition. Publisher full text."
+}

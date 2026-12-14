@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:18:51Z",
+  "predicate": "caveat",
+  "subject": "finding/nie-2026-short-washout",
+  "reason": "Washout length varied with study design across experiments, and the power model assumed linear symptom development. This estimate does not identify a recovery time for a VR user."
+}

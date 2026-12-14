@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:18:51Z",
+  "predicate": "caveat",
+  "subject": "finding/kourtesis-2023-internal-consistency",
+  "reason": "The study used young adults and excluded individuals above the 75th percentile on the Motion Sickness Susceptibility Questionnaire. Internal consistency alone does not establish responsiveness or interchangeability."
+}

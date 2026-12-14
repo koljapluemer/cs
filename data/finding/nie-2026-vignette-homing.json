@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:18:51Z",
+  "label": "The dynamic restrictor increased homing distance error in a triangle task",
+  "paper": "paper/nie-2026-path-integration",
+  "study": "nie-2026-path-integration",
+  "readFrom": "full text",
+  "comparison": "Dynamic FOV restrictor and peripheral teleportation vs unrestricted baseline",
+  "measure": "Distance from reported to true origin",
+  "n": 47,
+  "design": "Preregistered within-subject comparison",
+  "exposure": "not reported",
+  "headset": "Meta Quest 3",
+  "task": "Joystick navigation of two triangle legs, then point to the origin",
+  "result": "Median distance error was 6.22 m with restriction vs 5.77 m in control (reported p = .04). Peripheral teleportation differed significantly from neither condition (p = .42 for both contrasts).",
+  "evidence": [
+    {
+      "source": "paper/nie-2026-path-integration",
+      "quote": "made significantly larger homing errors with the FOV restrictor than in the control condition",
+      "locator": "Abstract and §4.1, Fig. 5"
+    }
+  ]
+}

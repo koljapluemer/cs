@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:18:51Z",
+  "label": "Sickness-related withdrawal averaged 15.6% in experiments reporting it",
+  "paper": "paper/saredakis-2020",
+  "study": "saredakis-2020",
+  "readFrom": "full text",
+  "comparison": "Headset VR experiments reporting sickness-related dropout",
+  "measure": "Mean experiment-level dropout rate",
+  "n": "not reported",
+  "design": "Descriptive synthesis of 46 experiments reporting dropout within a systematic review of 55 papers",
+  "exposure": "not reported",
+  "headset": "not reported",
+  "task": "not reported",
+  "result": "Mean sickness-related dropout was 15.6% in the reporting experiments. Experiments with no dropout information were excluded.",
+  "evidence": [
+    {
+      "source": "paper/saredakis-2020",
+      "quote": "The mean dropout rate reported across 46 experiments due to VR sickness was 15.6%.",
+      "locator": "Results, Dropouts"
+    }
+  ]
+}

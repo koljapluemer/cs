@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:18:51Z",
+  "predicate": "caveat",
+  "subject": "finding/van-gemert-2024-walking",
+  "reason": "Cross-study pooled condition scores do not estimate a randomized comparison. Some observations shared participants or contained possible carryover."
+}

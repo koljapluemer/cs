@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:18:51Z",
+  "label": "Do latency spikes or dropped frames increase sickness at the same average latency and frame rate?",
+  "note": "Injected tracking spikes increased sickness in one HTC Vive experiment. Comparisons at matched average delay and delivered frame rate could separate temporal variability from total delay."
+}

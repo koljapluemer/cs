@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:18:51Z",
+  "predicate": "related-question",
+  "subject": "question/cybersickness-withdrawal",
+  "object": "question/vr-habituation",
+  "reason": "Withdrawal can change who remains for later exposures."
+}

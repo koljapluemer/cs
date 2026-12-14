@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:20:01Z",
+  "predicate": "caveat",
+  "subject": "finding/wang-ujike-2025-recovery",
+  "reason": "The measurements ended at 12 minutes. The study does not report a recovery-to-baseline duration or establish equivalence between locomotion methods."
+}

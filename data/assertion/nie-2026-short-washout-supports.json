@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:18:51Z",
+  "predicate": "supports",
+  "subject": "finding/nie-2026-short-washout",
+  "object": "claim/short-washouts-reduce-power",
+  "reason": "The review combines observed SSQ changes across study designs with a model of carryover and power."
+}

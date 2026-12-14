@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:18:51Z",
+  "label": "Questionnaires can give different answers",
+  "about": "question/cybersickness-questionnaires",
+  "text": "The CSQ-VR had higher total-score internal consistency than the SSQ or VRSQ in one sample of young adults exposed to headset rides. In the game-transfer study, final FMS ratings suggested transfer from either training game, while SSQ supported transfer only from one. Open comparisons include how well the instruments detect change or distinguish symptom profiles in different tasks and more susceptible users.",
+  "reliesOn": [
+    "finding/kourtesis-2023-internal-consistency",
+    "finding/kelly-2026-transfer-fms",
+    "finding/kelly-2026-transfer-ssq"
+  ]
+}

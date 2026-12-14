@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:18:51Z",
+  "predicate": "supports",
+  "subject": "finding/saredakis-2020-dropouts",
+  "object": "claim/sickness-causes-withdrawal",
+  "reason": "The review quantifies sickness-related termination in experiments with available reporting."
+}

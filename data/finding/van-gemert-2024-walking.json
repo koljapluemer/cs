@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:18:51Z",
+  "label": "One-to-one walking generally had low SSQ scores in the reviewed literature",
+  "paper": "paper/van-gemert-2024",
+  "study": "van-gemert-2024",
+  "readFrom": "full text",
+  "comparison": "Isometric walking vs categories of redirected physical walking across the literature",
+  "measure": "SSQ and other reported VR sickness measures",
+  "n": "not reported",
+  "design": "Systematic review of 96 papers (2016–2022) with meta-analysis",
+  "exposure": "not reported",
+  "headset": "not reported",
+  "task": "Physical walking in tracked VR space",
+  "result": "The review found generally lower reported SSQ scores with one-to-one walking than with non-isometric redirection. Estimates and measurement practices varied by technique.",
+  "evidence": [
+    {
+      "source": "paper/van-gemert-2024",
+      "quote": "overall low SSQ scores for isometric walking but higher for non-isometric redirected walking techniques",
+      "locator": "Pre-revision manuscript, dissertation chapter 8, §8.6"
+    }
+  ]
+}

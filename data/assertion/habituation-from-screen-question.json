@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:18:51Z",
+  "predicate": "narrows-question",
+  "subject": "question/habituation-from-screen",
+  "object": "question/vr-habituation",
+  "reason": "Transfer between displays tests whether prior visual-motion exposure has effects beyond the display used in training."
+}

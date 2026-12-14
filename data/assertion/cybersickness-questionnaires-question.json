@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:18:51Z",
+  "predicate": "narrows-question",
+  "subject": "question/cybersickness-questionnaires",
+  "object": "question/cybersickness-measurement",
+  "reason": "The choice of instrument affects which symptoms contribute to the outcome."
+}

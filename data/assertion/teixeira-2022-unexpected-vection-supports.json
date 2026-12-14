@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:18:51Z",
+  "predicate": "supports",
+  "subject": "finding/teixeira-2022-unexpected-vection",
+  "object": "claim/unexpected-self-motion-associated-with-sickness",
+  "reason": "The self-reports were associated within the same VR task."
+}

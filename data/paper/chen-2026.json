@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:18:51Z",
+  "label": "Chen et al. (2026) · Screen-to-headset transfer",
+  "title": "Mechanism of cybersickness abatement from repeated exposure transfer between single-axis and complex motion scenarios",
+  "doi": "10.1007/s10055-025-01271-5",
+  "year": 2026,
+  "venue": "venue/virtual-reality",
+  "authors": [
+    {
+      "person": "person/xinjia-chen",
+      "org": "org/shenzhen-university"
+    },
+    {
+      "person": "person/yue-wei",
+      "org": "org/shenzhen-university"
+    },
+    {
+      "person": "person/richard-h-y-so",
+      "org": "org/hong-kong-university-of-science-and-technology"
+    }
+  ],
+  "funding": "not reported",
+  "preregistered": "not reported",
+  "read": "full text",
+  "foundVia": "Targeted search for recent transfer and repeated-exposure experiments. Publisher full text."
+}

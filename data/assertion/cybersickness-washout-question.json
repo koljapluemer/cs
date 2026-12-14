@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:18:51Z",
+  "predicate": "narrows-question",
+  "subject": "question/cybersickness-washout",
+  "object": "question/cybersickness-measurement",
+  "reason": "Residual symptoms and adaptation can influence repeated measurements."
+}

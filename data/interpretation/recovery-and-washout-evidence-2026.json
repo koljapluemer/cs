@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:18:51Z",
+  "label": "Symptoms can decline quickly and still persist after exposure",
+  "about": "question/cybersickness-recovery",
+  "text": "Sickness ratings declined over the first 12 minutes after a star-tracking task. After an HTC Vive rollercoaster, one subgroup with headset-fit mismatch and high motion-sickness history still had elevated SSQ at one hour. A separate meta-analysis found evidence that short washouts reduce statistical power in within-subject designs. The recovery distribution across headsets, symptom domains, and tasks remains uncertain, including for participants who stop early.",
+  "reliesOn": [
+    "finding/wang-ujike-2025-recovery",
+    "finding/stanney-2020-ipd-recovery",
+    "finding/nie-2026-short-washout"
+  ]
+}

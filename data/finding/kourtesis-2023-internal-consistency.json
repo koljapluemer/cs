@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:18:51Z",
+  "label": "CSQ-VR had the highest total-score internal consistency in the validation sample",
+  "paper": "paper/kourtesis-2023",
+  "study": "kourtesis-2023",
+  "readFrom": "full text",
+  "comparison": "Compare CSQ-VR with SSQ and VRSQ in the same sample",
+  "measure": "Cronbach’s α",
+  "n": 39,
+  "design": "Within-sample psychometric comparison",
+  "exposure": "Three VR rides",
+  "headset": "HTC Vive Pro Eye",
+  "task": "Standing rides with linear and angular accelerations",
+  "result": "Total-score α was .865 for CSQ-VR, .810 for SSQ, and .806 for VRSQ. The ranking varied by subscale.",
+  "evidence": [
+    {
+      "source": "paper/kourtesis-2023",
+      "quote": "CSQ-VR demonstrated substantially better internal consistency than both SSQ and VRSQ",
+      "locator": "Abstract and Table 3"
+    }
+  ]
+}

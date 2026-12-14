@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:18:51Z",
+  "predicate": "caveat",
+  "subject": "finding/groth-2024-warping",
+  "reason": "The main result selected participants using their control-condition sickness score. That selection can inflate improvement against control. The experiment used passive camera motion and a single blur strength."
+}

@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:18:51Z",
+  "label": "How long do breaks need to be between conditions in cybersickness experiments?",
+  "note": "Compare recovery-based stopping rules with fixed intervals, especially between 15 minutes and the next day."
+}

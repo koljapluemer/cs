@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:18:51Z",
+  "label": "Short washouts were associated with lower modeled statistical power",
+  "paper": "paper/nie-2026-washout",
+  "study": "nie-2026-washout",
+  "readFrom": "full text",
+  "comparison": "Same-day 0–15 min washouts vs separate-day washouts or between-subject designs",
+  "measure": "Pre-to-post SSQ standardized change and model-based power",
+  "n": "not reported",
+  "design": "Meta-analysis of 55 experiments in 50 papers plus power simulations",
+  "exposure": "not reported",
+  "headset": "not reported",
+  "task": "not reported",
+  "result": "Analyses estimated lower power with short washouts. Timing between 15 minutes and next-day testing was sparsely covered.",
+  "evidence": [
+    {
+      "source": "paper/nie-2026-washout",
+      "quote": "short washout periods reduce statistical power compared to long washout periods or between-subjects designs",
+      "locator": "Abstract and §§IV.D, VII–VIII"
+    }
+  ]
+}

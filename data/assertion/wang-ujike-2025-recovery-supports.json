@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:20:01Z",
+  "predicate": "supports",
+  "subject": "finding/wang-ujike-2025-recovery",
+  "object": "claim/sickness-decreases-during-post-exposure-recovery",
+  "reason": "Repeated sickness ratings declined during the first 12 minutes of recovery."
+}

@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:20:01Z",
+  "predicate": "supports",
+  "subject": "finding/stauffert-2018-latency-jitter",
+  "object": "claim/latency-spikes-increase-sickness",
+  "reason": "The injected outlier delays increased total SSQ compared with the unmodified tracking pipeline."
+}

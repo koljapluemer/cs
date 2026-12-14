@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:18:51Z",
+  "predicate": "supports",
+  "subject": "finding/stanney-2020-ipd-recovery",
+  "object": "claim/ipd-mismatch-associated-with-slower-recovery",
+  "reason": "The fit association was present after adjustment for motion-sickness history in that headset sample."
+}

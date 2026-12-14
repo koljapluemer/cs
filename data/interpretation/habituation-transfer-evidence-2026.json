@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:18:51Z",
+  "label": "Transfer depends on the exposure and how sickness is measured",
+  "about": "question/vr-habituation",
+  "text": "The rollercoaster-to-climbing experiment found no clear transfer after an extra rollercoaster exposure. After three practice sessions, the later survival game produced lower final discomfort with either of two prior games, while total SSQ was lower only after puzzle-game practice. In the same game, practice with a vignette also carried over to a full-view session. A small randomized trial found transfer from screen-based pitch practice to a headset rollercoaster. The two game studies had substantial attrition in the repeated-exposure groups. The duration of these benefits remains open.",
+  "reliesOn": [
+    "finding/palmisano-constable-2022-repeat",
+    "finding/palmisano-constable-2022-transfer",
+    "finding/kelly-2026-transfer-fms",
+    "finding/kelly-2026-transfer-ssq",
+    "finding/doty-2025-full-view-transfer",
+    "finding/chen-2026-headset-transfer"
+  ],
+  "supersedes": "interpretation/habituation-evidence-2026"
+}

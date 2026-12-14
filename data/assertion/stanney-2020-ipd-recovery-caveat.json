@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:18:51Z",
+  "predicate": "caveat",
+  "subject": "finding/stanney-2020-ipd-recovery",
+  "reason": "Lens fit was observed and covariates were selected in the same small sample. The study does not isolate a causal effect of lens spacing or establish a universal fit range."
+}

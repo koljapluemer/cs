@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:18:51Z",
+  "predicate": "narrows-question",
+  "subject": "question/habituation-retention",
+  "object": "question/vr-habituation",
+  "reason": "Studies that test transfer soon after practice leave the duration of the effect uncertain."
+}

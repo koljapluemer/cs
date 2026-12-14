@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:18:51Z",
+  "predicate": "caveat",
+  "subject": "finding/chen-2026-headset-transfer",
+  "reason": "The training group started with higher mean headset SSQ. This was a small study with a no-training comparator and a single target experience."
+}

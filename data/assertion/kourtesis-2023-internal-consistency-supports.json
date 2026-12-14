@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:18:51Z",
+  "predicate": "supports",
+  "subject": "finding/kourtesis-2023-internal-consistency",
+  "object": "claim/csq-vr-higher-internal-consistency",
+  "reason": "The CSQ-VR total-score estimate was highest in this sample."
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:18:51Z",
+  "label": "Gaze-contingent image warping reduced SSQ in a baseline-sick subgroup",
+  "paper": "paper/groth-2024",
+  "study": "groth-2024",
+  "readFrom": "full text",
+  "comparison": "Peripheral image warping vs unaltered rendering and peripheral blur",
+  "measure": "Pre-to-post SSQ",
+  "n": 17,
+  "design": "Counterbalanced within-subject validation with 25 completers and at least 48 h between sessions",
+  "exposure": "Up to 13 min per session",
+  "headset": "HTC Vive Pro Eye",
+  "task": "Passive ride with predefined translation and rotation",
+  "result": "Warping yielded 31.8% lower total sickness than control in the baseline-sick subgroup (p = .0002). The blur comparison with control was nonsignificant.",
+  "evidence": [
+    {
+      "source": "paper/groth-2024",
+      "quote": "the sickness scores (-31.8% over control) across all SSQ subscales",
+      "locator": "§§6.1.3 and 6.2, Fig. 9"
+    }
+  ]
+}

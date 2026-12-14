@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:18:51Z",
+  "label": "A vignette increased homing errors",
+  "about": "question/vignette-spatial-updating",
+  "text": "The preregistered triangle task found larger homing errors with a dynamic restrictor. The peripheral teleportation estimate was inconclusive. The costs for landmark-based navigation and spatial memory remain open. The path-integration task itself did not establish a sickness reduction across conditions.",
+  "reliesOn": [
+    "finding/nie-2026-vignette-homing",
+    "finding/nie-2025-rest-frame-ssq"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:20:01Z",
+  "label": "Sickness ratings declined over 12 minutes after the star-tracking task",
+  "paper": "paper/wang-ujike-2025",
+  "study": "wang-ujike-2025-experiment-2",
+  "readFrom": "full text",
+  "comparison": "Recovery time across arm swing, joystick and automatic travel",
+  "measure": "Seven-point sickness rating every 3 min for 12 min",
+  "n": 30,
+  "design": "Within-participant experiment with automatic travel and one active control method per participant",
+  "exposure": "not reported",
+  "headset": "not reported",
+  "task": "Turn toward target stars and move forward through the virtual scene",
+  "result": "The period effect was significant (p < .001) and ratings decreased. The locomotion-method main effect was nonsignificant (p = .405).",
+  "evidence": [
+    {
+      "source": "paper/wang-ujike-2025",
+      "quote": "symptom severity decreased over time regardless of the control condition",
+      "locator": "Experiment 2, Fig. 5 and Discussion"
+    }
+  ]
+}

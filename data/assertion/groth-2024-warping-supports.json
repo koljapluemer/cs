@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:18:51Z",
+  "predicate": "supports",
+  "subject": "finding/groth-2024-warping",
+  "object": "claim/peripheral-motion-warping-reduces-sickness",
+  "reason": "The subgroup analysis showed a decrease in total sickness following warping."
+}

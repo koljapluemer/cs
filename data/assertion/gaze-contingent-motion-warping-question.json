@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:18:51Z",
+  "predicate": "narrows-question",
+  "subject": "question/gaze-contingent-motion-warping",
+  "object": "question/prevent-cybersickness",
+  "reason": "Warping reduces peripheral motion while keeping peripheral content visible."
+}

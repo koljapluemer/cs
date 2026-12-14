@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:18:51Z",
+  "predicate": "supports",
+  "subject": "finding/nie-2026-vignette-homing",
+  "object": "claim/vignette-increases-homing-errors",
+  "reason": "Participants pointed farther from the origin with a vignette in this task."
+}

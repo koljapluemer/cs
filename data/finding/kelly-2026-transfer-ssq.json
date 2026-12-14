@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:18:51Z",
+  "label": "Post-game sickness transfer was clearer after puzzle play than after climbing",
+  "paper": "paper/kelly-2026-transfer",
+  "study": "kelly-2026-transfer",
+  "readFrom": "full text",
+  "comparison": "Three prior sessions of Climb 2 or Shadow Point vs no prior sessions",
+  "measure": "Post-game Simulator Sickness Questionnaire (SSQ) total",
+  "n": 187,
+  "design": "Three-group comparison at the target session with repeated measures in two groups and covariate adjustment",
+  "exposure": "Up to 20 min per session on separate days",
+  "headset": "Meta Quest headset",
+  "task": "Play Jurassic World Aftermath on the target day",
+  "result": "The omnibus condition effect was p = .048, partial η² = .033. The report identifies lower total SSQ versus control after Shadow Point only.",
+  "evidence": [
+    {
+      "source": "paper/kelly-2026-transfer",
+      "quote": "but only in the Repeated Exposure: Shadow Point condition",
+      "locator": "§§4.4.3 and 5, Fig. 6"
+    }
+  ]
+}

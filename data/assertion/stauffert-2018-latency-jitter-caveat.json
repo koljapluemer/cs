@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:20:01Z",
+  "predicate": "caveat",
+  "subject": "finding/stauffert-2018-latency-jitter",
+  "reason": "The comparator was unmodified tracking. The design did not hold average delay constant while varying the spike pattern."
+}

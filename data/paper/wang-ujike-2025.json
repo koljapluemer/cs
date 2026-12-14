@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:20:01Z",
+  "label": "Wang and Ujike (2025) · Post-exposure recovery",
+  "title": "Exploring Factors Influencing Recovery Process of Visual Fatigue and Virtual Reality Sickness",
+  "doi": "10.54941/ahfe1006901",
+  "year": 2025,
+  "venue": "venue/ahfe-international-conference-proceedings",
+  "authors": [
+    {
+      "person": "person/tzu-yang-wang",
+      "org": "org/national-institute-of-advanced-industrial-science-and-technology"
+    },
+    {
+      "person": "person/hiroyasu-ujike",
+      "org": "org/tokyo-information-design-professional-university"
+    }
+  ],
+  "funding": "not reported",
+  "preregistered": "not reported",
+  "read": "full text",
+  "foundVia": "Targeted search for repeated post-exposure symptom measurements. Full AHFE proceedings PDF."
+}

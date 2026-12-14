@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:18:51Z",
+  "predicate": "supports",
+  "subject": "finding/van-gemert-2024-walking",
+  "object": "claim/redirected-walking-higher-ssq",
+  "reason": "The review found this pattern across technique categories, with substantial variability in how sickness was measured."
+}

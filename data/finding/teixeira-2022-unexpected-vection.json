@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:18:51Z",
+  "label": "People who felt sick more often recalled unexpected self-motion",
+  "paper": "paper/teixeira-2022",
+  "study": "teixeira-2022",
+  "readFrom": "full text",
+  "comparison": "Participants who classified themselves as sick vs those who stayed well",
+  "measure": "Retrospective unexpected vection reports and sickness classification",
+  "n": 30,
+  "design": "Exploratory observational comparison within a single gameplay exposure",
+  "exposure": "Up to 14 min",
+  "headset": "Oculus Rift CV1",
+  "task": "Standing exploration of Mission: ISS with controller thrust and grab movement",
+  "result": "Unexpected vection was reported by 15 of 17 sick participants and 4 of 13 well participants (p = .001, φ = .59).",
+  "evidence": [
+    {
+      "source": "paper/teixeira-2022",
+      "quote": "only 4 indicated that they had experienced unexpected vection",
+      "locator": "§3.2.1, Fig. 2"
+    }
+  ]
+}

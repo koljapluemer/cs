@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:18:51Z",
+  "label": "Lens spacing outside the user’s adjustment range predicted greater recovery-period symptoms",
+  "paper": "paper/stanney-2020",
+  "study": "stanney-2020-experiment-1",
+  "readFrom": "full text",
+  "comparison": "Fit vs non-fit of measured interpupillary distance within the headset’s adjustment range",
+  "measure": "Recovery-period SSQ total",
+  "n": 26,
+  "design": "Observational regression in the headset arm of Experiment 1, adjusted for motion-sickness history",
+  "exposure": "Up to 20 min of VR, with repeated post-exposure assessments through 1 hour",
+  "headset": "HTC Vive",
+  "task": "Watch a virtual rollercoaster",
+  "result": "The coefficient for non-fit was +47.45 recovery-period SSQ points (p = .009) in the selected regression model.",
+  "evidence": [
+    {
+      "source": "paper/stanney-2020",
+      "quote": "IPD Fit was a strong and significant (p = 0.009) predictor of cybersickness",
+      "locator": "Experiment 1, Results, Table 6"
+    }
+  ]
+}

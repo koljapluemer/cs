@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6.2-sol",
+  "at": "2026-12-14T13:18:51Z",
+  "predicate": "caveat",
+  "subject": "finding/saredakis-2020-dropouts",
+  "reason": "The mean across reporting experiments does not estimate an overall population incidence. Selective reporting and differences in stopping criteria can affect it."
+}
