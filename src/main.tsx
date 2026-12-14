@@ -5,12 +5,12 @@ import './style.css'
 import { tally, scope } from './graph.ts'
 import { decode, encode, type Rule } from './lens.ts'
 import { QuestionPage, TallyLine } from './QuestionPage.tsx'
-import { get, ofType } from './store.ts'
+import { get, newest, ofType } from './store.ts'
 
 // The URL holds the question and the lens: #question/virtual-nose?without=paper:paper/yip-2024
 function readUrl(): { question: string; lens: Rule[] } {
   const [question, query] = decodeURIComponent(location.hash.slice(1)).split('?')
-  return { question, lens: decode(new URLSearchParams(query).getAll('without')) }
+  return { question: newest(question), lens: decode(new URLSearchParams(query).getAll('without')) }
 }
 const urlFor = (question: string, lens: Rule[]) => `#${question}${lens.length ? `?${lens.map((r) => `without=${encode(r)}`).join('&')}` : ''}`
 

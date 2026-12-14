@@ -2,7 +2,7 @@
 //   node tools/check-quotes.ts paper/yip-2024 path/to/extracted-text.txt
 // Leaves out superseded and retracted records. Ignores whitespace, hyphenation and typographic variants, which text extraction mangles.
 import { readFileSync } from 'node:fs'
-import { loadCurrent } from './load.ts'
+import { loadCurrent, newestId } from './load.ts'
 
 const [source, textFile] = process.argv.slice(2)
 if (!source || !textFile) {
@@ -11,11 +11,12 @@ if (!source || !textFile) {
 }
 const normalize = (s: string) => s.normalize('NFKC').replace(/[−–—‐‑-]|\s/g, '').replace(/[’‘]/g, "'").replace(/[“”]/g, '"').toLowerCase()
 const text = normalize(readFileSync(textFile, 'utf8'))
+const newestSource = newestId(source)
 let checked = 0
 let missing = 0
 for (const r of loadCurrent()) {
   for (const e of ('evidence' in r && r.evidence) || []) {
-    if (e.source !== source) continue
+    if (e.source !== newestSource) continue
     checked++
     // "…" marks an omission; each part must occur, in order.
     let from = 0

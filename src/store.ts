@@ -1,8 +1,10 @@
-import { currentRecords, latestAccess, parseRecord, readLevel, type AnyRecord, type RecordOf, type RecordType } from './model.ts'
+import { currentRecords, latestAccess, newestVersion, parseRecord, readLevel, type AnyRecord, type RecordOf, type RecordType } from './model.ts'
 
 const files = import.meta.glob('../data/**/*.json', { eager: true, import: 'default' })
 const all = Object.entries(files).map(([path, json]) => parseRecord(path.replace('../data/', '').replace(/\.json$/, ''), json))
 
+/** Links may hold the ID of a record that has been superseded since. */
+export const newest = newestVersion(all)
 export const records = new Map<string, AnyRecord>(currentRecords(all).map((r) => [r.id, r]))
 
 export const ofType = <T extends RecordType>(type: T) => [...records.values()].filter((r) => r.type === type) as unknown as RecordOf<T>[]

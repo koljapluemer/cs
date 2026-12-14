@@ -163,11 +163,11 @@ export function assertionProblems(a: RecordOf<'assertion'>): string[] {
   return problems
 }
 
-/** Drop superseded and retracted records, and point references at the newest version. */
-export function currentRecords(all: AnyRecord[]): AnyRecord[] {
+/** A function from any record ID to the ID of its newest version. */
+export function newestVersion(all: AnyRecord[]): (recordId: string) => string {
   const replacedBy = new Map<string, string>()
   for (const r of all) if (r.supersedes) replacedBy.set(r.supersedes, r.id)
-  const newest = (recordId: string): string => {
+  return (recordId) => {
     const seen = new Set<string>()
     while (replacedBy.has(recordId) && !seen.has(recordId)) {
       seen.add(recordId)
@@ -175,8 +175,13 @@ export function currentRecords(all: AnyRecord[]): AnyRecord[] {
     }
     return recordId
   }
+}
+
+/** Drop superseded and retracted records, and point references at the newest version. */
+export function currentRecords(all: AnyRecord[]): AnyRecord[] {
+  const newest = newestVersion(all)
   const sources = <T extends { source: string }>(items: T[]) => items.map((e) => ({ ...e, source: newest(e.source) }))
-  const live = all.filter((r) => !replacedBy.has(r.id)).map((r): AnyRecord => {
+  const live = all.filter((r) => newest(r.id) === r.id).map((r): AnyRecord => {
     if (r.type === 'assertion') return { ...r, subject: newest(r.subject), object: r.object && newest(r.object), evidence: r.evidence && sources(r.evidence) }
     if (r.type === 'finding') return { ...r, paper: newest(r.paper), evidence: sources(r.evidence) }
     if (r.type === 'access' || r.type === 'reading') return { ...r, paper: newest(r.paper) }

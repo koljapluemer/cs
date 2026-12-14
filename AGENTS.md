@@ -20,10 +20,36 @@ predicates and red flags; add to it when nothing fits.
 - Anything that needs judgment is an `assertion`, with a reason. It can be about
   any record, including another assertion.
 - Records are never edited or deleted. To correct one, add a record with
-  `supersedes`, or an assertion with the predicate `retracts`.
+  `supersedes`, or an assertion with the predicate `retracts`. Name the new file
+  after the old one plus `-v2`, `-v3` and so on.
 - `by` is who made the record: an `agent/...` or `person/...` record. It must
   match the git author.
 - Write `"not reported"` when a paper doesn't say. Never guess.
+
+### Every record must make sense on its own
+
+Write each record for someone who sees only its text: not this site, not the
+question it hangs under, not the paper, not other records. Labels get the
+strictest test, because they are often shown alone.
+
+- Name the topic. "How long do habituation and transfer persist after practice
+  stops?" could be about medication or language learning. Write "How long does
+  habituation to cybersickness last after someone stops practicing in VR?"
+- Say "cybersickness", not "sickness", and say that it's about VR if the rest
+  doesn't make that obvious.
+- A finding's label says what was compared, where, and what came out. Not "No
+  effect on sickness during VR", but "A virtual nose had no significant effect
+  on cybersickness during 10 minutes in a virtual city, in 110 people".
+- A paper's label is `Authors (year) · topic`, and the topic follows these rules too.
+- Name studies: "Yip et al. (2024)", not "the other study", "the best study here"
+  or "the review".
+- Spell out abbreviations the first time in each record, and explain jargon such
+  as "vignette" or "homing" where it fits. Common ones like VR and fps are fine.
+  Labels may use a short form if another field spells it out.
+- An assertion's `reason` may rely on its own subject and object, but on nothing else.
+- Don't pay for clarity with precision: keep "can", "not significantly" and other limits.
+
+Before committing, read each new label with everything else covered up.
 
 ## Adding a paper
 

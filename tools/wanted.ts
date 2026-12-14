@@ -15,7 +15,8 @@ wanted.sort((a, b) => b.claims - a.claims)
 
 for (const { paper, claims } of wanted) {
   const access = latestAccess(paper.id, records)
-  const file = `inbox/${paper.id.slice('paper/'.length)}.pdf`
+  // File names use the original ID, so they survive corrections to the record.
+  const file = `inbox/${paper.id.slice('paper/'.length).replace(/-v\d+$/, '')}.pdf`
   console.log(`${paper.label}
   ${paper.doi === NOT_REPORTED ? (paper.url ?? 'no DOI') : `https://doi.org/${paper.doi}`}
   ${readLevel(paper, records)}; access: ${access?.status ?? 'not checked'}; claims that depend on it: ${claims}

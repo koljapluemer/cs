@@ -1,6 +1,6 @@
 // A lens is a list of rules that set evidence aside. It lives in the URL, so a view can be shared.
 import { authorsOf, flags, FREE, NOT_REPORTED, type RecordOf } from './model.ts'
-import { about, accessOf, get, labelOf, ofType } from './store.ts'
+import { about, accessOf, get, labelOf, newest, ofType } from './store.ts'
 
 export type Field = 'paper' | 'person' | 'org' | 'venue' | 'publisher' | 'flag' | 'read' | 'access' | 'by' | 'smaller-than' | 'older-than'
 export type Rule = { field: Field; value: string }
@@ -79,6 +79,6 @@ export const encode = (r: Rule) => `${r.field}:${r.value}`
 export function decode(entries: string[]): Rule[] {
   return entries.flatMap((entry) => {
     const [field, value] = entry.split(':')
-    return FIELDS.includes(field as Field) && value ? [{ field: field as Field, value }] : []
+    return FIELDS.includes(field as Field) && value ? [{ field: field as Field, value: newest(value) }] : []
   })
 }
