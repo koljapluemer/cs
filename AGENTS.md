@@ -56,11 +56,14 @@ topic can be drawn. Leave the sketch out when nothing recognisable comes to mind
   where they're obvious. The full question still shows when it's selected.
 - Draw the topic, never the answer. No happy or sick faces, ticks or crosses: the
   sketch has no source, so it must not claim anything.
-- A sketch is freehand lines on a 100 by 100 square, deliberately loose: wobbly,
-  overshooting, not quite closed. No fills, polygons or text. All lines have the
-  same thickness, set by the site, so don't fake a thicker one by drawing over it.
-- Any colour works, if it's readable on both white and near-black. Leave `color`
-  out for the text colour.
+- Make it an icon drawn by a steady hand: one idea, recognisable at a glance, as few
+  lines as possible. Ten is the limit, and most topics need four to eight.
+- Keep it slightly imperfect: rounded corners, lines a little off straight. Neither
+  scribbled nor technical. No hatching, scenery or decoration.
+- Lines only, on a 100 by 100 square: no fills, polygons or text. The site sets one
+  colour and one thickness for all sketches, so leave about 8 between lines, or they
+  merge when small. Don't draw over a line to make it thicker.
+- Reuse what other cards use for the same thing, such as the headset or the arrows.
 - `alt` says what is drawn, not what it means.
 - Look at it on the map, in light and dark, before committing. It's small there.
 

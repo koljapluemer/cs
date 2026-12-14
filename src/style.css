@@ -47,7 +47,6 @@
 /*
  * One channel, one meaning:
  * - Colour: evidence only. Links, controls and record types stay neutral.
- *   In sketches, colour is free and means nothing.
  * - Icon: what a record or stance is (icons.tsx). Colour never says it alone.
  * - Dashed: tentative, so inconclusive findings, possible explanations and disputed links.
  * - Opacity: left out or filtered out by the reader.
@@ -153,8 +152,8 @@ dt { color: var(--quiet); }
 blockquote { margin: 0.8rem 0; padding-left: 0.8rem; border-left: 3px solid var(--line); }
 blockquote footer { color: var(--quiet); font-size: 0.85rem; margin-top: 0.2rem; }
 
-.sketch { flex: none; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-aside > .sketch { display: block; width: 11rem; margin: 0 auto 0.8rem; }
+.sketch { flex: none; fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+aside > .sketch { display: block; width: 7rem; margin: 0 0 0.8rem -0.4rem; }
 
 .tally { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.8rem; font-size: 0.9rem; color: var(--quiet); }
 
@@ -198,7 +197,7 @@ aside > .sketch { display: block; width: 11rem; margin: 0 auto 0.8rem; }
 .record.possible-explanation { border-style: dashed; border-color: var(--quiet); }
 .record.map-card { display: flex; align-items: center; gap: 0.8rem; text-decoration: none; }
 .map-card > div:not(.react-flow__handle) { min-width: 0; }
-.map-card .sketch { width: 125px; height: 125px; margin: -0.2rem 0 -0.2rem -0.3rem; }
+.map-card .sketch { width: 110px; height: 110px; }
 .map-card strong.short { font-size: 25px; line-height: 1.15; }
 .record.map-card.small { width: 300px; font-size: 16px; }
 .record.map-card.medium { width: 320px; font-size: 19px; }

@@ -20,16 +20,13 @@ const evidence = z.strictObject({
   locator: z.string().min(1),
 })
 
-// One freehand line on a 100 by 100 square. Absolute M, L, C, Q, S and T only: without Z or A there are no
-// closed shapes or perfect arcs, and thickness isn't the sketch's to choose.
-const stroke = z.strictObject({
-  d: z
-    .string()
-    .max(3000)
-    .regex(/^M[\d.\s,MLCQST]+$/, 'use only absolute M, L, C, Q, S and T commands')
-    .refine((d) => (d.match(/[\d.]+/g) ?? []).every((n) => Number(n) <= 100), 'stay within 0 to 100'),
-  color: z.string().regex(/^#[0-9a-f]{6}$/).optional(), // The text colour if left out
-})
+// One line of a sketch, as an SVG path on a 100 by 100 square. Colour and thickness aren't the sketch's to choose.
+// Absolute commands only, so that the bounds can be checked; no A, because perfect arcs look technical.
+const line = z
+  .string()
+  .max(2000)
+  .regex(/^M[\d.\s,MLCQST]+$/, 'use only absolute M, L, C, Q, S and T commands')
+  .refine((d) => (d.match(/[\d.]+/g) ?? []).every((n) => Number(n) <= 100), 'stay within 0 to 100')
 
 const base = {
   schema: z.literal(1),
@@ -48,7 +45,7 @@ export const recordTypes = {
     ...base,
     about: id,
     short: z.string().min(1).max(30),
-    sketch: z.strictObject({ alt: z.string().min(1), strokes: z.array(stroke).min(1).max(40) }).optional(),
+    sketch: z.strictObject({ alt: z.string().min(1), lines: z.array(line).min(1).max(10) }).optional(),
   }),
   paper: z.strictObject({
     ...entity,
