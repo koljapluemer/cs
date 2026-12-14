@@ -22,10 +22,10 @@ export function LeaveOut({ findings, lens, toggle, clear }: Props) {
 
   return (
     <>
-      <button className="btn btn-sm leave-out-button" popoverTarget="leave-out">
+      <button className="btn btn-sm" popoverTarget="leave-out" style={{ anchorName: '--leave-out' }}>
         <Icon of="left-out" /> Leave out <ChevronDown className="icon" aria-hidden />
       </button>
-      <div id="leave-out" popover="auto" className="leave-out-panel" onToggle={(e) => e.newState === 'closed' && setQuery('')}>
+      <div id="leave-out" popover="auto" className="menu-panel" style={{ positionAnchor: '--leave-out' }} onToggle={(e) => e.newState === 'closed' && setQuery('')}>
         <label className="input input-sm w-full">
           <Search className="icon" aria-hidden />
           <input type="search" placeholder="Search papers, authors, red flags…" aria-label="Search what to leave out" value={query} onChange={(e) => setQuery(e.target.value)} />

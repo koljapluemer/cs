@@ -21,8 +21,9 @@ function nudge(range: [number, number], keep: [number, number], size: number) {
 /**
  * Measure the cards and lay them out. `graph`, `layout` and `open` must keep their identity between renders.
  * When a single card in `open` unfolds or folds, it stays where it is and the others glide. Any other change fits the view.
+ * Cards that are `aside` may end up outside it.
  */
-export function useLayout<N extends Node>(graph: { nodes: N[]; edges: Edge[] }, layout: Layout<N>, open: ReadonlySet<string> = NOTHING) {
+export function useLayout<N extends Node>(graph: { nodes: N[]; edges: Edge[] }, layout: Layout<N>, open: ReadonlySet<string> = NOTHING, aside?: (n: N) => boolean) {
   const [positions, setPositions] = useState<Positions>(new Map())
   const [sizes, setSizes] = useState(new Map<string, { width: number; height: number }>())
   const { fitView, getViewport, setViewport } = useReactFlow<N>()
@@ -57,7 +58,7 @@ export function useLayout<N extends Node>(graph: { nodes: N[]; edges: Edge[] }, 
     const held = shape === before.shape ? graph.nodes[0]?.id : toggled.length === 1 ? toggled[0].replace('about:', '') : undefined
     if (!held || !known(held)) {
       draw(next)
-      requestAnimationFrame(() => fitView({ padding: '5%', maxZoom: 1.25 }))
+      requestAnimationFrame(() => fitView({ padding: { x: '50px', y: '5%' }, maxZoom: 1.25, nodes: graph.nodes.filter((n) => !aside?.(n)).map(({ id }) => ({ id })) }))
       return
     }
 

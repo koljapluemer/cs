@@ -8,27 +8,63 @@ import { about, assertions, get, records } from './store.ts'
 export type Layers = { conflicts: boolean; flags: boolean; sources: boolean }
 export type Study = { study: string; stance: string; counted: boolean; readInFull: boolean; flags: number; papers: string[] }
 export type ClaimData = { studies: Study[]; findings: number; conflicts: number; open: boolean }
-export type NodeData = { record: AnyRecord; column: number; off: boolean; highlighted?: boolean; flagCount: number; caveatCount: number; commentsOpen: boolean; claim?: ClaimData }
+export type Relation = 'Broader' | 'More specific' | 'Related'
+/** Only on questions. `relation` is to the question that brought it in; the page's own question has none. */
+export type QuestionData = { open: boolean; claims: number; more: number; relation?: Relation }
+export type NodeData = { record: AnyRecord; column: number; off: boolean; question?: QuestionData; flagCount: number; caveatCount: number; commentsOpen: boolean; claim?: ClaimData }
 export type GraphNode = Node<NodeData>
 
 /** How `open` refers to a record's red flags and caveats, since a claim can also have findings to show. */
 export const commentsOf = (id: string) => `about:${id}`
 
-const STANCES = ['supports', 'opposes', 'inconclusive-on']
+export const STANCES = ['supports', 'opposes', 'inconclusive-on']
 const COMMENTS = ['possible-explanation', 'caveat', 'disputes']
 
 // Columns from left to right. Papers, conflicts and everything about them share the last part, where their links set the order.
 const COLUMN = { question: 0, claim: 1, finding: 2, rest: 3 }
 
-export function scope(questionId: string) {
-  const claims = assertions.filter((a) => a.predicate === 'addresses' && a.object === questionId).flatMap((a) => get('claim', a.subject) ?? [])
+export function scope(questions: string | string[]) {
   const findingsFor = (claimId: string) => assertions.filter((a) => STANCES.includes(a.predicate) && a.object === claimId).length
-  claims.sort((a, b) => findingsFor(b.id) - findingsFor(a.id))
+  const claimsOf = (id: string) =>
+    assertions.filter((a) => a.predicate === 'addresses' && a.object === id).flatMap((a) => get('claim', a.subject) ?? []).sort((a, b) => findingsFor(b.id) - findingsFor(a.id))
+  const claims = [...new Set([questions].flat().flatMap(claimsOf))]
   // In the order of the claims, so that the findings line up with them.
   const stances = claims.flatMap((c) => assertions.filter((a) => STANCES.includes(a.predicate) && get('finding', a.subject) && a.object === c.id))
   const findings = [...new Set(stances.map((a) => a.subject))].flatMap((id) => get('finding', id) ?? [])
   const papers = [...new Set(findings.map((f) => f.paper))].flatMap((id) => get('paper', id) ?? [])
   return { claims, stances, findings, papers }
+}
+
+/** The questions linked to this one, and how they relate to it. */
+export function connections(questionId: string) {
+  return assertions.flatMap((a) => {
+    if (a.predicate !== 'narrows-question' && a.predicate !== 'related-question') return []
+    const outgoing = a.subject === questionId
+    const question = get('question', outgoing ? a.object : a.object === questionId ? a.subject : undefined)
+    const relation: Relation = a.predicate === 'related-question' ? 'Related' : outgoing ? 'Broader' : 'More specific'
+    return question ? [{ id: a.id, question, relation, reason: a.reason }] : []
+  })
+}
+
+/** The questions on a page from top to bottom: its own, plus those connected to it or to any question that is unfolded. */
+export function questionsOn(page: string, open: ReadonlySet<string>) {
+  const order = [page]
+  const relations = new Map<string, Relation | undefined>([[page, undefined]])
+  const unfolded: string[] = []
+  const links = new Map<string, { from: string; to: string; relation: Relation }>()
+  const queue = [page]
+  for (const id of queue) {
+    if (id !== page && !open.has(id)) continue
+    unfolded.push(id)
+    const connected = connections(id)
+    for (const c of connected) links.set(c.id, { from: id, to: c.question.id, relation: c.relation })
+    const fresh = connected.filter((c) => !relations.has(c.question.id))
+    for (const c of fresh) relations.set(c.question.id, c.relation)
+    queue.push(...fresh.map((c) => c.question.id))
+    const ids = (...wanted: Relation[]) => wanted.flatMap((r) => [...new Set(fresh.filter((c) => relations.get(c.question.id) === r).map((c) => c.question.id))])
+    order.splice(order.indexOf(id), 1, ...ids('Broader'), id, ...ids('More specific', 'Related'))
+  }
+  return { order, relations, unfolded: order.filter((id) => unfolded.includes(id)), links }
 }
 
 /** All more specific questions, however far down. */
@@ -75,15 +111,16 @@ export function studiesOn(claimId: string, lens: Rule[]): Study[] {
     .sort((a, b) => order.indexOf(a.stance) - order.indexOf(b.stance))
 }
 
-/** The claims of a question that have to be open for these findings or papers to show. */
-export function claimsShowing(questionId: string, ids: string[]): string[] {
-  const { stances } = scope(questionId)
+/** The claims of these questions that have to be open for these findings or papers to show. */
+export function claimsShowing(questions: string | string[], ids: string[]): string[] {
+  const { stances } = scope(questions)
   return [...new Set(stances.filter((a) => ids.includes(a.subject) || ids.includes(get('finding', a.subject)!.paper)).map((a) => a.object!))]
 }
 
-/** `open` holds what is unfolded: claims show their findings, other records their red flags and caveats. */
-export function build(questionId: string, lens: Rule[], layers: Layers, open: Set<string>): { nodes: GraphNode[]; edges: Edge[] } {
-  const all = scope(questionId)
+/** `open` holds what is unfolded: questions show their claims and connected questions, claims their findings. See also `commentsOf`. */
+export function build(page: string, lens: Rule[], layers: Layers, open: ReadonlySet<string>): { nodes: GraphNode[]; edges: Edge[] } {
+  const questions = questionsOn(page, open)
+  const all = scope(questions.unfolded)
   const { claims } = all
   const stances = all.stances.filter((a) => open.has(a.object!))
   const findings = all.findings.filter((f) => stances.some((a) => a.subject === f.id))
@@ -94,6 +131,12 @@ export function build(questionId: string, lens: Rule[], layers: Layers, open: Se
     const own = new Set(all.stances.filter((a) => a.object === id).map((a) => a.subject))
     return { studies: studiesOn(id, lens), findings: own.size, conflicts: conflicts.filter((a) => own.has(a.subject) || own.has(a.object!)).length, open: open.has(id) }
   }
+  const questionData = (id: string): QuestionData => ({
+    open: questions.unfolded.includes(id),
+    claims: scope(id).claims.length,
+    more: connections(id).filter((c) => !questions.relations.has(c.question.id)).length,
+    relation: questions.relations.get(id),
+  })
   const nodes = new Map<string, GraphNode>()
   const edges: Edge[] = []
   const isOff = (id: string) => nodes.get(id)?.data.off ?? false
@@ -105,19 +148,19 @@ export function build(questionId: string, lens: Rule[], layers: Layers, open: Se
     // A claim is left out once none of its studies count any more.
     const emptied = !!claim?.studies.length && claim.studies.every((s) => !s.counted)
     const caveatCount = about(record.id, 'caveat').length
-    const data: NodeData = { record, column, off: off || emptied, flagCount, caveatCount, commentsOpen: open.has(commentsOf(record.id)), claim }
+    const question = record.type === 'question' ? questionData(record.id) : undefined
+    const data: NodeData = { record, column, off: off || emptied, flagCount, caveatCount, commentsOpen: open.has(commentsOf(record.id)), claim, question }
     nodes.set(record.id, { id: record.id, type: record.type, position: { x: 0, y: 0 }, data })
   }
-  const edge = (id: string, source: string, target: string, kind: string, off = false, selectable = false) =>
-    edges.push({ id, source, target, type: STANCES.includes(kind) ? 'stance' : undefined, data: { kind, off }, className: off ? `${kind} off` : kind, selectable, focusable: selectable })
+  const edge = (id: string, source: string, target: string, kind: string, off = false) =>
+    edges.push({ id, source, target, type: STANCES.includes(kind) ? 'stance' : undefined, data: { kind, off }, className: off ? `${kind} off` : kind })
 
-  node(records.get(questionId), COLUMN.question)
-  for (const c of claims) {
-    node(c, COLUMN.claim)
-    edge(`addresses:${c.id}`, questionId, c.id, 'plain')
-  }
+  for (const id of questions.order) node(records.get(id), COLUMN.question)
+  for (const [id, { from, to, relation }] of questions.links) edges.push({ id, source: from, target: to, type: 'question', data: { side: 'left' }, className: relation === 'Related' ? 'related' : '' })
+  for (const c of claims) node(c, COLUMN.claim)
+  for (const id of questions.unfolded) for (const c of scope(id).claims) edge(`addresses:${id}:${c.id}`, id, c.id, 'plain')
   for (const f of findings) node(f, COLUMN.finding, rulesAgainst(lens, f).length > 0)
-  for (const a of stances) edge(a.id, a.object!, a.subject, a.predicate, isOff(a.subject) || rulesAgainst(lens, a).length > 0, true)
+  for (const a of stances) edge(a.id, a.object!, a.subject, a.predicate, isOff(a.subject) || rulesAgainst(lens, a).length > 0)
   for (const p of papers) node(p, COLUMN.rest, findings.filter((f) => f.paper === p.id).every((f) => isOff(f.id)))
   for (const f of findings) edge(`paper:${f.id}`, f.id, f.paper, 'plain', isOff(f.id))
 
@@ -160,6 +203,8 @@ export async function layout(nodes: GraphNode[], edges: Edge[]): Promise<Map<str
       'elk.algorithm': 'layered',
       'elk.direction': 'RIGHT',
       'elk.partitioning.activate': 'true',
+      // Folded questions have no lines to any claim, but belong in the same columns.
+      'elk.separateConnectedComponents': 'false',
       'elk.layered.spacing.nodeNodeBetweenLayers': '95',
       'elk.spacing.nodeNode': '22',
       'elk.layered.nodePlacement.strategy': 'NETWORK_SIMPLEX',
@@ -173,7 +218,13 @@ export async function layout(nodes: GraphNode[], edges: Edge[]): Promise<Map<str
       height: n.measured?.height ?? 80,
       layoutOptions: { 'elk.partitioning.partition': String(n.data.column) },
     })),
-    edges: edges.map((e) => ({ id: e.id, sources: [e.source], targets: [e.target] })),
+    // Lines between questions would push the claims into another column.
+    edges: edges.filter((e) => e.type !== 'question').map((e) => ({ id: e.id, sources: [e.source], targets: [e.target] })),
   })
-  return new Map((result.children ?? []).map((c) => [c.id, { x: c.x ?? 0, y: c.y ?? 0 }]))
+  const positions = new Map((result.children ?? []).map((c) => [c.id, { x: c.x ?? 0, y: c.y ?? 0 }]))
+  // Folded questions are indented, so that the unfolded ones stand out.
+  const questions = nodes.filter((n) => n.data.question)
+  const left = Math.min(...questions.map((n) => positions.get(n.id)!.x))
+  for (const n of questions) positions.get(n.id)!.x = left + (n.data.question!.open ? 0 : 30)
+  return positions
 }

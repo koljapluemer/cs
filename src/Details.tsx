@@ -1,12 +1,14 @@
-import { ExternalLink, Eye } from 'lucide-react'
+import { ExternalLink, Eye, Maximize2 } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Footprint } from './Footprint.tsx'
 import { describe, encode, rulesAgainst, type Rule } from './lens.ts'
 import { Icon, Kind } from './icons.tsx'
 import { authorsOf, NOT_REPORTED, predicates, typeOf, type RecordOf } from './model.ts'
-import { about, accessOf, assertions, get, labelOf, ofType, readOf, records } from './store.ts'
+import { QuestionDetails } from './QuestionDetails.tsx'
+import { about, accessOf, assertions, get, labelOf, ofType, paperUrl, readOf, records } from './store.ts'
 
-type Props = { id: string; select: (id?: string) => void; lens: Rule[]; toggle: (rule: Rule) => void; children?: ReactNode }
+/** Without `toggle`, there are no buttons to leave anything out. */
+type Props = { id: string; select: (id: string) => void; lens: Rule[]; toggle?: (rule: Rule) => void; page?: string }
 
 function Fields({ rows }: { rows: [string, ReactNode][] }) {
   return <dl>{rows.map(([name, value]) => <div key={name}><dt>{name}</dt><dd className={value === NOT_REPORTED ? 'quiet' : ''}>{value}</dd></div>)}</dl>
@@ -21,22 +23,21 @@ function Evidence({ items }: { items: RecordOf<'finding'>['evidence'] }) {
   ))
 }
 
-function Toggle({ rule, lens, toggle }: { rule: Rule; lens: Rule[]; toggle: Props['toggle'] }) {
+function Toggle({ rule, lens, toggle }: { rule: Rule; lens: Rule[]; toggle: (rule: Rule) => void }) {
   const on = lens.some((r) => encode(r) === encode(rule))
   return <button className="btn btn-sm" onClick={() => toggle(rule)}>{on ? <Eye className="icon" aria-hidden /> : <Icon of="left-out" />}<span>{on ? 'Count again' : 'Leave out'}: {describe(rule)}</span></button>
 }
 
-export function Details({ id, select, lens, toggle, children }: Props) {
+export function Details({ id, select, lens, toggle, page }: Props) {
   const r = records.get(id)
   if (!r) return null
   const link = (target: string) => <button className="text-link" onClick={() => select(target)}>{labelOf(target)}</button>
-  const toggles = (...rules: Rule[]) => <div className="buttons">{rules.map((rule) => <Toggle key={encode(rule)} rule={rule} lens={lens} toggle={toggle} />)}</div>
+  const toggles = (...rules: Rule[]) => toggle && <div className="buttons">{rules.map((rule) => <Toggle key={encode(rule)} rule={rule} lens={lens} toggle={toggle} />)}</div>
   const against = r.type === 'finding' ? rulesAgainst(lens, r) : []
   const comments = about(id, 'red-flag', 'caveat', 'disputes', 'endorses', 'possible-explanation')
   const access = r.type === 'paper' ? accessOf(id) : undefined
   const publisher = r.type === 'paper' ? get('venue', r.venue)?.publisher : undefined
   const readings = r.type === 'paper' ? ofType('reading').filter((x) => x.paper === id) : []
-  const citedPapers = r.type === 'interpretation' ? r.reliesOn.flatMap((id) => get('paper', id) ?? []) : []
 
   return (
     <article>
@@ -73,7 +74,7 @@ export function Details({ id, select, lens, toggle, children }: Props) {
         <>
           <p>{r.title}</p>
           <div className="buttons">
-            {(r.doi !== NOT_REPORTED || r.url) && <a href={r.doi === NOT_REPORTED ? r.url : `https://doi.org/${r.doi}`} target="_blank" rel="noreferrer" className="btn btn-sm btn-primary"><ExternalLink className="icon" aria-hidden /> Open the paper</a>}
+            {paperUrl(r) && <a href={paperUrl(r)} target="_blank" rel="noreferrer" className="btn btn-sm btn-primary"><ExternalLink className="icon" aria-hidden /> Open the paper</a>}
             {access?.status === 'free copy' && <a href={access.url} target="_blank" rel="noreferrer" className="btn btn-sm"><ExternalLink className="icon" aria-hidden /> Open a free copy</a>}
           </div>
           <Fields rows={[
@@ -95,9 +96,11 @@ export function Details({ id, select, lens, toggle, children }: Props) {
       {r.type === 'person' && toggles({ field: 'person', value: id })}
       {r.type === 'org' && toggles({ field: 'org', value: id }, { field: 'publisher', value: id })}
       {r.type === 'venue' && toggles({ field: 'venue', value: id })}
-      {r.type === 'interpretation' && r.text.split('\n\n').map((p) => <p key={p}>{p}</p>)}
-      {citedPapers.length > 0 && (
-        <ul>{citedPapers.map((p) => <li key={p.id}>{link(p.id)}</li>)}</ul>
+      {r.type === 'question' && (
+        <>
+          {id !== page && <a href={`#${id}`} className="btn btn-sm btn-primary"><Maximize2 className="icon" aria-hidden /> Open on its own</a>}
+          <QuestionDetails question={r} lens={lens} select={select} />
+        </>
       )}
       {r.type === 'claim' && (
         <>
@@ -105,7 +108,6 @@ export function Details({ id, select, lens, toggle, children }: Props) {
           <ul className="rows">{assertions.filter((a) => a.object === id && a.predicate !== 'addresses').map((a) => <li key={a.id}><Icon of={a.predicate} /><div><b className="stance">{predicates[a.predicate].label}</b>{link(a.subject)}<p>{a.reason}</p><span className="quiet">{labelOf(get('finding', a.subject)!.paper)}</span></div></li>)}</ul>
         </>
       )}
-      {children}
 
       {comments.length > 0 && (
         <>

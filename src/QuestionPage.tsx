@@ -1,37 +1,44 @@
 import { Background, BaseEdge, Controls, EdgeLabelRenderer, getBezierPath, Handle, Position, ReactFlow, ReactFlowProvider, type Edge, type EdgeProps, type NodeProps } from '@xyflow/react'
-import { ArrowLeft, ExternalLink, Eye, EyeOff, Highlighter, Info } from 'lucide-react'
-import { createContext, useContext, useMemo, useState } from 'react'
+import { ArrowLeft, ExternalLink, Eye, EyeOff, Info, Maximize2, RotateCcw } from 'lucide-react'
+import { createContext, useContext, useMemo, useRef } from 'react'
+import { BendingEdge } from './BendingEdge.tsx'
 import { ActionRow, Pills, TOUCH, ZoomForStyles, type Action, type Pill } from './CardActions.tsx'
-import { build, claimsShowing, commentsOf, layout, scope, type GraphNode, type Layers } from './graph.ts'
+import { build, claimsShowing, commentsOf, layout, questionsOn, scope, STANCES, studiesUnder, type GraphNode, type Layers } from './graph.ts'
 import { LeaveOut } from './LeaveOut.tsx'
 import { Footprint } from './Footprint.tsx'
-import { encode, type Field, type Rule } from './lens.ts'
+import { decode, encode, type Field, type Rule } from './lens.ts'
 import { Icon, Kind } from './icons.tsx'
-import { NOT_REPORTED, type RecordOf } from './model.ts'
+import { NOT_REPORTED, predicates, type RecordOf } from './model.ts'
 import { Details } from './Details.tsx'
-import { ConnectedQuestions } from './ConnectedQuestions.tsx'
-import { cardOf, Sketch } from './Sketch.tsx'
-import { labelOf, ofType, paperUrl, plural, readOf } from './store.ts'
+import { DetailsPopup } from './DetailsPopup.tsx'
+import { countStudies } from './QuestionDetails.tsx'
+import { labelOf, newest, paperUrl, plural, readOf, records } from './store.ts'
 import { Legend, StudyDots } from './StudyDots.tsx'
+import { go, hashFor, type Url } from './url.ts'
 import { useLayout } from './useLayout.ts'
 
-type Actions = { fold: (id: string) => void; select: (id?: string) => void; lens: Rule[]; toggle: (rule: Rule) => void; allFlags: boolean }
+type Actions = { fold: (id: string) => void; select: (id?: string) => void; selected?: string; lens: Rule[]; toggle: (rule: Rule) => void; allFlags: boolean }
 const CardContext = createContext<Actions>({ fold: () => {}, select: () => {}, lens: [], toggle: () => {}, allFlags: false })
 
 const FIELD_OF: Partial<Record<string, Field>> = { paper: 'paper', org: 'org', venue: 'venue' }
 
 function Card({ data, selected }: NodeProps<GraphNode>) {
-  const { record: r, off, highlighted, flagCount, caveatCount, commentsOpen, claim } = data
+  const { record: r, off, flagCount, caveatCount, commentsOpen, claim, question } = data
   const { fold, select, lens, toggle, allFlags } = useContext(CardContext)
   const kind = r.type === 'assertion' ? r.predicate : r.type
   const actions: Action[] = [{ label: 'Details', icon: Info, pressed: selected, onClick: () => select(selected ? undefined : r.id) }]
   if (r.type === 'paper' && paperUrl(r)) actions.push({ label: 'Open the paper in a new tab', icon: ExternalLink, href: paperUrl(r)!, external: true })
+  if (question?.relation) actions.push({ label: 'Open on its own', icon: Maximize2, href: `#${r.id}` })
   const field = FIELD_OF[r.type]
   if (field) {
     const leftOut = lens.some((rule) => rule.field === field && rule.value === r.id)
     actions.push({ label: leftOut ? 'Count again' : 'Leave out', icon: leftOut ? Eye : EyeOff, onClick: () => toggle({ field, value: r.id }) })
   }
   const pills: Pill[] = []
+  if (question?.relation && (question.open || question.claims + question.more > 0)) {
+    const label = [question.claims && plural(question.claims, 'claim'), (question.open || question.more) && 'connected questions'].filter(Boolean).join(' and ')
+    pills.push({ key: 'question', open: question.open, count: question.claims, label, toggle: () => fold(r.id) })
+  }
   if (claim && claim.findings > 0) {
     const label = `${plural(claim.findings, 'finding')} from ${plural(claim.studies.length, 'study', 'studies')}`
     pills.push({ key: 'findings', open: claim.open, count: claim.findings, label, toggle: () => fold(r.id) })
@@ -39,13 +46,14 @@ function Card({ data, selected }: NodeProps<GraphNode>) {
   const remarks = [flagCount && plural(flagCount, 'red flag'), caveatCount && plural(caveatCount, 'caveat')].filter(Boolean).join(' and ')
   if (remarks && r.type !== 'assertion' && !allFlags) pills.push({ key: 'comments', icon: flagCount ? 'red-flag' : 'caveat', open: commentsOpen, count: flagCount + caveatCount, label: remarks, toggle: () => fold(commentsOf(r.id)) })
   return (
-    <div className={`record ${kind} ${off ? 'off' : ''} ${highlighted ? 'highlighted' : ''} ${selected ? 'selected' : ''}`}>
+    <div className={`record ${kind} ${off ? 'off' : ''} ${question && !question.open ? 'folded' : ''} ${selected ? 'selected' : ''}`}>
       <Handle type="target" position={Position.Left} isConnectable={false} />
       {r.type === 'paper' && <Footprint paper={r.id} />}
-      <Kind record={r} />
+      {question?.relation ? <span className="kind"><Icon of={question.relation} /><span>{question.relation} question</span></span> : <Kind record={r} />}
       {r.type === 'assertion' ? <span className="line-clamp-4">{r.reason}</span> : <strong>{labelOf(r.id)}</strong>}
       {r.type === 'finding' && <span className="quiet">{r.measure} · n {r.n === NOT_REPORTED ? 'not reported' : `= ${r.n}`}</span>}
       {r.type === 'paper' && readOf(r) !== 'full text' && <span className="quiet">{readOf(r)}</span>}
+      {question?.relation && <span className="quiet">{countStudies(studiesUnder(r.id))}</span>}
       {claim && <StudyDots studies={claim.studies} />}
       {claim && claim.conflicts > 0 && <span className="remark"><Icon of="contradicts" /> {claim.conflicts} conflict{claim.conflicts > 1 ? 's' : ''} between findings</span>}
       {flagCount > 0 && <span className="remark"><Icon of="red-flag" /> {plural(flagCount, 'red flag')}</span>}
@@ -59,41 +67,38 @@ function Card({ data, selected }: NodeProps<GraphNode>) {
 }
 
 /** The stance icon sits at the finding's end, where edges of the same claim have fanned out. */
-function StanceEdge({ data, selected, ...e }: EdgeProps<Edge<{ kind: string; off: boolean }>>) {
+function StanceEdge({ id, data, ...e }: EdgeProps<Edge<{ kind: string; off: boolean }>>) {
+  const { select, selected } = useContext(CardContext)
   const [path] = getBezierPath(e)
   return (
     <>
-      <BaseEdge path={path} interactionWidth={e.interactionWidth} />
+      <BaseEdge path={path} interactionWidth={0} />
       <EdgeLabelRenderer>
-        <span className={`stance-badge ${data?.off ? 'off' : ''} ${selected ? 'selected' : ''}`} style={{ transform: `translate(-50%, -50%) translate(${e.targetX - 16}px, ${e.targetY}px)` }}>
-          <Icon of={data?.kind ?? ''} />
-        </span>
+        <button
+          className={`stance-badge nodrag nopan ${data?.off ? 'off' : ''} ${selected === id ? 'selected' : ''}`}
+          style={{ transform: `translate(-50%, -50%) translate(${e.targetX - 16}px, ${e.targetY}px)` }}
+          title={`Why it ${predicates[data!.kind].label} the claim`}
+          aria-label={`Why it ${predicates[data!.kind].label} the claim`}
+          onClick={() => select(selected === id ? undefined : id)}
+        >
+          <Icon of={data!.kind} />
+        </button>
       </EdgeLabelRenderer>
     </>
   )
 }
 
-const edgeTypes = { stance: StanceEdge }
+const edgeTypes = { stance: StanceEdge, question: BendingEdge }
 const nodeTypes = Object.fromEntries(['question', 'claim', 'finding', 'paper', 'org', 'venue', 'assertion'].map((t) => [t, Card]))
 
-function Graph({ question, lens, layers, open, selected, highlighted, select }: {
-  question: string
-  lens: Rule[]
-  layers: Layers
-  open: Set<string>
-  selected?: string
-  highlighted: string[]
-  select: (id?: string) => void
-}) {
-  const graph = useMemo(() => build(question, lens, layers, open), [question, lens, layers, open])
-  const { place, placed, onNodesChange } = useLayout(graph, layout, open)
+// A broad question has so many connected ones that fitting them all would make everything unreadable.
+const isFolded = (n: GraphNode) => !!n.data.question && !n.data.question.open
 
-  const nodes = graph.nodes.map((n) => ({
-    ...place(n),
-    data: { ...n.data, highlighted: highlighted.includes(n.id) },
-    selected: n.id === selected,
-  }))
-  const edges = graph.edges.filter(placed).map((e) => ({ ...e, selected: e.id === selected }))
+function Graph({ question, lens, layers, open, selected }: { question: string; lens: Rule[]; layers: Layers; open: ReadonlySet<string>; selected?: string }) {
+  const graph = useMemo(() => build(question, lens, layers, open), [question, lens, layers, open])
+  const { place, placed, onNodesChange } = useLayout(graph, layout, open, isFolded)
+  const nodes = graph.nodes.map((n) => ({ ...place(n), selected: n.id === selected }))
+  const edges = graph.edges.filter(placed)
 
   return (
     <ReactFlow
@@ -102,7 +107,6 @@ function Graph({ question, lens, layers, open, selected, highlighted, select }: 
       nodeTypes={nodeTypes}
       edgeTypes={edgeTypes}
       onNodesChange={onNodesChange}
-      onEdgeClick={(_, e) => e.selectable && select(e.id)}
       nodesDraggable={false}
       nodesConnectable={false}
       nodesFocusable={TOUCH}
@@ -122,40 +126,78 @@ const LAYERS: { key: keyof Layers; label: string; icon: string }[] = [
   { key: 'sources', label: 'Institutions and venues', icon: 'org' },
 ]
 
-export function QuestionPage({ question, lens, setLens }: { question: RecordOf<'question'>; lens: Rule[]; setLens: (lens: Rule[]) => void }) {
-  const [layers, setLayers] = useState<Layers>({ conflicts: true, flags: false, sources: false })
-  const [selected, setSelected] = useState<string>()
-  const [reading, setReading] = useState<string>()
-  const readings = ofType('interpretation').filter((i) => i.about === question.id)
-  const { claims, findings } = useMemo(() => scope(question.id), [question.id])
-  const openable = useMemo(() => claimsShowing(question.id, findings.map((f) => f.id)), [question.id, findings])
+const NONE = 'none'
+type State = { open: string[]; layers: Layers; about?: string; lens: Rule[] }
+
+export function QuestionPage({ question, url: { params, trail } }: { question: RecordOf<'question'>; url: Url }) {
   // Claims start closed, so the page opens as an overview. A single claim has nothing to be an overview of.
-  const [open, setOpen] = useState(new Set(claims.length === 1 ? openable : []))
+  const opening = useMemo(() => {
+    const { claims } = scope(question.id)
+    return claims.length === 1 ? claimsShowing(question.id, scope(question.id).findings.map((f) => f.id)) : []
+  }, [question.id])
+
+  // What is drawn should only change when its part of the URL does, so that opening details leaves the graph alone.
+  const part = (key: string) => params.getAll(key).join(' ')
+  const open = useMemo<ReadonlySet<string>>(() => {
+    const ids = params.getAll('open').filter((id) => id !== NONE)
+    return new Set(params.has('open') ? ids.map((id) => (id.startsWith('about:') ? commentsOf(newest(id.slice(6))) : newest(id))) : opening)
+  }, [part('open'), opening])
+  const layers = useMemo<Layers>(() => {
+    const shown = params.has('show') ? params.getAll('show') : ['conflicts']
+    return { conflicts: shown.includes('conflicts'), flags: shown.includes('flags'), sources: shown.includes('sources') }
+  }, [part('show')])
+  const lens = useMemo(() => decode(params.getAll('without')), [part('without')])
+  const asking = newest(params.get('about') ?? '')
+  const about = records.has(asking) ? asking : undefined
+
+  const update = (change: Partial<State>, newTrail = trail) => {
+    const next = { open: [...open], layers, about, lens, ...change }
+    const same = next.open.length === opening.length && next.open.every((id) => opening.includes(id))
+    const shown = LAYERS.map((l) => l.key).filter((key) => next.layers[key])
+    go(hashFor(question.id, [
+      ...(same ? [] : next.open.length ? next.open : [NONE]).map((id): [string, string] => ['open', id]),
+      ...(shown.join() === 'conflicts' ? [] : shown.length ? shown : [NONE]).map((key): [string, string] => ['show', key]),
+      ...(next.about ? [['about', next.about] as [string, string]] : []),
+      ...next.lens.map((r): [string, string] => ['without', encode(r)]),
+    ]), newTrail)
+  }
+
+  const questions = useMemo(() => questionsOn(question.id, open).unfolded, [question.id, open])
+  const { findings } = useMemo(() => scope(questions), [questions])
+  const openable = useMemo(() => claimsShowing(questions, findings.map((f) => f.id)), [questions, findings])
   const allOpen = openable.every((id) => open.has(id))
-  const fold = (id: string) => setOpen((old) => (old.has(id) ? new Set([...old].filter((x) => x !== id)) : new Set([...old, id])))
-  /** Open what hides these records, unless they already show under another claim. */
-  const reveal = (ids: string[]) =>
-    setOpen((old) => {
-      const hiding = ids.map((id) => claimsShowing(question.id, [id])).filter((by) => !by.some((id) => old.has(id))).flat()
-      return hiding.length ? new Set([...old, ...hiding]) : old
-    })
+  const fold = (id: string) => update({ open: open.has(id) ? [...open].filter((x) => x !== id) : [...open, id] })
   const active = new Set(lens.map(encode))
-  const toggle = (rule: Rule) => setLens(active.has(encode(rule)) ? lens.filter((r) => encode(r) !== encode(rule)) : [...lens, rule])
-  const select = (id?: string) => {
-    setSelected(id)
-    if (id && openable.includes(id)) setOpen((old) => (old.has(id) ? old : new Set([...old, id])))
-    else if (id) reveal([id])
-    setReading(undefined)
+  const toggle = (rule: Rule) => update({ lens: active.has(encode(rule)) ? lens.filter((r) => encode(r) !== encode(rule)) : [...lens, rule] })
+
+  /** What has to be unfolded for a record to show, if it can show here at all. */
+  const hiding = (id: string): string[] => {
+    const r = records.get(id)
+    if (r?.type === 'assertion') return [...hiding(r.subject), ...(r.predicate === 'red-flag' || r.predicate === 'caveat' ? [commentsOf(r.subject)] : [])]
+    const by = claimsShowing(questions, [id])
+    return by.some((claim) => open.has(claim)) ? [] : by
   }
-  const highlight = (r: RecordOf<'interpretation'>) => {
-    setReading(r.id)
-    reveal(r.reliesOn)
+  /** The card that a record's details belong beside. */
+  const cardFor = (id: string | undefined): string | undefined => {
+    const r = id ? records.get(id) : undefined
+    if (!r) return undefined
+    if (r.type === 'assertion') return STANCES.includes(r.predicate) ? r.subject : layers.flags || layers.conflicts || open.has(commentsOf(r.subject)) ? r.id : cardFor(r.subject)
+    return onPage.has(r.id) ? r.id : undefined
   }
-  const toggleLayer = (key: keyof Layers) => {
-    setLayers({ ...layers, [key]: !layers[key] })
+  const onPage = useMemo(() => new Set(build(question.id, lens, layers, open).nodes.map((n) => n.id)), [question.id, lens, layers, open])
+  const lastCard = useRef<string>(undefined)
+  const card = cardFor(about)
+  if (!about || card) lastCard.current = card
+  const select = (id?: string) => update({ about: id }, [])
+  const follow = (id: string) => update({ about: id, open: [...new Set([...open, ...hiding(id)])] }, [...trail, about!])
+  const close = () => {
+    const opener = `[data-id="${lastCard.current}"] .action-row button`
+    select()
+    document.querySelector<HTMLElement>(opener)?.focus({ preventScroll: true })
+  }
+  const toggleLayer = (key: keyof Layers) =>
     // The extra layers hang off findings and papers, so without any they would seem to do nothing.
-    if (!layers[key] && !open.size) setOpen(new Set(openable))
-  }
+    update({ layers: { ...layers, [key]: !layers[key] }, ...(!layers[key] && !openable.some((id) => open.has(id)) ? { open: [...open, ...openable] } : {}) })
 
   return (
     <div className="page">
@@ -173,45 +215,25 @@ export function QuestionPage({ question, lens, setLens }: { question: RecordOf<'
             ))}
           </fieldset>
           {openable.length > 1 && (
-            <button className="btn btn-sm" onClick={() => setOpen(new Set(allOpen ? [] : openable))}>{allOpen ? 'Hide all findings' : 'Show all findings'}</button>
+            <button className="btn btn-sm" onClick={() => update({ open: allOpen ? [...open].filter((id) => !openable.includes(id)) : [...new Set([...open, ...openable])] })}>{allOpen ? 'Hide all findings' : 'Show all findings'}</button>
           )}
-          <LeaveOut findings={findings} lens={lens} toggle={toggle} clear={() => setLens([])} />
+          {params.has('open') && <button className="btn btn-sm" onClick={() => update({ open: opening, about: undefined }, [])}><RotateCcw className="icon" aria-hidden /> Start over</button>}
+          <Legend />
+          <LeaveOut findings={findings} lens={lens} toggle={toggle} clear={() => update({ lens: [] })} />
         </div>
       </header>
       <div className="graph">
         <ReactFlowProvider>
-          <CardContext value={{ fold, select, lens, toggle, allFlags: layers.flags }}>
-            <Graph question={question.id} lens={lens} layers={layers} open={open} selected={selected} select={select} highlighted={readings.find((r) => r.id === reading)?.reliesOn ?? []} />
+          <CardContext value={{ fold, select, selected: about, lens, toggle, allFlags: layers.flags }}>
+            <Graph question={question.id} lens={lens} layers={layers} open={open} selected={about} />
           </CardContext>
+          {about && (
+            <DetailsPopup key={about} anchor={lastCard.current ?? question.id} close={close} back={trail.length ? () => update({ about: trail.at(-1) }, trail.slice(0, -1)) : undefined}>
+              <Details id={about} select={follow} lens={lens} toggle={toggle} page={question.id} />
+            </DetailsPopup>
+          )}
         </ReactFlowProvider>
       </div>
-      {/* The key makes a newly selected record start at the top. */}
-      <aside key={selected} aria-label="Details">
-        {selected ? (
-          <>
-            <button className="btn btn-sm btn-ghost -ml-3 mb-2" onClick={() => select()}><ArrowLeft className="icon" aria-hidden /> About this question</button>
-            <Details id={selected} select={select} lens={lens} toggle={toggle} />
-          </>
-        ) : (
-          <>
-            <Sketch of={cardOf(question.id)} />
-            {question.note && <p>{question.note}</p>}
-            <Legend />
-            <h2>Readings</h2>
-            <p className="quiet">{readings.length ? 'Signed interpretations. Others can disagree by adding their own.' : 'Nobody has written an interpretation of this evidence yet.'}</p>
-            {readings.map((r) => (
-              <div key={r.id} className="panel">
-                <Details id={r.id} select={select} lens={lens} toggle={toggle}>
-                  <button className="btn btn-sm" aria-pressed={reading === r.id} onClick={() => (reading === r.id ? setReading(undefined) : highlight(r))}>
-                    <Highlighter className="icon" aria-hidden /> {reading === r.id ? 'Stop highlighting' : 'Highlight the findings it relies on'}
-                  </button>
-                </Details>
-              </div>
-            ))}
-            <ConnectedQuestions id={question.id} hrefFor={(id) => `#${id}`} />
-          </>
-        )}
-      </aside>
     </div>
   )
 }

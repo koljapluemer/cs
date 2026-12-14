@@ -1,4 +1,5 @@
 // A claim's evidence at a glance: one dot per independent study, so thin evidence looks thin.
+import { ChevronDown, Info } from 'lucide-react'
 import { studiesOn, type Study } from './graph.ts'
 import type { Rule } from './lens.ts'
 import type { RecordOf } from './model.ts'
@@ -81,10 +82,14 @@ const LEGEND: [Partial<Look>, string][] = [
 
 export function Legend({ grouped = false }: { grouped?: boolean }) {
   return (
-    <div className="panel legend">
-      <p>Each dot is one study.</p>
-      <ul>{LEGEND.map(([look, text]) => <li key={text}><Dot look={{ stance: 'supports', readInFull: true, flags: 0, counted: true, ...look }} /> {text}</li>)}</ul>
-      <p className="quiet">No flag can also mean that nobody has looked closely yet.{grouped && ' Each group of dots is about one claim; hover to see which. The broadest questions only show a count.'}</p>
-    </div>
+    <>
+      <button className="btn btn-sm" popoverTarget="legend" style={{ anchorName: '--legend' }}><Info className="icon" aria-hidden /> Legend <ChevronDown className="icon" aria-hidden /></button>
+      <div id="legend" popover="auto" className="menu-panel legend" style={{ positionAnchor: '--legend' }}>
+        <p>Each dot is one study.</p>
+        <ul>{LEGEND.map(([look, text]) => <li key={text}><Dot look={{ stance: 'supports', readInFull: true, flags: 0, counted: true, ...look }} /> {text}</li>)}</ul>
+        <p className="quiet">No flag can also mean that nobody has looked closely yet.{grouped && ' Each group of dots is about one claim; hover to see which. The broadest questions only show a count.'}</p>
+        {grouped && <p className="quiet">Bigger cards have more studies, counting those under more specific questions. More studies doesn’t mean a clearer answer.</p>}
+      </div>
+    </>
   )
 }

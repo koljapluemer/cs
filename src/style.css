@@ -107,8 +107,9 @@ li { margin: 0.45rem 0; }
 .search { width: 18rem; margin-right: 1rem; }
 summary { cursor: pointer; }
 
-.page { display: grid; grid-template: auto 1fr / 1fr 26rem; height: 100dvh; }
+.page { display: grid; grid-template: auto 1fr / 1fr; height: 100dvh; }
 header { grid-column: 1 / -1; padding: 0.5rem 1.25rem 0.75rem; border-bottom: 1px solid var(--line); background: var(--panel); }
+.intro { margin: 0.2rem 0 0; color: var(--quiet); }
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.6rem; }
 fieldset { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.2rem; margin-right: 1rem; }
 fieldset label { display: flex; align-items: center; gap: 0.4rem; cursor: pointer; }
@@ -119,8 +120,7 @@ legend { float: left; color: var(--quiet); }
 .btn:not(.btn-ghost, .btn-primary, .btn-soft):hover { border-color: var(--quiet); }
 .toolbar .btn-soft { max-width: 22rem; }
 
-.leave-out-button { anchor-name: --leave-out; }
-.leave-out-panel { position: fixed; position-anchor: --leave-out; inset: auto; top: anchor(bottom); left: anchor(left); position-try-fallbacks: flip-inline; margin: 0.3rem 0; width: min(26rem, 95vw); padding: 0.6rem; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius-box); box-shadow: 0 8px 24px rgb(0 0 0 / 0.18); }
+.menu-panel { position: fixed; inset: auto; top: anchor(bottom); left: anchor(left); position-try-fallbacks: flip-inline; margin: 0.3rem 0; width: min(26rem, 95vw); padding: 0.6rem; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius-box); box-shadow: 0 8px 24px rgb(0 0 0 / 0.18); }
 .leave-out-choices { max-height: min(26rem, 60dvh); margin-top: 0.5rem; overflow-y: auto; }
 .leave-out-choices h3 { position: sticky; top: 0; margin: 0; padding: 0.4rem 0.5rem 0.2rem; background: var(--panel); color: var(--quiet); font-size: 0.8rem; }
 .leave-out-choices button { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; width: 100%; padding: 0.3rem 0.5rem; border-radius: var(--radius-field); text-align: left; cursor: pointer; }
@@ -128,10 +128,10 @@ legend { float: left; color: var(--quiet); }
 .leave-out-choices button:focus-visible { outline-offset: -2px; }
 .leave-out-choices button[aria-pressed="true"] { font-weight: 600; }
 
-.graph { min-width: 0; min-height: 0; }
-aside { border-left: 1px solid var(--line); background: var(--panel); padding: 1rem 1.25rem; overflow-y: auto; overflow-wrap: anywhere; }
-aside > :first-child { margin-top: 0; }
-aside > h2:not(:first-child) { margin-top: 1.8rem; }
+.graph { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.details { position: absolute; z-index: 5; display: flex; flex-direction: column; width: 26rem; max-width: calc(100% - 24px); max-height: calc(100% - 24px); background: var(--panel); border: 1px solid var(--quiet); border-radius: var(--radius-box); box-shadow: 0 8px 28px rgb(0 0 0 / 0.22); outline: none; }
+.details-bar { display: flex; padding: 0.4rem 0.4rem 0; }
+.details-text { padding: 0 1.25rem 1rem; overflow-y: auto; overflow-wrap: anywhere; }
 .panel { margin: 0.8rem 0; padding: 0.9rem 1rem; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-box); }
 .buttons { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1rem 0; }
 .buttons .btn { height: auto; min-height: var(--size); padding-block: 0.25rem; text-align: left; }
@@ -155,10 +155,10 @@ blockquote footer { color: var(--quiet); font-size: 0.85rem; margin-top: 0.2rem;
 .footprint { float: right; width: 3rem; aspect-ratio: 3 / 4; margin: 0.1rem 0 0.3rem 0.7rem; fill: currentColor; shape-rendering: crispEdges; }
 .record.paper:has(.footprint) { position: relative; min-height: 5.1rem; padding-right: 4.4rem; }
 .record .footprint { position: absolute; top: 50%; right: 0.75rem; margin: 0; translate: 0 -50%; }
-aside .footprint { width: 4.5rem; }
+.details .footprint { width: 4.5rem; }
 
 .sketch { flex: none; fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
-aside > .sketch { display: block; width: 7rem; margin: 0 0 0.8rem -0.4rem; }
+.details .sketch { display: block; width: 7rem; margin: 0.4rem 0 0.4rem -0.4rem; }
 
 .tally { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.8rem; font-size: 0.9rem; color: var(--quiet); }
 
@@ -175,7 +175,8 @@ aside > .sketch { display: block; width: 7rem; margin: 0 0 0.8rem -0.4rem; }
 .claim-dots { display: flex; flex-wrap: wrap; gap: 0.1rem 0.8rem; }
 .map-card .claim-dots { gap: 4px 20px; margin-top: 0.4rem; }
 .map-card .dot { width: 28px; height: 28px; }
-.legend { font-size: 0.9rem; }
+.legend { padding: 0.9rem 1rem; font-size: 0.9rem; }
+.legend p + p { margin-top: 0.5rem; }
 .legend p { margin: 0; }
 .legend ul { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; list-style: none; margin: 0.4rem 0; padding: 0; }
 .legend li { display: flex; align-items: center; gap: 0.35rem; margin: 0; }
@@ -190,9 +191,9 @@ aside > .sketch { display: block; width: 7rem; margin: 0 0 0.8rem -0.4rem; }
 
 /* Only buttons react to clicks, so the card keeps the default cursor. */
 .react-flow__node { pointer-events: all !important; cursor: default; }
-.react-flow__node:is(:hover, :focus-within) { z-index: 1000 !important; }
+.react-flow__node:is(:hover, :has(:focus-visible)) { z-index: 1000 !important; }
 .action-row { position: absolute; right: 0; bottom: 100%; display: flex; padding: 2px; background: var(--panel); color: var(--text); border: 1px solid var(--quiet); border-radius: var(--radius-field); box-shadow: 0 2px 8px rgb(0 0 0 / 0.15); opacity: 0; pointer-events: none; scale: calc(1 / var(--zoom, 1)); transform-origin: bottom right; }
-.react-flow__node:is(:hover, :focus-within) .action-row { opacity: 1; pointer-events: all; }
+.react-flow__node:is(:hover, :has(:focus-visible)) .action-row { opacity: 1; pointer-events: all; }
 .action-row > * { display: grid; place-items: center; width: 32px; height: 30px; border-radius: calc(var(--radius-field) - 2px); color: inherit; font-size: 15px; cursor: pointer; }
 .action-row > :hover, .action-row > [aria-pressed="true"] { background: var(--line); }
 .pills { position: absolute; left: 100%; top: 50%; translate: 0 -50%; display: grid; justify-items: start; gap: 4px; padding-left: 6px; scale: clamp(1, calc(0.8 / var(--zoom, 1)), 1.6); transform-origin: left center; }
@@ -202,17 +203,18 @@ aside > .sketch { display: block; width: 7rem; margin: 0 0 0.8rem -0.4rem; }
 .pills button.red-flag { border-color: var(--color-flag); }
 .pills button > .icon:first-child:not(:only-child) { margin-right: 4px; }
 .record.selected { outline: 3px solid var(--text); outline-offset: 1px; }
-.record.highlighted { box-shadow: 0 0 0 7px color-mix(in srgb, var(--text) 22%, transparent); }
 .record.question { background: var(--color-neutral); color: var(--color-neutral-content); }
 .record.question .kind { color: inherit; opacity: 0.75; }
+.record.question.folded { width: 220px; padding: 0.4rem 0.6rem; font-size: 12.5px; line-height: 1.3; background: var(--bg); color: var(--text); border-color: var(--quiet); }
+.record.question:not(.folded) .quiet { color: inherit; opacity: 0.75; }
 .record.claim { border-color: var(--quiet); }
 .record.paper, .record.org, .record.venue { background: var(--bg); }
 .record.paper strong, .record.org strong, .record.venue strong { font-weight: 500; }
 .record.contradicts { border-color: var(--color-conflict); }
 .record.red-flag { border-color: var(--color-flag); }
 .record.possible-explanation { border-style: dashed; border-color: var(--quiet); }
-.record.map-card { display: flex; align-items: center; gap: 0.8rem; text-decoration: none; }
-.map-card > div:not(.react-flow__handle) { min-width: 0; }
+.record.map-card { display: flex; align-items: center; gap: 0.8rem; }
+.map-card > div:not(.react-flow__handle, .action-row) { min-width: 0; }
 .map-card .sketch { width: 110px; height: 110px; }
 .map-card strong.short { font-size: 25px; line-height: 1.15; }
 .record.map-card.small { width: 300px; font-size: 16px; }
@@ -221,7 +223,8 @@ aside > .sketch { display: block; width: 7rem; margin: 0 0 0.8rem -0.4rem; }
 .record.map-card .quiet, .record.map-card .key-mark { font-size: 15px; }
 .record.linked { border-color: var(--text); }
 
-.stance-badge { position: absolute; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--bg); font-size: 15px; pointer-events: none; }
+.stance-badge { position: absolute; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--bg); font-size: 15px; pointer-events: all; cursor: pointer; }
+.stance-badge:hover { outline: 2px solid var(--quiet); }
 .stance-badge.selected { outline: 2px solid var(--text); }
 
 .react-flow__edge { --xy-edge-stroke: color-mix(in srgb, var(--quiet) 55%, transparent); --xy-edge-stroke-selected: var(--xy-edge-stroke); }
@@ -235,6 +238,10 @@ aside > .sketch { display: block; width: 7rem; margin: 0 0 0.8rem -0.4rem; }
 .react-flow__edge.selected { --xy-edge-stroke-width: 5; }
 
 @media (max-width: 800px) {
-  .page { grid-template: auto 60dvh auto / 1fr; height: auto; }
-  aside { border-left: 0; border-top: 1px solid var(--line); }
+  .details { position: fixed; inset: 0 !important; z-index: 1000; width: auto; max-width: none; max-height: none; border: 0; border-radius: 0; }
+}
+/* A tap has to stand in for hovering. */
+@media (hover: none) {
+  .react-flow__node:focus-within { z-index: 1000 !important; }
+  .react-flow__node:focus-within .action-row { opacity: 1; pointer-events: all; }
 }

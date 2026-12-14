@@ -1,7 +1,7 @@
 // One icon per record type and per predicate, the same everywhere.
 import {
   ArrowDown, ArrowLeftRight, ArrowUp, Lock, LockOpen, SearchX,
-  CircleDashed, CircleMinus, CirclePlus, CircleQuestionMark, Contrast, EyeOff, FileText, Flag, FlaskConical, Glasses, Landmark,
+  CircleDashed, CircleMinus, CirclePlus, CircleQuestionMark, Contrast, EyeOff, FileText, Flag, FlaskConical, Landmark,
   Library, Lightbulb, MessageCircleCheck, MessageCircleX, MessageSquareText, Star, Swords, TriangleAlert, User, Bot, type LucideIcon,
 } from 'lucide-react'
 import { flags, predicates, type AnyRecord } from './model.ts'
@@ -11,7 +11,6 @@ const ICONS: Record<string, LucideIcon> = {
   claim: MessageSquareText,
   finding: FlaskConical,
   paper: FileText,
-  interpretation: Glasses,
   org: Landmark,
   venue: Library,
   person: User,
