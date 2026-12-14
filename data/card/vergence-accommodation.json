@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:31:47.483Z",
+  "about": "question/vergence-accommodation",
+  "short": "Eye focus and convergence",
+  "sketch": {
+    "alt": "Two eyes with sight lines meeting at a near dot, and a second dot farther away.",
+    "lines": [
+      "M7 79Q20 64 37 78Q22 93 7 79",
+      "M63 78Q78 64 93 80Q77 93 63 78",
+      "M21 75C26 74 27 83 22 83C17 84 16 76 21 75",
+      "M78 75C83 74 84 83 79 83C74 84 73 76 78 75",
+      "M25 67L45 47",
+      "M76 67L56 47",
+      "M49 38L51 38",
+      "M49 15L51 15"
+    ]
+  }
+}

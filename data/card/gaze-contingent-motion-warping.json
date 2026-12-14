@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:31:47.483Z",
+  "about": "question/gaze-contingent-motion-warping",
+  "short": "Gaze and image warping",
+  "sketch": {
+    "alt": "An eye looking at a frame that bends inward on one side.",
+    "lines": [
+      "M6 48Q24 29 44 48Q27 68 6 48",
+      "M24 42C31 41 33 53 25 54C18 55 17 43 24 42",
+      "M57 22Q77 28 94 21Q81 49 94 76Q76 70 57 77Q62 49 57 22",
+      "M63 48Q73 52 85 49"
+    ]
+  }
+}

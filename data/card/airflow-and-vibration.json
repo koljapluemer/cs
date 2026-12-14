@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:31:47.483Z",
+  "about": "question/airflow-and-vibration",
+  "short": "Airflow and vibration",
+  "sketch": {
+    "alt": "Three streams of air above a seat with vibration marks beneath it.",
+    "lines": [
+      "M8 16C19 11 29 16 40 14",
+      "M8 28C20 24 30 29 45 26",
+      "M9 40C20 36 29 42 39 38",
+      "M57 15Q63 16 64 22L71 53L85 53Q92 54 92 61Q91 67 85 67L63 67Q57 67 55 60L48 25Q46 18 57 15",
+      "M49 77Q44 82 49 88",
+      "M63 77Q58 83 63 91",
+      "M77 77Q72 83 77 91"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:31:47.483Z",
+  "about": "question/cybersickness-measurement",
+  "short": "Measuring cybersickness",
+  "sketch": {
+    "alt": "A gauge with a needle and three scale marks.",
+    "lines": [
+      "M11 69C9 45 25 25 50 24C75 24 92 44 89 69",
+      "M11 69Q51 72 89 69",
+      "M50 34L50 41",
+      "M28 43L33 49",
+      "M73 43L67 49",
+      "M49 60L61 45"
+    ]
+  }
+}

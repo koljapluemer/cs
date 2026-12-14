@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:31:47.483Z",
+  "about": "question/cybersickness-questionnaires",
+  "short": "Questionnaires",
+  "sketch": {
+    "alt": "A clipboard with three blank response circles and lines.",
+    "lines": [
+      "M37 18L25 18Q18 19 18 25L19 87Q19 92 26 92L76 91Q82 91 82 85L81 24Q81 18 74 18L64 18",
+      "M38 13Q39 9 44 9L58 9Q63 9 64 14L64 23L37 23L38 13",
+      "M35 35C42 34 43 45 36 46C28 47 28 36 35 35",
+      "M35 52C42 51 43 62 36 63C28 64 28 53 35 52",
+      "M35 69C42 68 43 79 36 80C28 81 28 70 35 69",
+      "M50 41L69 40",
+      "M50 58L70 57",
+      "M50 75L68 74"
+    ]
+  }
+}

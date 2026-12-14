@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:31:47.483Z",
+  "about": "question/sound-for-cybersickness",
+  "short": "Sound and music",
+  "sketch": {
+    "alt": "A speaker sending out two curved sound waves.",
+    "lines": [
+      "M12 41L25 40L47 24Q50 22 50 27L51 74Q51 79 47 76L25 61L12 61Q9 61 9 57L9 45Q9 41 12 41",
+      "M62 35C73 42 74 58 63 66",
+      "M73 23C92 35 95 64 74 78"
+    ]
+  },
+  "supersedes": "card/sound-for-cybersickness"
+}

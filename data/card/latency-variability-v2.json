@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:31:47.483Z",
+  "about": "question/latency-variability-v2",
+  "short": "Lag spikes and dropped frames",
+  "sketch": {
+    "alt": "A filmstrip with a gap in its frame dividers and a sharp spike above it.",
+    "lines": [
+      "M8 40Q49 41 91 40",
+      "M8 79Q49 78 91 79",
+      "M9 40L9 79",
+      "M28 41L28 79",
+      "M70 41L70 79",
+      "M91 40L91 79",
+      "M34 25L42 25L48 9L55 32L62 24L69 24",
+      "M42 59L46 59M53 59L57 59"
+    ]
+  }
+}
