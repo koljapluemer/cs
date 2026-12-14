@@ -76,6 +76,8 @@
 a:not(.btn), .text-link { color: inherit; text-decoration: underline; text-decoration-color: var(--quiet); text-underline-offset: 0.15em; }
 a:not(.btn):hover, .text-link:hover { text-decoration-color: currentColor; }
 :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.skip-link { position: fixed; z-index: 20; top: 0.5rem; left: 0.5rem; padding: 0.5rem 0.75rem; background: var(--panel); }
+.skip-link:not(:focus) { clip-path: inset(50%); }
 h1 { font-size: 1.35rem; font-weight: 700; }
 h2 { font-size: 1.05rem; font-weight: 700; margin: 0.2rem 0 0.5rem; }
 h3 { font-size: 0.95rem; font-weight: 700; margin: 1.2rem 0 0.3rem; }
@@ -101,10 +103,10 @@ li { margin: 0.45rem 0; }
 .question-list ul ul { margin-left: 0.3rem; padding-left: 1.1rem; border-left: 1px solid var(--line); }
 .question-list > ul > li { margin: 2rem 0; }
 .question-list > ul > li > a { font-size: 1.1rem; font-weight: 700; }
-.question-list .quiet { display: flex; gap: 0.8rem; font-size: 0.85rem; }
+.question-list .quiet { display: flex; flex-wrap: wrap; gap: 0.2rem 0.8rem; font-size: 0.85rem; }
 .key-mark { display: inline-flex; align-items: center; gap: 0.3em; color: var(--text); font-size: 0.85rem; font-weight: 600; }
 .icon.key-question { fill: currentColor; }
-.search { width: 18rem; margin-right: 1rem; }
+.search { width: 18rem; max-width: 100%; margin-right: 1rem; }
 summary { cursor: pointer; }
 
 .page { display: grid; grid-template: auto 1fr / 1fr; height: 100dvh; }
@@ -129,6 +131,7 @@ legend { float: left; color: var(--quiet); }
 .leave-out-choices button[aria-pressed="true"] { font-weight: 600; }
 
 .graph { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.graph:focus-visible { outline-offset: -2px; }
 .details { position: absolute; z-index: 5; display: flex; flex-direction: column; width: 26rem; max-width: calc(100% - 24px); max-height: calc(100% - 24px); background: var(--panel); border: 1px solid var(--quiet); border-radius: var(--radius-box); box-shadow: 0 8px 28px rgb(0 0 0 / 0.22); outline: none; }
 .details-bar { display: flex; padding: 0.4rem 0.4rem 0; }
 .details-text { padding: 0 1.25rem 1rem; overflow-y: auto; overflow-wrap: anywhere; }
@@ -185,7 +188,7 @@ blockquote footer { color: var(--quiet); font-size: 0.85rem; margin-top: 0.2rem;
 .react-flow { --xy-background-color: var(--bg); --xy-controls-button-background-color: var(--panel); --xy-controls-button-background-color-hover: var(--bg); --xy-controls-button-color: var(--text); --xy-controls-button-color-hover: var(--text); --xy-controls-button-border-color: var(--line); }
 .react-flow__handle { opacity: 0; }
 .react-flow__node.measuring { opacity: 0; }
-.record { width: 250px; padding: 0.55rem 0.75rem; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-box); font-size: 14px; line-height: 1.35; color: var(--text); }
+.record { width: 250px; padding: 0.55rem 0.75rem; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-box); font-size: 14px; line-height: 1.35; color: var(--text); overflow-wrap: anywhere; }
 .record strong { display: block; font-weight: 600; margin-top: 0.1rem; }
 .record > .quiet, .record > .remark, .map-card .quiet { display: block; font-size: 12.5px; margin-top: 0.2rem; }
 .record > .dots { display: flex; margin-top: 0.3rem; }

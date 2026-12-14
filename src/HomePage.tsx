@@ -94,7 +94,7 @@ const graph: { nodes: MapNode[]; edges: Edge[] } = {
 }
 function QuestionMap({ selected, matches, longLabels }: { selected?: string; matches: Set<string>; longLabels: boolean }) {
   const [hovered, setHovered] = useState<string>()
-  const { place, placed, onNodesChange } = useLayout(graph, mapLayout)
+  const { place, placed, onNodesChange, onFocus } = useLayout(graph, mapLayout)
   const active = hovered ?? selected
   const shown = related.filter((a) => a.subject === active || a.object === active)
   const linked = new Set(shown.flatMap((a) => [a.subject, a.object!]))
@@ -109,11 +109,13 @@ function QuestionMap({ selected, matches, longLabels }: { selected?: string; mat
   ]
   return (
     <ReactFlow
+      aria-label="Cybersickness question map"
       nodes={nodes}
       edges={edges}
       nodeTypes={nodeTypes}
       edgeTypes={edgeTypes}
       onNodesChange={onNodesChange}
+      onFocus={onFocus}
       onNodeMouseEnter={(_, n) => setHovered(n.id)}
       onNodeMouseLeave={() => setHovered(undefined)}
       nodesDraggable={false}
@@ -174,7 +176,7 @@ export function HomePage({ url: { params, trail }, longLabels, setLongLabels }: 
   return (
     <div className={view === 'map' ? 'page' : ''}>
       <header>
-        <h1>Cybersickness evidence</h1>
+        <h1 id="page-title" tabIndex={-1}>Cybersickness evidence</h1>
         <p className="intro">Cybersickness is the nausea, dizziness and discomfort people can get in VR. These are questions about it, from broad to specific, with what studies say.</p>
         <div className="toolbar">
           <label className="input input-sm search">
@@ -195,7 +197,7 @@ export function HomePage({ url: { params, trail }, longLabels, setLongLabels }: 
         </div>
       </header>
       {view === 'map' ? (
-        <div className="graph">
+        <main className="graph" id="main-content" tabIndex={-1}>
           <ReactFlowProvider>
             <QuestionMap selected={selected} matches={matches} longLabels={longLabels} />
             {selected && (
@@ -204,9 +206,9 @@ export function HomePage({ url: { params, trail }, longLabels, setLongLabels }: 
               </DetailsPopup>
             )}
           </ReactFlowProvider>
-        </div>
+        </main>
       ) : (
-        <main className="question-list">{matches.size ? <QuestionList items={roots} matches={matches} /> : <p className="quiet">No question matches.</p>}</main>
+        <main className="question-list" id="main-content" tabIndex={-1}>{matches.size ? <QuestionList items={roots} matches={matches} /> : <p className="quiet">No question matches.</p>}</main>
       )}
     </div>
   )

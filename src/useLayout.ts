@@ -1,5 +1,5 @@
 import { getViewportForBounds, useReactFlow, useViewportStore, type Edge, type Node, type NodeChangeset } from '@xyflow/react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type FocusEvent } from 'react'
 
 type Point = { x: number; y: number }
 type Range = [number, number]
@@ -8,6 +8,7 @@ type Layout<N> = (nodes: N[], edges: Edge[]) => Promise<Positions>
 
 const GLIDE = 250
 const MARGIN = 40
+const FOCUS_MARGIN = 4
 const NOTHING: ReadonlySet<string> = new Set()
 
 /** How far to move the range so that it fits in the window, without pushing `keep` out of it. */
@@ -119,5 +120,16 @@ export function useLayout<N extends Node>(graph: { nodes: N[]; edges: Edge[] }, 
 
   const place = (n: N): N => ({ ...n, position: positions.get(n.id) ?? n.position, measured: sizes.get(n.id), className: positions.has(n.id) ? '' : 'measuring' })
   const placed = (e: Edge) => positions.has(e.source) && positions.has(e.target)
-  return { place, placed, onNodesChange }
+  const onFocus = ({ target, currentTarget }: FocusEvent<HTMLDivElement>) => {
+    if (!target.matches(':focus-visible') || !target.closest('.react-flow__node, .stance-badge')) return
+    const control = target.getBoundingClientRect()
+    const graph = currentTarget.getBoundingClientRect()
+    const { x, y, zoom } = getViewport()
+    const dx = control.left < graph.left + FOCUS_MARGIN || control.right > graph.right - FOCUS_MARGIN
+      ? graph.left + graph.width / 2 - (control.left + control.width / 2) : 0
+    const dy = control.top < graph.top + FOCUS_MARGIN || control.bottom > graph.bottom - FOCUS_MARGIN
+      ? graph.top + graph.height / 2 - (control.top + control.height / 2) : 0
+    if (dx || dy) void setViewport({ x: x + dx, y: y + dy, zoom })
+  }
+  return { place, placed, onNodesChange, onFocus }
 }

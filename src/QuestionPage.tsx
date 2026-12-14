@@ -56,11 +56,10 @@ function Card({ data, selected }: NodeProps<GraphNode>) {
       {r.type === 'paper' && <Footprint paper={r.id} />}
       {question?.relation ? <span className="kind"><Icon of={question.relation} /><span>{question.relation} question</span></span> : <Kind record={r} />}
       {r.type === 'assertion' ? (
-        <span className={longLabels ? undefined : 'line-clamp-4'}>
-          {data.disagreement && <b>Judges disagree · </b>}
-          {r.label ?? r.reason}
-          {longLabels && r.label && r.label !== r.reason && <><br />{r.reason}</>}
-        </span>
+        <>
+          {r.label && <strong>{r.label}</strong>}
+          {data.disagreement && <span className="remark">Judges disagree</span>}
+        </>
       ) : <strong title={short ? labelOf(r.id) : undefined}>{short ?? labelOf(r.id)}</strong>}
       {r.type === 'finding' && <span className="quiet">{r.measure && `${r.measure} · `}n {r.n === NOT_REPORTED ? 'not reported' : `= ${r.n}`}</span>}
       {r.type === 'paper' && readOf(r) !== 'full text' && <span className="quiet">{readOf(r)}</span>}
@@ -109,7 +108,7 @@ const isFolded = (n: GraphNode) => !!n.data.question && !n.data.question.open
 
 function Graph({ question, lens, layers, open, selected }: { question: string; lens: Rule[]; layers: Layers; open: ReadonlySet<string>; selected?: string }) {
   const graph = useMemo(() => build(question, lens, layers, open), [question, lens, layers, open])
-  const { place, placed, onNodesChange } = useLayout(graph, layout, open, isFolded)
+  const { place, placed, onNodesChange, onFocus } = useLayout(graph, layout, open, isFolded)
   // Links between papers would tangle the graph, so they only show for one paper at a time.
   const [hovered, setHovered] = useState<string>()
   const paper = hovered ?? selected
@@ -127,16 +126,19 @@ function Graph({ question, lens, layers, open, selected }: { question: string; l
 
   return (
     <ReactFlow
+      aria-label="Evidence graph"
       nodes={nodes}
       edges={edges}
       nodeTypes={nodeTypes}
       edgeTypes={edgeTypes}
       onNodesChange={onNodesChange}
+      onFocus={onFocus}
       onNodeMouseEnter={(_, n) => n.type === 'paper' && setHovered(n.id)}
       onNodeMouseLeave={() => setHovered(undefined)}
       nodesDraggable={false}
       nodesConnectable={false}
       nodesFocusable={TOUCH}
+      edgesFocusable={false}
       elementsSelectable={false}
       minZoom={0.15}
     >
@@ -230,7 +232,7 @@ export function QuestionPage({ question, url: { params, trail }, longLabels, set
     <div className="page">
       <header>
         <a href="#" className="btn btn-sm btn-ghost -ml-3"><ArrowLeft className="icon" aria-hidden /> All questions</a>
-        <h1>{question.label}</h1>
+        <h1 id="page-title" tabIndex={-1}>{question.label}</h1>
         <QuestionRating id={question.id} lens={lens} />
         <div className="toolbar">
           <fieldset>
@@ -251,7 +253,7 @@ export function QuestionPage({ question, url: { params, trail }, longLabels, set
           <LeaveOut findings={findings} lens={lens} toggle={toggle} clear={() => update({ lens: [] })} />
         </div>
       </header>
-      <div className="graph">
+      <main className="graph" id="main-content" tabIndex={-1}>
         <ReactFlowProvider>
           <CardContext value={{ fold, select, selected: about, lens, toggle, allFlags: layers.flags, longLabels }}>
             <Graph question={question.id} lens={lens} layers={layers} open={open} selected={about} />
@@ -262,7 +264,7 @@ export function QuestionPage({ question, url: { params, trail }, longLabels, set
             </DetailsPopup>
           )}
         </ReactFlowProvider>
-      </div>
+      </main>
     </div>
   )
 }

@@ -1,4 +1,4 @@
-import { StrictMode, useState } from 'react'
+import { StrictMode, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import './style.css'
 import { HomePage } from './HomePage.tsx'
@@ -7,6 +7,7 @@ import { get } from './store.ts'
 import { useUrl } from './url.ts'
 
 const LABEL_PREFERENCE = 'cs.longNodeLabels'
+const SITE_TITLE = 'Cybersickness Evidence Graph'
 
 function readLongLabels() {
   try {
@@ -29,7 +30,24 @@ function App() {
   }
   const labels = { longLabels, setLongLabels }
   const question = get('question', url.question)
-  return question ? <QuestionPage key={question.id} question={question} url={url} {...labels} /> : <HomePage url={url} {...labels} />
+  const lastQuestion = useRef(question)
+  useEffect(() => {
+    document.title = question ? `${question.label} | ${SITE_TITLE}` : SITE_TITLE
+    if (lastQuestion.current !== question && !url.params.has('about')) {
+      document.getElementById('page-title')?.focus()
+    }
+    lastQuestion.current = question
+  }, [question, url.params])
+
+  return (
+    <>
+      <a className="skip-link" href="#main-content" onClick={(event) => {
+        event.preventDefault()
+        document.getElementById('main-content')?.focus()
+      }}>Skip to main content</a>
+      {question ? <QuestionPage key={question.id} question={question} url={url} {...labels} /> : <HomePage url={url} {...labels} />}
+    </>
+  )
 }
 
 createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>)
