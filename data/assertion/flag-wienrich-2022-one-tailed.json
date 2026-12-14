@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T12:55:53Z",
+  "run": "2026-12-14-first-slice",
+  "predicate": "red-flag",
+  "subject": "paper/wienrich-2022",
+  "flag": "undisclosed-choice",
+  "reason": "The key result depends on a one-tailed test that, according to Yip et al., isn't justified in the paper.",
+  "evidence": [
+    {
+      "source": "paper/yip-2024",
+      "quote": "only significant if a one-tailed test was used (p = 0.09 for a two-tailed test), which the authors did not justify",
+      "locator": "Introduction"
+    }
+  ]
+}

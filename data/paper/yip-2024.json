@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T12:55:53Z",
+  "run": "2026-12-14-first-slice",
+  "label": "Yip et al. 2024",
+  "title": "Preregistered test of whether a virtual nose reduces cybersickness",
+  "doi": "10.1186/s41235-024-00593-3",
+  "year": 2024,
+  "venue": "venue/cognitive-research-principles-and-implications",
+  "authors": [
+    {
+      "person": "person/sai-ho-yip",
+      "org": "org/university-of-hong-kong"
+    },
+    {
+      "person": "person/adrian-k-t-ng",
+      "org": "org/university-of-bristol"
+    },
+    {
+      "person": "person/henry-y-k-lau",
+      "org": "org/uk-atomic-energy-authority"
+    },
+    {
+      "person": "person/jeffrey-a-saunders",
+      "org": "org/university-of-hong-kong"
+    }
+  ],
+  "funding": [
+    "Hong Kong Research Grants Council"
+  ],
+  "preregistered": true,
+  "read": "full text",
+  "foundVia": "OpenAlex: virtual nose cybersickness"
+}

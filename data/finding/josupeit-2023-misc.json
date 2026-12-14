@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T12:55:53Z",
+  "run": "2026-12-14-first-slice",
+  "label": "No effect on sickness during VR",
+  "paper": "paper/josupeit-2023",
+  "study": "josupeit-2023",
+  "readFrom": "full text",
+  "comparison": "Virtual nose vs no nose",
+  "measure": "MISC, every 2 min",
+  "n": 110,
+  "design": "Between subjects, matched on gender and VR experience",
+  "exposure": "10 min",
+  "headset": "HTC Vive",
+  "task": "Collecting checkpoints in a virtual city, steering with controller and head",
+  "result": "In the last interval, mean 1.36 with a nose and 1.75 without. No significant effect of the nose.",
+  "evidence": [
+    {
+      "source": "paper/josupeit-2023",
+      "quote": "the main effect of treatment on the MISC or the process indicators did not reach significance (MATS(6,107) = 0.33, pBS = .87, n.s.)",
+      "locator": "Inference Statistics; means from Table 1"
+    }
+  ]
+}

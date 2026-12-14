@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T12:55:53Z",
+  "run": "2026-12-14-first-slice",
+  "predicate": "supports",
+  "subject": "finding/wang-2023-fruit-cutting",
+  "object": "claim/threshold-120-fps",
+  "confidence": 0.3,
+  "reason": "120 fps beat 60 fps here. But a threshold would also need 120 to beat 90 fps, which isn't reported."
+}

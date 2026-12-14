@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T12:55:53Z",
+  "run": "2026-12-14-first-slice",
+  "predicate": "red-flag",
+  "subject": "paper/katsigiannis-2018",
+  "flag": "carryover",
+  "reason": "Sickness was scored after every 60-second condition, with only 30 seconds of baseline riding in between. Symptoms can last longer than that.",
+  "evidence": [
+    {
+      "source": "paper/katsigiannis-2018",
+      "quote": "the users would first pedal around the virtual environment at the baseline high quality setting (HH) for 30 sec in order to allow time for any effects of the previous test setting to disappear",
+      "locator": "Section IV-B"
+    }
+  ]
+}

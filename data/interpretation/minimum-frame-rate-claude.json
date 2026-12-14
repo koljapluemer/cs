@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T12:55:53Z",
+  "run": "2026-12-14-first-slice",
+  "label": "Above 60 fps looks better, but 120 fps isn't an established threshold",
+  "about": "question/minimum-frame-rate",
+  "reliesOn": [
+    "finding/wang-2023-fruit-cutting",
+    "finding/wang-2023-second-task",
+    "finding/suwandi-2024-15-fps",
+    "finding/suwandi-2024-105-fps",
+    "finding/katsigiannis-2018-frame-rate"
+  ],
+  "text": "The best study here finds less sickness at 120 or 180 fps than at 60 fps, depending on the task. For sickness, it reports no significant difference between 90 fps and any other rate, so it doesn't show that 90 fps is too low.\n\nBelow 60 fps, the two studies disagree and both are weak for this question: one I could only read as an abstract, the other used 60-second exposures.\n\nNone of them can say what frame rate avoids sickness altogether. That also depends on content, latency and the person, which these studies don't vary."
+}

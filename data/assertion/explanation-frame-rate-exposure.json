@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T12:55:53Z",
+  "run": "2026-12-14-first-slice",
+  "predicate": "possible-explanation",
+  "subject": "assertion/conflict-suwandi-2024-katsigiannis-2018",
+  "reason": "Katsigiannis et al. used 60 seconds per condition, with conditions following each other closely. That may be too short to separate frame rates.",
+  "evidence": [
+    {
+      "source": "paper/katsigiannis-2018",
+      "quote": "the users would first pedal around the virtual environment at the baseline high quality setting (HH) for 30 sec in order to allow time for any effects of the previous test setting to disappear",
+      "locator": "Section IV-B"
+    }
+  ]
+}

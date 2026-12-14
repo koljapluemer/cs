@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T12:55:53Z",
+  "run": "2026-12-14-first-slice",
+  "predicate": "red-flag",
+  "subject": "paper/katsigiannis-2018",
+  "flag": "unrepresentative-sample",
+  "reason": "16 of 18 participants were men.",
+  "evidence": [
+    {
+      "source": "paper/katsigiannis-2018",
+      "quote": "16 were male and 2 were female, with their age varying between 17 and 36 years",
+      "locator": "Section IV-D"
+    }
+  ]
+}

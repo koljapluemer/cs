@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T12:55:53Z",
+  "run": "2026-12-14-first-slice",
+  "label": "No good evidence of a general benefit, but I couldn't read the positive studies in full",
+  "about": "question/virtual-nose",
+  "reliesOn": [
+    "finding/wienrich-2018-nose",
+    "finding/wienrich-2018-salience",
+    "finding/wienrich-2022-nausea",
+    "finding/josupeit-2023-vrsq",
+    "finding/josupeit-2023-misc",
+    "finding/yip-2024-fms",
+    "finding/yip-2024-ssq"
+  ],
+  "text": "The two studies I could read in full both find no benefit, with different designs: 110 people between groups, and 32 people tested twice. The positive results here come from one research group, and I could read neither of those papers in full. Yip et al. also mention an earlier positive report by Whittinghill et al. (2015), which is unpublished and not included here.\n\nThis doesn't show that a nose never helps. Yip et al. can't rule out a reduction of up to about a quarter, and no study here compares a nose with another head-fixed object, so nothing says whether the nose itself matters.\n\nReading Wienrich et al. 2018 and 2022 in full would change this picture the most."
+}

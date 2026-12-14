@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T12:55:53Z",
+  "run": "2026-12-14-first-slice",
+  "predicate": "caveat",
+  "subject": "paper/wienrich-2018",
+  "reason": "The 2018 and 2022 papers share authors and topic, and may report overlapping data. Until someone compares them, don't count them as two independent studies."
+}

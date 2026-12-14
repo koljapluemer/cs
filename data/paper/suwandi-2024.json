@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T12:55:53Z",
+  "run": "2026-12-14-first-slice",
+  "label": "Suwandi et al. 2024",
+  "title": "Effect of virtual reality video frame rate on visually induced motion sickness through electroencephalography measurement",
+  "doi": "10.1063/5.0228169",
+  "year": 2024,
+  "venue": "venue/aip-conference-proceedings",
+  "authors": [
+    {
+      "person": "person/galih-restu-fardian-suwandi",
+      "org": "org/bandung-institute-of-technology"
+    },
+    {
+      "person": "person/siti-nurul-khotimah",
+      "org": "org/bandung-institute-of-technology"
+    },
+    {
+      "person": "person/freddy-haryanto",
+      "org": "org/bandung-institute-of-technology"
+    },
+    {
+      "person": "person/suprijadi-suprijadi",
+      "org": "org/bandung-institute-of-technology"
+    }
+  ],
+  "funding": "not reported",
+  "preregistered": "not reported",
+  "read": "abstract only",
+  "foundVia": "OpenAlex: frame rate simulator sickness virtual reality"
+}

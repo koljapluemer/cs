@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T12:55:53Z",
+  "run": "2026-12-14-first-slice",
+  "predicate": "opposes",
+  "subject": "finding/yip-2024-fms",
+  "object": "claim/nose-reduces-sickness",
+  "confidence": 0.8,
+  "reason": "Preregistered, adequately powered for the effect seen earlier, and the interval limits any benefit to a modest one."
+}

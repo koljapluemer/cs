@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T12:55:53Z",
+  "run": "2026-12-14-first-slice",
+  "predicate": "opposes",
+  "subject": "finding/katsigiannis-2018-frame-rate",
+  "object": "claim/below-60-fps-worse",
+  "confidence": 0.3,
+  "reason": "No significant difference down to 15 fps, but with 18 people and 60 seconds per condition a real effect could easily be missed."
+}

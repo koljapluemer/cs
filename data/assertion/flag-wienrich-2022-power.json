@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T12:55:53Z",
+  "run": "2026-12-14-first-slice",
+  "predicate": "red-flag",
+  "subject": "paper/wienrich-2022",
+  "flag": "underpowered",
+  "reason": "30 people in three groups. Yip et al. calculate 26% power for the reported effect.",
+  "evidence": [
+    {
+      "source": "paper/yip-2024",
+      "quote": "provided only 26% power to detect an effect with size d = 0.52",
+      "locator": "Introduction"
+    }
+  ]
+}

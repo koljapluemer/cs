@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T12:55:53Z",
+  "run": "2026-12-14-first-slice",
+  "label": "More sickness at 15 fps",
+  "paper": "paper/suwandi-2024",
+  "study": "suwandi-2024",
+  "readFrom": "abstract",
+  "comparison": "Seven rates from 15 to 105 fps",
+  "measure": "SSQ, before and after",
+  "n": "not reported",
+  "design": "not reported",
+  "exposure": "not reported",
+  "headset": "not reported",
+  "task": "Passively watching a VR video",
+  "result": "Significant increase at 15 fps. The abstract gives no numbers.",
+  "evidence": [
+    {
+      "source": "paper/suwandi-2024",
+      "quote": "A significant increase occurs when the frame rate is lowered to 15 fps and also when it is increased up to 105 fps.",
+      "locator": "abstract"
+    }
+  ]
+}

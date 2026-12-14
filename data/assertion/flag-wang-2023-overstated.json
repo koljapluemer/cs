@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T12:55:53Z",
+  "run": "2026-12-14-first-slice",
+  "predicate": "red-flag",
+  "subject": "paper/wang-2023",
+  "flag": "overstated-conclusion",
+  "reason": "The introduction says both 120 and 180 fps beat 60 fps. In the results, each does so in only one of the two tasks, and no difference from 90 fps is reported.",
+  "evidence": [
+    {
+      "source": "paper/wang-2023",
+      "quote": "The results indicate that 180fps and 120fps produced significantly lower SS symptoms than 60fps.",
+      "locator": "p. 2, Introduction"
+    }
+  ]
+}

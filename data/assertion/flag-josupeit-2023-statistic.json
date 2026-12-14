@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T12:55:53Z",
+  "run": "2026-12-14-first-slice",
+  "predicate": "red-flag",
+  "subject": "paper/josupeit-2023",
+  "flag": "reporting-inconsistency",
+  "reason": "The effect of time and the gender × time interaction have the same test statistic (875.36) but different p values. One is probably a copying error. Neither concerns the nose.",
+  "evidence": [
+    {
+      "source": "paper/josupeit-2023",
+      "quote": "a significant effect of time (MATS(6,107)= 875.36, pBS < .001) was found. Of the potential interactions the gender x time interaction got significant (MATS(6,107)= 875.36, pBS = .02).",
+      "locator": "p. 6, Inference Statistics"
+    }
+  ]
+}

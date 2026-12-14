@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T12:55:53Z",
+  "run": "2026-12-14-first-slice",
+  "predicate": "inconclusive-on",
+  "subject": "finding/wang-2023-second-task",
+  "object": "claim/threshold-120-fps",
+  "reason": "In this task, only 180 fps is reported as better than 60 fps. 120 fps isn't."
+}

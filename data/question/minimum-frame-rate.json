@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T12:55:53Z",
+  "run": "2026-12-14-first-slice",
+  "label": "What frame rate is needed to avoid cybersickness?",
+  "note": "Headsets only. Frame rate is what the application renders; the display can refresh faster than that."
+}

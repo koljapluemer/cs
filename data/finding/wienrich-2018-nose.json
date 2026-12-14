@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T12:55:53Z",
+  "run": "2026-12-14-first-slice",
+  "label": "Less sickness with a nose",
+  "paper": "paper/wienrich-2018",
+  "study": "wienrich-2018",
+  "readFrom": "abstract",
+  "comparison": "Virtual nose vs no nose",
+  "measure": "Simulator sickness (instrument not named in abstract)",
+  "n": "not reported",
+  "design": "not reported",
+  "exposure": "not reported",
+  "headset": "Oculus Rift DK2",
+  "task": "Virtual reality game",
+  "result": "Reported reduction. The abstract gives no numbers.",
+  "evidence": [
+    {
+      "source": "paper/wienrich-2018",
+      "quote": "The results of our study indicated that the usage of a virtual nose reduces simulator sickness while it does not affect the game experience.",
+      "locator": "abstract"
+    }
+  ]
+}

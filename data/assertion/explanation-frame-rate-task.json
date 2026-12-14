@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T12:55:53Z",
+  "run": "2026-12-14-first-slice",
+  "predicate": "possible-explanation",
+  "subject": "assertion/conflict-wang-2023-suwandi-2024",
+  "reason": "Different tasks: fast interactive games against passively watched video. A video's own frame rate may also not match what the headset renders."
+}

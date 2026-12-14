@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T12:55:53Z",
+  "run": "2026-12-14-first-slice",
+  "predicate": "opposes",
+  "subject": "finding/josupeit-2023-vrsq",
+  "object": "claim/nose-reduces-sickness",
+  "confidence": 0.6,
+  "reason": "The largest study here, with nearly identical change in both groups. It gives no effect size or interval, so a small benefit isn't ruled out."
+}

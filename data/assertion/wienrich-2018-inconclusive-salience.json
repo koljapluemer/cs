@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T12:55:53Z",
+  "run": "2026-12-14-first-slice",
+  "predicate": "inconclusive-on",
+  "subject": "finding/wienrich-2018-salience",
+  "object": "claim/nose-must-be-salient",
+  "reason": "No significant difference, but without a sample size that can't be read as salience not mattering."
+}

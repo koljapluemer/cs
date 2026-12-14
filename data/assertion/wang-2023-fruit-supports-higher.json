@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T12:55:53Z",
+  "run": "2026-12-14-first-slice",
+  "predicate": "supports",
+  "subject": "finding/wang-2023-fruit-cutting",
+  "object": "claim/higher-frame-rate-less-sickness",
+  "confidence": 0.6,
+  "reason": "Lower sickness at 120 than at 60 fps in the same people."
+}

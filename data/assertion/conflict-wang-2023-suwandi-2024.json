@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T12:55:53Z",
+  "run": "2026-12-14-first-slice",
+  "predicate": "contradicts",
+  "subject": "finding/wang-2023-fruit-cutting",
+  "object": "finding/suwandi-2024-105-fps",
+  "reason": "Higher frame rates reduced sickness in one study, while 105 fps increased it in the other."
+}

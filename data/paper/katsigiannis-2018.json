@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T12:55:53Z",
+  "run": "2026-12-14-first-slice",
+  "label": "Katsigiannis et al. 2018",
+  "title": "A QoE and Simulator Sickness Evaluation of a Smart-Exercise-Bike Virtual Reality System via User Feedback and Physiological Signals",
+  "doi": "10.1109/tce.2018.2879065",
+  "year": 2018,
+  "venue": "venue/ieee-transactions-on-consumer-electronics",
+  "authors": [
+    {
+      "person": "person/stamos-katsigiannis",
+      "org": "org/university-of-the-west-of-scotland"
+    },
+    {
+      "person": "person/rhys-willis",
+      "org": "org/university-of-the-west-of-scotland"
+    },
+    {
+      "person": "person/naeem-ramzan",
+      "org": "org/university-of-the-west-of-scotland"
+    }
+  ],
+  "funding": "not reported",
+  "preregistered": "not reported",
+  "read": "full text",
+  "foundVia": "OpenAlex: frame rate simulator sickness virtual reality"
+}

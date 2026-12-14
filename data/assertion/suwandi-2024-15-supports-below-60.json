@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T12:55:53Z",
+  "run": "2026-12-14-first-slice",
+  "predicate": "supports",
+  "subject": "finding/suwandi-2024-15-fps",
+  "object": "claim/below-60-fps-worse",
+  "confidence": 0.3,
+  "reason": "Sickness rose at 15 fps. I could only read the abstract, and it doesn't report a rise at 30 or 45 fps."
+}

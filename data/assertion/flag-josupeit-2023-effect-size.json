@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T12:55:53Z",
+  "run": "2026-12-14-first-slice",
+  "predicate": "red-flag",
+  "subject": "paper/josupeit-2023",
+  "flag": "missing-effect-size",
+  "reason": "No effect size or interval for the nose, only a global test that combines sickness with head and eye tracking."
+}

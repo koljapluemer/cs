@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T12:55:53Z",
+  "run": "2026-12-14-first-slice",
+  "label": "No difference between 15, 30 and 60 fps",
+  "paper": "paper/katsigiannis-2018",
+  "study": "katsigiannis-2018",
+  "readFrom": "full text",
+  "comparison": "15, 30 and 60 fps",
+  "measure": "SSQ total score",
+  "n": 18,
+  "design": "Within subjects, randomised order",
+  "exposure": "60 s per condition",
+  "headset": "Not named; 90 Hz, 1080 × 1200 per eye",
+  "task": "Riding an exercise bike through a virtual environment",
+  "result": "No significant effect of frame rate, F = 0.39, p = 0.68. Averages were 55 to 66 in every condition.",
+  "evidence": [
+    {
+      "source": "paper/katsigiannis-2018",
+      "quote": "results also indicated that resolution, frame rate, and quality setting did not have a statistically significant impact on simulator sickness TS (p > 0.67)",
+      "locator": "Section V-B; F from Table III"
+    },
+    {
+      "source": "paper/katsigiannis-2018",
+      "quote": "the average TS for all participants and quality settings was between 55 and 66.14",
+      "locator": "Section V-B"
+    }
+  ]
+}

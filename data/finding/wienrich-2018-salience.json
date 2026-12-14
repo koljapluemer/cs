@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T12:55:53Z",
+  "run": "2026-12-14-first-slice",
+  "label": "No significant effect of salience",
+  "paper": "paper/wienrich-2018",
+  "study": "wienrich-2018",
+  "readFrom": "abstract",
+  "comparison": "More vs less salient nose",
+  "measure": "Simulator sickness (instrument not named in abstract)",
+  "n": "not reported",
+  "design": "not reported",
+  "exposure": "not reported",
+  "headset": "Oculus Rift DK2",
+  "task": "Virtual reality game",
+  "result": "No significant difference. The abstract gives no numbers.",
+  "evidence": [
+    {
+      "source": "paper/wienrich-2018",
+      "quote": "Further results showed no significant impact of the rest-frame's salience, neither on simulator sickness nor on the game experience.",
+      "locator": "abstract"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T12:55:53Z",
+  "run": "2026-12-14-first-slice",
+  "predicate": "opposes",
+  "subject": "finding/suwandi-2024-105-fps",
+  "object": "claim/higher-frame-rate-less-sickness",
+  "confidence": 0.2,
+  "reason": "Sickness rose at the highest rate tested. I could only read the abstract, which gives no numbers or sample size."
+}

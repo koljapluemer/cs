@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T12:55:53Z",
+  "run": "2026-12-14-first-slice",
+  "predicate": "red-flag",
+  "subject": "paper/josupeit-2023",
+  "flag": "reporting-inconsistency",
+  "reason": "The published abstract says 124 people were recruited. The paper itself says 122. Both arrive at 110 analysed.",
+  "evidence": [
+    {
+      "source": "paper/josupeit-2023",
+      "quote": "A total of 122 participants volunteered for this study.",
+      "locator": "p. 2, Participants"
+    },
+    {
+      "source": "paper/josupeit-2023",
+      "quote": "A total of 124 participants were recruited, of which 110 were eligible for the analyses",
+      "locator": "abstract on the publisher's page"
+    }
+  ]
+}

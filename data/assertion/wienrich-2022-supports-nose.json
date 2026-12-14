@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T12:55:53Z",
+  "run": "2026-12-14-first-slice",
+  "predicate": "supports",
+  "subject": "finding/wienrich-2022-nausea",
+  "object": "claim/nose-reduces-sickness",
+  "confidence": 0.2,
+  "reason": "Points towards a benefit, but the two-tailed p is 0.09 and I know this result only through a paper that criticises it."
+}

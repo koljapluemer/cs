@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T12:55:53Z",
+  "run": "2026-12-14-first-slice",
+  "label": "Wienrich et al. 2018",
+  "title": "A Virtual Nose as a Rest-Frame - The Impact on Simulator Sickness and Game Experience",
+  "doi": "10.1109/vs-games.2018.8493408",
+  "year": 2018,
+  "venue": "venue/vs-games",
+  "authors": [
+    {
+      "person": "person/carolin-wienrich",
+      "org": "org/university-of-wuerzburg"
+    },
+    {
+      "person": "person/christine-katharina-weidner",
+      "org": "org/technische-universitat-berlin"
+    },
+    {
+      "person": "person/celina-schatto",
+      "org": "org/htw-berlin"
+    },
+    {
+      "person": "person/david-obremski",
+      "org": "org/technische-universitat-berlin"
+    },
+    {
+      "person": "person/johann-habakuk-israel",
+      "org": "org/university-of-wuerzburg"
+    }
+  ],
+  "funding": "not reported",
+  "preregistered": "not reported",
+  "read": "abstract only",
+  "foundVia": "OpenAlex: virtual nose rest frame virtual reality sickness"
+}
