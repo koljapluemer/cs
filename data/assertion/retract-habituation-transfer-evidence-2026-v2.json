@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T15:12:40Z",
+  "run": "2026-12-14-retire-interpretations",
+  "predicate": "retracts",
+  "subject": "interpretation/habituation-transfer-evidence-2026-v2",
+  "reason": "Not because it is wrong. Written summaries of the evidence are no longer kept as records, because they go out of date as evidence is added. Conclusions should come from the findings, claims and links themselves."
+}
