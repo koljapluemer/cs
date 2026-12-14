@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "assertion/explanation-nose-headset",
+  "predicate": "possible-explanation",
+  "subject": "assertion/conflict-wienrich-2018-yip-2024",
+  "reason": "Different headsets: Oculus Rift DK2 in Wienrich et al. (2018), HTC Vive in Yip et al. (2024). Neither study tests whether that matters."
+}

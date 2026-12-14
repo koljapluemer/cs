@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "finding/chen-2026-headset-transfer",
+  "label": "Five days of watching pitch motion on a screen reduced cybersickness on a later VR headset rollercoaster",
+  "paper": "paper/chen-2026-v2",
+  "study": "chen-2026",
+  "readFrom": "full text",
+  "comparison": "Five days of screen-based pitch training vs no intervening training",
+  "measure": "Post-ride Simulator Sickness Questionnaire (SSQ)",
+  "n": 26,
+  "design": "Randomized two-group pre/post study",
+  "exposure": "Five 16-min training exposures and two 11-min 30-s headset tests",
+  "headset": "Oculus Quest 2",
+  "task": "Watch an Epic Roller Coasters simulation",
+  "result": "Group-by-time interaction F(1,24) = 5.574, p = .0267. Mean SSQ changed from 52.35 to 22.51 after training and from 32.03 to 28.88 in controls.",
+  "evidence": [
+    {
+      "source": "paper/chen-2026-v2",
+      "quote": "F(1, 24) = 5.574, p = 0.0267",
+      "locator": "§3.3, Fig. 4"
+    }
+  ]
+}

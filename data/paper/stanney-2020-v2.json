@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "paper/stanney-2020",
+  "label": "Stanney et al. (2020) · Headset lens spacing and recovery from cybersickness",
+  "title": "Virtual Reality Is Sexist: But It Does Not Have to Be",
+  "doi": "10.3389/frobt.2020.00004",
+  "year": 2020,
+  "venue": "venue/frontiers-in-robotics-and-ai",
+  "authors": [
+    {
+      "person": "person/kay-stanney",
+      "org": "org/design-interactive-inc"
+    },
+    {
+      "person": "person/cali-fidopiastis",
+      "org": "org/design-interactive-inc"
+    },
+    {
+      "person": "person/linda-foster",
+      "org": "org/lockheed-martin"
+    }
+  ],
+  "funding": "not reported",
+  "preregistered": "not reported",
+  "read": "full text",
+  "foundVia": "Backward citation from Yip et al. (2024) and targeted headset-fit search. Publisher PDF."
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "finding/nie-2025-vignette-discomfort",
+  "label": "A black vignette did not clearly reduce cybersickness discomfort during joystick travel through a VR obstacle course",
+  "paper": "paper/nie-2025-v2",
+  "study": "nie-2025",
+  "readFrom": "full text",
+  "comparison": "Black vignette vs unrestricted view",
+  "measure": "Average Discomfort Score (ADS)",
+  "n": 60,
+  "design": "Three between-subjects groups",
+  "exposure": "About 25 min planned",
+  "headset": "Meta Quest 2 via Oculus Link",
+  "task": "Joystick travel along paths with turns and obstacles",
+  "result": "Average discomfort was 4.63 with the black vignette and 4.53 with unrestricted view (p = .86, d = .05).",
+  "evidence": [
+    {
+      "source": "paper/nie-2025-v2",
+      "quote": "Restrictor and Control’s ADS ratings were not significantly different",
+      "locator": "§5.2.1"
+    }
+  ]
+}

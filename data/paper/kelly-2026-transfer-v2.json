@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "paper/kelly-2026-transfer",
+  "label": "Kelly et al. (2026) · Transfer of cybersickness habituation across VR games",
+  "title": "Cybersickness Abatement From Repeated Exposure Generalizes Across Experiences",
+  "doi": "10.1109/TVCG.2026.3659810",
+  "year": 2026,
+  "venue": "venue/ieee-transactions-on-visualization-and-computer-graphics",
+  "authors": [
+    {
+      "person": "person/jonathan-w-kelly",
+      "org": "org/iowa-state-university"
+    },
+    {
+      "person": "person/taylor-a-doty",
+      "org": "org/iowa-state-university"
+    },
+    {
+      "person": "person/michael-c-dorneich",
+      "org": "org/iowa-state-university"
+    },
+    {
+      "person": "person/stephen-b-gilbert",
+      "org": "org/iowa-state-university"
+    }
+  ],
+  "funding": [
+    "U.S. National Science Foundation (2309990)"
+  ],
+  "preregistered": "not reported",
+  "read": "full text",
+  "foundVia": "Targeted search for cross-game habituation and forward citation of Palmisano and Constable. Full OSF author manuscript (n3xh6_v4)."
+}

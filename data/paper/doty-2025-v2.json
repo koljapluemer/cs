@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "paper/doty-2025",
+  "label": "Doty et al. (2025) · Habituation to cybersickness while using a vignette",
+  "title": "Cybersickness Abatement From Repeated Exposure to VR With Reduced Discomfort",
+  "doi": "10.1109/TVCG.2024.3483070",
+  "year": 2025,
+  "venue": "venue/ieee-transactions-on-visualization-and-computer-graphics",
+  "authors": [
+    {
+      "person": "person/taylor-a-doty",
+      "org": "org/iowa-state-university"
+    },
+    {
+      "person": "person/jonathan-w-kelly",
+      "org": "org/iowa-state-university"
+    },
+    {
+      "person": "person/stephen-b-gilbert",
+      "org": "org/iowa-state-university"
+    },
+    {
+      "person": "person/michael-c-dorneich",
+      "org": "org/iowa-state-university"
+    }
+  ],
+  "funding": [
+    "U.S. National Science Foundation (2309990)"
+  ],
+  "preregistered": "not reported",
+  "read": "full text",
+  "foundVia": "Targeted search for habituation during mitigated exposure. Full OSF author manuscript (4mujq)."
+}

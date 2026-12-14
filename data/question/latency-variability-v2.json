@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "question/latency-variability",
+  "label": "Do latency spikes or dropped frames in headset VR increase cybersickness at the same average latency and frame rate?",
+  "note": "Injected tracking latency spikes increased cybersickness in an HTC Vive experiment by Stauffert et al. (2018). Comparisons at matched average delay and delivered frame rate could separate temporal variability from total delay."
+}

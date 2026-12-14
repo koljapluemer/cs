@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "assertion/measurement-habituation-related",
+  "predicate": "related-question",
+  "subject": "question/cybersickness-questionnaires",
+  "object": "question/vr-habituation",
+  "reason": "In Kelly et al. (2026), whether practice in one VR game reduced cybersickness in another depended on the questionnaire: the Fast Motion Sickness Scale (FMS) and the Simulator Sickness Questionnaire (SSQ) led to different conclusions."
+}

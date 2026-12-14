@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "finding/van-gemert-2024-walking",
+  "label": "Across the literature, one-to-one walking in VR generally had lower cybersickness scores than redirected walking",
+  "paper": "paper/van-gemert-2024-v2",
+  "study": "van-gemert-2024",
+  "readFrom": "full text",
+  "comparison": "Isometric walking vs categories of redirected physical walking across the literature",
+  "measure": "Simulator Sickness Questionnaire (SSQ) and other reported VR sickness measures",
+  "n": "not reported",
+  "design": "Systematic review of 96 papers (2016–2022) with meta-analysis",
+  "exposure": "not reported",
+  "headset": "not reported",
+  "task": "Physical walking in tracked VR space",
+  "result": "The review found generally lower reported SSQ scores with one-to-one walking than with non-isometric redirection. Estimates and measurement practices varied by technique.",
+  "evidence": [
+    {
+      "source": "paper/van-gemert-2024-v2",
+      "quote": "overall low SSQ scores for isometric walking but higher for non-isometric redirected walking techniques",
+      "locator": "Pre-revision manuscript, dissertation chapter 8, §8.6"
+    }
+  ]
+}

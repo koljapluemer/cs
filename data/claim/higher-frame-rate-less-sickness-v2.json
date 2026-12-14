@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "claim/higher-frame-rate-less-sickness",
+  "label": "Raising the frame rate of headset VR above 60 fps reduces cybersickness"
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "finding/nie-2026-vignette-homing",
+  "label": "A vignette that narrows the view during VR movement made people less accurate at pointing back to their starting place",
+  "paper": "paper/nie-2026-path-integration-v2",
+  "study": "nie-2026-path-integration",
+  "readFrom": "full text",
+  "comparison": "Dynamic field-of-view restriction (vignette) and peripheral teleportation vs unrestricted baseline",
+  "measure": "Distance from reported to true origin",
+  "n": 47,
+  "design": "Preregistered within-subject comparison",
+  "exposure": "not reported",
+  "headset": "Meta Quest 3",
+  "task": "Joystick navigation of two triangle legs, then point to the origin",
+  "result": "Median distance error was 6.22 m with restriction vs 5.77 m in control (reported p = .04). Peripheral teleportation differed significantly from neither condition (p = .42 for both contrasts).",
+  "evidence": [
+    {
+      "source": "paper/nie-2026-path-integration-v2",
+      "quote": "made significantly larger homing errors with the FOV restrictor than in the control condition",
+      "locator": "Abstract and §4.1, Fig. 5"
+    }
+  ]
+}

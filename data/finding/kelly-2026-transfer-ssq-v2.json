@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "finding/kelly-2026-transfer-ssq",
+  "label": "Cybersickness after a VR survival game was lower following practice with a VR puzzle game, and less clearly so with a VR climbing game",
+  "paper": "paper/kelly-2026-transfer-v2",
+  "study": "kelly-2026-transfer",
+  "readFrom": "full text",
+  "comparison": "Three prior sessions of Climb 2 or Shadow Point vs no prior sessions",
+  "measure": "Post-game Simulator Sickness Questionnaire (SSQ) total",
+  "n": 187,
+  "design": "Three-group comparison at the target session with repeated measures in two groups and covariate adjustment",
+  "exposure": "Up to 20 min per session on separate days",
+  "headset": "Meta Quest headset",
+  "task": "Play Jurassic World Aftermath on the target day",
+  "result": "The omnibus condition effect was p = .048, partial η² = .033. The report identifies lower total SSQ versus control after Shadow Point only.",
+  "evidence": [
+    {
+      "source": "paper/kelly-2026-transfer-v2",
+      "quote": "but only in the Repeated Exposure: Shadow Point condition",
+      "locator": "§§4.4.3 and 5, Fig. 6"
+    }
+  ]
+}

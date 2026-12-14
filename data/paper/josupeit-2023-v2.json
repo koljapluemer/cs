@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "paper/josupeit-2023",
+  "label": "Josupeit (2023) · Virtual nose against cybersickness",
+  "title": "Does Pinocchio get Cybersickness? The Mitigating Effect of a Virtual Nose on Cybersickness",
+  "doi": "10.54941/ahfe1004445",
+  "year": 2023,
+  "venue": "venue/ahfe-international-conference-proceedings",
+  "authors": [
+    {
+      "person": "person/judith-josupeit",
+      "org": "org/technische-universitat-dresden"
+    }
+  ],
+  "funding": "not reported",
+  "preregistered": "not reported",
+  "read": "full text",
+  "foundVia": "OpenAlex: virtual nose cybersickness"
+}

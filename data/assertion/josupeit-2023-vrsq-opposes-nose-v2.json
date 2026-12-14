@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "assertion/josupeit-2023-vrsq-opposes-nose",
+  "predicate": "opposes",
+  "subject": "finding/josupeit-2023-vrsq-v2",
+  "object": "claim/nose-reduces-sickness-v2",
+  "confidence": 0.6,
+  "reason": "With 110 people, larger than the study by Yip et al. (2024), and nearly identical change in both groups. It gives no effect size or interval, so a small benefit isn’t ruled out."
+}

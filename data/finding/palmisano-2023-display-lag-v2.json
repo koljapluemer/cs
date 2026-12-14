@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "finding/palmisano-2023-display-lag",
+  "label": "Added display lag in a VR headset increased cybersickness during head rotation",
+  "paper": "paper/palmisano-2023-v2",
+  "study": "palmisano-2023",
+  "readFrom": "full text",
+  "comparison": "Six levels of added motion-to-photon lag, 0 to 222 ms above a roughly 4 ms baseline",
+  "measure": "Fast Motion Sickness Scale (FMS)",
+  "n": 21,
+  "design": "Within-subjects",
+  "exposure": "36 trials, 12 s each",
+  "headset": "Oculus Rift CV1",
+  "task": "Seated head rotations at two speeds around yaw, pitch and roll",
+  "result": "Mean sickness was 1.09 at about 4 ms, 2.14 at 48 ms and 4.33 at 93 ms. Both adjacent differences had corrected p < .0001.",
+  "evidence": [
+    {
+      "source": "paper/palmisano-2023-v2",
+      "quote": "48 ms lag produced significantly higher cybersickness ratings than",
+      "locator": "Results, Cybersickness severity ratings; Figure 7"
+    }
+  ]
+}

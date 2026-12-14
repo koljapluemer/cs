@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "question/vignette-spatial-updating",
+  "label": "How do vignettes and peripheral teleportation, two techniques against cybersickness, affect how well VR users keep track of their position while moving?",
+  "note": "Keeping track of one’s own position and orientation while moving is called spatial updating. A vignette masks peripheral vision during virtual movement. Peripheral teleportation shows a stable view of the virtual scene there instead."
+}

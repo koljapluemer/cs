@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "interpretation/causes-evidence-2026",
+  "label": "What experiments show about the causes of cybersickness in headset VR",
+  "about": "question/causes-of-cybersickness",
+  "text": "Adding delay between head movement and the headset’s image update increased cybersickness in a controlled experiment (Palmisano et al. 2023). Ratings also rose over time in VR navigation trials (Clifton and Palmisano 2019). Postural sway measured before VR predicted cybersickness in one experiment (Arcioni et al. 2019), with no clear association in two other samples (Widdowson et al. 2021). Whether a mismatch between the headset’s focal distance and binocular depth causes cybersickness remains uncertain, because the experiment that tested it with a near target used different visual content in its baseline (Johnson et al. 2026).",
+  "reliesOn": [
+    "finding/palmisano-2023-display-lag-v2",
+    "finding/clifton-2019-session-time",
+    "finding/arcioni-2019-baseline-sway-v2",
+    "finding/widdowson-2021-sway-1-v2",
+    "finding/widdowson-2021-sway-2-v2",
+    "finding/johnson-2026-focus-conflict-v2"
+  ]
+}

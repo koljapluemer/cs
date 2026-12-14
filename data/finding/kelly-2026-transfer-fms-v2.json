@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "finding/kelly-2026-transfer-fms",
+  "label": "Practicing either of two VR games reduced cybersickness at the end of a session in a third VR game",
+  "paper": "paper/kelly-2026-transfer-v2",
+  "study": "kelly-2026-transfer",
+  "readFrom": "full text",
+  "comparison": "Three prior sessions of Climb 2 or Shadow Point vs no prior sessions",
+  "measure": "Final Fast Motion Sickness Scale (FMS)",
+  "n": 187,
+  "design": "Three-group comparison at the target session with repeated measures in two groups and covariate adjustment",
+  "exposure": "Up to 20 min per session on separate days",
+  "headset": "Meta Quest headset",
+  "task": "Play Jurassic World Aftermath on the target day",
+  "result": "Final FMS was lower after Climb 2 (p = .036) and after Shadow Point (p = .045) than in single-exposure controls.",
+  "evidence": [
+    {
+      "source": "paper/kelly-2026-transfer-v2",
+      "quote": "evidenced by lower FMS ratings on Day 4 in both Repeated Exposure conditions",
+      "locator": "§§4.4.1 and 5, Fig. 4"
+    }
+  ]
+}

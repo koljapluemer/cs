@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "finding/widdowson-2021-speed-2",
+  "label": "Simulated rotation in VR caused no clearly different cybersickness at constant than at variable speed",
+  "paper": "paper/widdowson-2021-v2",
+  "study": "widdowson-2021-exp-2",
+  "readFrom": "full text",
+  "comparison": "Constant, ramp and polynomial speed profiles of simulated motion",
+  "measure": "Simulator Sickness Questionnaire (SSQ)",
+  "n": 24,
+  "design": "Counterbalanced within-subjects trials",
+  "exposure": "2 min per trial",
+  "headset": "HTC Vive",
+  "task": "Passively view simulated rotational motion while standing",
+  "result": "Simulator Sickness Questionnaire scores did not differ significantly among the three speed profiles.",
+  "evidence": [
+    {
+      "source": "paper/widdowson-2021-v2",
+      "quote": "no significant differences were observed between the three speed profiles",
+      "locator": "Abstract; experiment 2"
+    }
+  ]
+}

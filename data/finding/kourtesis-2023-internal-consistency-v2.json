@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "finding/kourtesis-2023-internal-consistency",
+  "label": "The cybersickness questionnaire CSQ-VR had higher total-score internal consistency than the SSQ and VRSQ in 39 people after VR rides",
+  "paper": "paper/kourtesis-2023-v2",
+  "study": "kourtesis-2023",
+  "readFrom": "full text",
+  "comparison": "Cybersickness in Virtual Reality Questionnaire (CSQ-VR) vs Simulator Sickness Questionnaire (SSQ) and Virtual Reality Sickness Questionnaire (VRSQ) in the same sample",
+  "measure": "Cronbach’s α",
+  "n": 39,
+  "design": "Within-sample psychometric comparison",
+  "exposure": "Three VR rides",
+  "headset": "HTC Vive Pro Eye",
+  "task": "Standing rides with linear and angular accelerations",
+  "result": "Total-score α was .865 for CSQ-VR, .810 for SSQ, and .806 for VRSQ. The ranking varied by subscale.",
+  "evidence": [
+    {
+      "source": "paper/kourtesis-2023-v2",
+      "quote": "CSQ-VR demonstrated substantially better internal consistency than both SSQ and VRSQ",
+      "locator": "Abstract and Table 3"
+    }
+  ]
+}

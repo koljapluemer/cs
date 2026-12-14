@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "paper/nie-2026-washout",
+  "label": "Nie et al. (2026) · Meta-analysis of washout periods in cybersickness experiments",
+  "title": "Revenge of the Sick: A Meta-Analysis of Washout Periods in Cybersickness Research",
+  "doi": "10.1109/TVCG.2026.3704898",
+  "year": 2026,
+  "venue": "venue/ieee-transactions-on-visualization-and-computer-graphics",
+  "authors": [
+    {
+      "person": "person/tongyu-nie",
+      "org": "org/university-of-minnesota"
+    },
+    {
+      "person": "person/ville-cantory",
+      "org": "org/university-of-minnesota"
+    },
+    {
+      "person": "person/courtney-hutton-pospick",
+      "org": "org/university-of-minnesota"
+    },
+    {
+      "person": "person/danhua-zhang",
+      "org": "org/university-of-minnesota"
+    },
+    {
+      "person": "person/haoyu-tan",
+      "org": "org/university-of-minnesota"
+    },
+    {
+      "person": "person/sam-adeniyi",
+      "org": "org/university-of-minnesota"
+    },
+    {
+      "person": "person/fei-wu",
+      "org": "org/university-of-minnesota"
+    },
+    {
+      "person": "person/daniel-zielasko",
+      "org": "org/technical-university-of-denmark"
+    },
+    {
+      "person": "person/isayas-berhe-adhanom",
+      "org": "org/texas-state-university"
+    },
+    {
+      "person": "person/evan-suma-rosenberg",
+      "org": "org/university-of-minnesota"
+    }
+  ],
+  "funding": [
+    "University of Minnesota Doctoral Dissertation Fellowship",
+    "University of Minnesota President’s Postdoctoral Fellowship"
+  ],
+  "preregistered": "not reported",
+  "read": "full text",
+  "foundVia": "Forward citation search from headset mitigation papers. Full accepted manuscript via DTU Orbit."
+}

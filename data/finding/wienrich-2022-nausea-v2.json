@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "finding/wienrich-2022-nausea",
+  "label": "A virtual nose reduced nausea in a VR game, but significantly only in a one-tailed test",
+  "paper": "paper/wienrich-2022-v2",
+  "study": "wienrich-2022",
+  "readFrom": "another paper",
+  "comparison": "Virtual nose (2 groups, n = 20) vs no nose (n = 10)",
+  "measure": "Simulator Sickness Questionnaire (SSQ) nausea",
+  "n": 30,
+  "design": "Between subjects",
+  "exposure": "not reported",
+  "headset": "not reported",
+  "task": "Virtual reality game",
+  "result": "Less nausea with a virtual nose: d = 0.52, p = 0.09 two-tailed, as described by Yip et al. (2024).",
+  "evidence": [
+    {
+      "source": "paper/yip-2024-v2",
+      "quote": "the effect of the virtual nose on SSQ-nausea in the main experiment was only significant if a one-tailed test was used (p = 0.09 for a two-tailed test), which the authors did not justify",
+      "locator": "Introduction"
+    },
+    {
+      "source": "paper/yip-2024-v2",
+      "quote": "the effect size of the difference reported by Wienrich et al. (2022) was d = 0.52. The sample sizes used by Wienrich et al. (2022), n = 20 for the nose-present groups, and n = 10 for the nose-absent group",
+      "locator": "Introduction"
+    }
+  ]
+}

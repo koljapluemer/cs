@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "claim/any-head-fixed-reference",
+  "label": "Any visual reference fixed to the head in VR reduces cybersickness as well as a virtual nose does",
+  "note": "Testing this needs a study that compares a virtual nose with another head-fixed object."
+}

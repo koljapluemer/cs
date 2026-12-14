@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "finding/stauffert-2018-latency-jitter",
+  "label": "Adding intermittent tracking delays increased cybersickness during a visual search task in headset VR",
+  "paper": "paper/stauffert-2018-v2",
+  "study": "stauffert-2018",
+  "readFrom": "full text",
+  "comparison": "Injected latency jitter during visual search vs no added jitter",
+  "measure": "Pre-to-post Simulator Sickness Questionnaire (SSQ) total and subscales",
+  "n": 41,
+  "design": "Two groups with pre/post sickness assessments. Analyses excluded four participants with high baseline sickness.",
+  "exposure": "9.5 min of search after 5 min acclimatization",
+  "headset": "HTC Vive",
+  "task": "Find colored spheres by moving and turning the head",
+  "result": "The total SSQ comparison favored the control (reported p < .041, generalized η² = .102). Disorientation differed significantly, while nausea and oculomotor scores did not.",
+  "evidence": [
+    {
+      "source": "paper/stauffert-2018-v2",
+      "quote": "We found a significant increase in self-reported simulator sickness.",
+      "locator": "Abstract and §7"
+    }
+  ]
+}

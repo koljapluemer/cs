@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "finding/qi-2024-vignette-blur",
+  "label": "Neither a vignette nor dynamic blur measurably reduced cybersickness in three seated VR tasks",
+  "paper": "paper/qi-2024-v2",
+  "study": "qi-2024",
+  "readFrom": "full text",
+  "comparison": "Dynamic vignette, dynamic blur and no mitigation",
+  "measure": "Simulator Sickness Questionnaire (SSQ)",
+  "n": 18,
+  "design": "Within-subjects, counterbalanced mitigation order",
+  "exposure": "not reported",
+  "headset": "HTC Vive Pro",
+  "task": "Mouse-controlled view rotation for tracking, pattern recognition and a memory task",
+  "result": "The study found no significant sickness differences across mitigation conditions in any of the three tasks.",
+  "evidence": [
+    {
+      "source": "paper/qi-2024-v2",
+      "quote": "an absence of mitigation effects on CS among all conditions of the within-subject factor",
+      "locator": "§5.1"
+    }
+  ]
+}

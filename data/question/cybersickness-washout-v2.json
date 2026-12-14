@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "question/cybersickness-washout",
+  "label": "How long do breaks need to be between conditions in cybersickness experiments?",
+  "note": "A washout is the break that lets symptoms from one VR condition fade before the next. Experiments could compare waiting until symptoms have recovered with fixed intervals, especially between 15 minutes and the next day."
+}

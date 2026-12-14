@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "interpretation/virtual-nose-claude",
+  "label": "No good evidence that a virtual nose generally reduces cybersickness in VR, but I couldn’t read the positive studies in full",
+  "about": "question/virtual-nose-v2",
+  "reliesOn": [
+    "finding/wienrich-2018-nose-v2",
+    "finding/wienrich-2018-salience-v2",
+    "finding/wienrich-2022-nausea-v2",
+    "finding/josupeit-2023-vrsq-v2",
+    "finding/josupeit-2023-misc-v2",
+    "finding/yip-2024-fms-v2",
+    "finding/yip-2024-ssq-v2"
+  ],
+  "text": "The two studies of a virtual nose that I could read in full both find no reduction in cybersickness, with different designs: 110 people between groups (Josupeit 2023), and 32 people tested twice (Yip et al. 2024). The positive results I found come from one research group (Wienrich et al. 2018 and 2022), and I could read neither of those papers in full. Yip et al. also mention an earlier positive report by Whittinghill et al. (2015), which is unpublished and not considered in this assessment.\n\nThis doesn’t show that a virtual nose never helps. Yip et al. can’t rule out a reduction of up to about a quarter, and none of these studies compares a virtual nose with another head-fixed object, so nothing says whether the nose itself matters.\n\nReading Wienrich et al. 2018 and 2022 in full would change this picture the most."
+}

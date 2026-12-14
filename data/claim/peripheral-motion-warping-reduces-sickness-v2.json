@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "claim/peripheral-motion-warping-reduces-sickness",
+  "label": "Warping the peripheral image in a VR headset according to gaze can reduce cybersickness relative to unaltered rendering."
+}

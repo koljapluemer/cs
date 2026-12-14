@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "question/habituation-retention",
+  "label": "How long does habituation to cybersickness last after someone stops practicing in VR, including its transfer to other VR experiences?",
+  "note": "Experiments could give groups the same VR practice schedule and retest them after different delays, tracking withdrawal and cybersickness symptoms as well as session completion."
+}

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "interpretation/vignette-spatial-updating-2026",
+  "label": "A vignette against cybersickness made VR users worse at pointing back to their starting place",
+  "about": "question/vignette-spatial-updating-v2",
+  "text": "In a preregistered VR experiment, participants traveled two legs of a triangle by joystick and then pointed to their starting place (Nie et al. 2026). Their errors were larger with a vignette that narrows the field of view during movement. The estimate for peripheral teleportation, which keeps the peripheral view stable instead, was inconclusive. What these techniques cost in landmark-based navigation and spatial memory remains open. The triangle experiment itself did not establish that either technique reduced cybersickness.",
+  "reliesOn": [
+    "finding/nie-2026-vignette-homing-v2",
+    "finding/nie-2025-rest-frame-ssq-v2"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "finding/josupeit-2023-misc",
+  "label": "A virtual nose had no significant effect on cybersickness during 10 minutes in a virtual city, in 110 people",
+  "paper": "paper/josupeit-2023-v2",
+  "study": "josupeit-2023",
+  "readFrom": "full text",
+  "comparison": "Virtual nose vs no nose",
+  "measure": "Misery Scale (MISC), every 2 min",
+  "n": 110,
+  "design": "Between subjects, matched on gender and VR experience",
+  "exposure": "10 min",
+  "headset": "HTC Vive",
+  "task": "Collecting checkpoints in a virtual city, steering with controller and head",
+  "result": "In the last interval, mean 1.36 with a nose and 1.75 without. No significant effect of the nose.",
+  "evidence": [
+    {
+      "source": "paper/josupeit-2023-v2",
+      "quote": "the main effect of treatment on the MISC or the process indicators did not reach significance (MATS(6,107) = 0.33, pBS = .87, n.s.)",
+      "locator": "Inference Statistics; means from Table 1"
+    }
+  ]
+}

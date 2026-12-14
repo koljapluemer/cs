@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "finding/palmisano-constable-2022-repeat",
+  "label": "A second session on the same VR rollercoaster produced less cybersickness in returning participants",
+  "paper": "paper/palmisano-constable-2022-v2",
+  "study": "palmisano-constable-2022",
+  "readFrom": "full text",
+  "comparison": "First vs second exposure to the same virtual rollercoaster",
+  "measure": "In-session sickness rating (0–20)",
+  "n": 28,
+  "design": "Repeated measures across two consecutive days",
+  "exposure": "15 min per exposure",
+  "headset": "Oculus Rift CV1",
+  "task": "Watch the same virtual rollercoaster ride while seated",
+  "result": "Sickness ratings were lower on day 2 (p = .008, partial η² = .234). Four of 34 recruits dropped out due to severe sickness and two who stayed well were excluded.",
+  "evidence": [
+    {
+      "source": "paper/palmisano-constable-2022-v2",
+      "quote": "the second exposure to the virtual rollercoaster produced less severe sickness",
+      "locator": "§3.2.1, Figure 4"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "question/cybersickness-withdrawal",
+  "label": "How often does cybersickness cause participants to quit VR experiments early, and how does their withdrawal affect the reported results?"
+}

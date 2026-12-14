@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "paper/widdowson-2021",
+  "label": "Widdowson et al. (2021) · Motion profiles, postural sway and cybersickness",
+  "title": "Assessing Postural Instability and Cybersickness Through Linear and Angular Displacement",
+  "doi": "10.1177/0018720819881254",
+  "year": 2021,
+  "venue": "venue/human-factors",
+  "authors": [
+    {
+      "person": "person/christopher-widdowson",
+      "org": "org/university-of-illinois-urbana-champaign"
+    },
+    {
+      "person": "person/israel-becerra",
+      "org": "org/university-of-illinois-urbana-champaign"
+    },
+    {
+      "person": "person/cameron-merrill",
+      "org": "org/university-of-illinois-urbana-champaign"
+    },
+    {
+      "person": "person/ranxiao-frances-wang",
+      "org": "org/university-of-illinois-urbana-champaign"
+    },
+    {
+      "person": "person/steven-lavalle",
+      "org": "org/university-of-illinois-urbana-champaign"
+    }
+  ],
+  "funding": [
+    "U.S. National Science Foundation (1528036, 1830639, 1548409)",
+    "CONACyT (277028, project 745)"
+  ],
+  "preregistered": "not reported",
+  "read": "full text",
+  "foundVia": "Citation tracing from Ang and Quarles (2023). Full author manuscript from NSF PAR."
+}

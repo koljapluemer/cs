@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "assertion/combine-vignette-and-snap-turn-related-field-of-view",
+  "predicate": "related-question",
+  "subject": "question/combine-vignette-and-snap-turn",
+  "object": "question/field-of-view",
+  "reason": "Kelly et al. (2025) tested a vignette combined with snap turning, and also the vignette on its own."
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "finding/doty-2025-full-view-transfer",
+  "label": "Practicing a VR game with a field-of-view-narrowing vignette reduced cybersickness in a later session without it",
+  "paper": "paper/doty-2025-v2",
+  "study": "doty-2025",
+  "readFrom": "full text",
+  "comparison": "Three restricted-view sessions followed by a full-view session vs a single full-view session",
+  "measure": "Average Discomfort Score (ADS) and post-game Simulator Sickness Questionnaire (SSQ) total",
+  "n": 103,
+  "design": "Between-group target-day comparison of completers",
+  "exposure": "Up to 20 min per session on separate days",
+  "headset": "Oculus Quest 2",
+  "task": "Play Chapter 2 of Jurassic World Aftermath with a full field of view",
+  "result": "ADS was 1.64 vs 3.46 (d = 0.94), and SSQ total was 25.52 vs 50.73 (d = 0.75). Both planned one-tailed tests gave p < .001.",
+  "evidence": [
+    {
+      "source": "paper/doty-2025-v2",
+      "quote": "The total SSQ scores were significantly lower in the Repeated Exposure Condition",
+      "locator": "§5.3, Figs. 3–4"
+    }
+  ]
+}

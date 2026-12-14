@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "assertion/recovery-ipd-related",
+  "predicate": "related-question",
+  "subject": "question/cybersickness-recovery-v2",
+  "object": "question/headset-ipd-fit-v2",
+  "reason": "Stanney et al. (2020) studied how well a headset’s lens spacing fits the user, and measured symptoms during recovery."
+}

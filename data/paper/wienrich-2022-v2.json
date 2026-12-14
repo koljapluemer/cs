@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "paper/wienrich-2022",
+  "label": "Wienrich et al. (2022) · Virtual nose and repeated experience against simulator sickness in VR",
+  "title": "Repeated experience or a virtual nose to reduce simulator sickness? – Investigating prediction of the sensorial conflict theory and the rest-frame hypothesis in two virtual games",
+  "doi": "10.1016/j.entcom.2022.100514",
+  "year": 2022,
+  "venue": "venue/entertainment-computing",
+  "authors": [
+    {
+      "person": "person/carolin-wienrich",
+      "org": "org/university-of-wuerzburg"
+    },
+    {
+      "person": "person/david-obremski",
+      "org": "org/university-of-wuerzburg"
+    },
+    {
+      "person": "person/johann-habakuk-israel",
+      "org": "org/htw-berlin"
+    }
+  ],
+  "funding": "not reported",
+  "preregistered": "not reported",
+  "read": "not read",
+  "foundVia": "OpenAlex: virtual nose rest frame virtual reality sickness"
+}

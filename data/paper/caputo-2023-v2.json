@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "paper/caputo-2023",
+  "label": "Caputo et al. (2023) · Instant and animated teleportation in VR",
+  "title": "Eyes on Teleporting: Comparing Locomotion Techniques in Virtual Reality with Respect to Presence, Sickness and Spatial Orientation",
+  "doi": "10.1007/978-3-031-42286-7_31",
+  "year": 2023,
+  "venue": "venue/ifip-international-conference-on-human-computer-interaction-interact",
+  "authors": [
+    {
+      "person": "person/ariel-caputo",
+      "org": "org/university-of-verona"
+    },
+    {
+      "person": "person/massimo-zancanaro",
+      "org": "org/university-of-trento"
+    },
+    {
+      "person": "person/andrea-giachetti",
+      "org": "org/university-of-verona"
+    }
+  ],
+  "funding": [
+    "European Union NextGenerationEU (iNEST, ECS00000043)"
+  ],
+  "preregistered": "not reported",
+  "read": "full text",
+  "foundVia": "Targeted search for instant versus animated teleportation. Full author manuscript from arXiv."
+}

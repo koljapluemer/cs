@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "finding/widdowson-2021-sway-1",
+  "label": "Postural sway before VR did not clearly predict cybersickness from simulated straight-line motion",
+  "paper": "paper/widdowson-2021-v2",
+  "study": "widdowson-2021-exp-1",
+  "readFrom": "full text",
+  "comparison": "Baseline postural measures vs post-exposure sickness",
+  "measure": "Simulator Sickness Questionnaire (SSQ)",
+  "n": 24,
+  "design": "Exploratory regression within a repeated-measures study",
+  "exposure": "2 min per trial",
+  "headset": "HTC Vive",
+  "task": "Passively view simulated straight-line motion while standing",
+  "result": "The baseline postural measures were not significant predictors of total SSQ in this experiment.",
+  "evidence": [
+    {
+      "source": "paper/widdowson-2021-v2",
+      "quote": "none of the baseline postural measures could predict SSQ scores",
+      "locator": "Abstract; experiment 1"
+    }
+  ]
+}

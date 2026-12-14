@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "finding/fernandes-2016-vignette",
+  "label": "A field-of-view-narrowing vignette lowered cybersickness discomfort on participants’ first VR visit",
+  "paper": "paper/fernandes-2016-v2",
+  "study": "fernandes-2016",
+  "readFrom": "full text",
+  "comparison": "Dynamic field-of-view restriction vs unrestricted view on the first visit",
+  "measure": "Average Discomfort Score (ADS)",
+  "n": 24,
+  "design": "Two visits with counterbalanced conditions. First-visit comparison between groups.",
+  "exposure": "Until the last waypoint or early termination",
+  "headset": "Oculus Rift DK2",
+  "task": "Seated gamepad navigation in a virtual villa",
+  "result": "First-visit average discomfort favored the vignette in the 24-person analysis. The post-exposure SSQ comparison was nonsignificant (p = .370).",
+  "evidence": [
+    {
+      "source": "paper/fernandes-2016-v2",
+      "quote": "Comparing SSQ scores did not yield a significant difference",
+      "locator": "§7.1, Figure 9 and Table 1"
+    }
+  ]
+}

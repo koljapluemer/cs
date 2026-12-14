@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "claim/ipd-mismatch-associated-with-slower-recovery",
+  "label": "Being unable to match a VR headset’s lens spacing to the user’s eyes is associated with more lingering cybersickness."
+}

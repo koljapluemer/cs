@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:38:17Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "claim/latency-spikes-increase-sickness",
+  "label": "Adding brief tracking latency spikes can increase cybersickness during headset VR."
+}

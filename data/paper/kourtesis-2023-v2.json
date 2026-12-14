@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "paper/kourtesis-2023",
+  "label": "Kourtesis et al. (2023) · Validation of a cybersickness questionnaire",
+  "title": "Cybersickness in Virtual Reality Questionnaire (CSQ-VR): A Validation and Comparison against SSQ and VRSQ",
+  "doi": "10.3390/virtualworlds2010002",
+  "year": 2023,
+  "venue": "venue/virtual-worlds",
+  "authors": [
+    {
+      "person": "person/panagiotis-kourtesis",
+      "org": "org/university-of-edinburgh"
+    },
+    {
+      "person": "person/josie-linnell",
+      "org": "org/university-of-edinburgh"
+    },
+    {
+      "person": "person/rayaan-amir",
+      "org": "org/university-of-edinburgh"
+    },
+    {
+      "person": "person/ferran-argelaguet",
+      "org": "org/inria"
+    },
+    {
+      "person": "person/sarah-e-macpherson",
+      "org": "org/university-of-edinburgh"
+    }
+  ],
+  "funding": [
+    "University of Edinburgh School of Philosophy, Psychology and Language Sciences"
+  ],
+  "preregistered": "not reported",
+  "read": "full text",
+  "foundVia": "Targeted search for comparative measurement validation. Publisher PDF via University of Edinburgh."
+}

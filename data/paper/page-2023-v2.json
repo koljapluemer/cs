@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "paper/page-2023",
+  "label": "Page et al. (2023) · Vignette, airflow and vibration against cybersickness in virtual flight",
+  "title": "Identifying Strategies to Mitigate Cybersickness in Virtual Reality Induced by Flying with an Interactive Travel Interface",
+  "doi": "10.3390/mti7050047",
+  "year": 2023,
+  "venue": "venue/multimodal-technologies-and-interaction",
+  "authors": [
+    {
+      "person": "person/daniel-page",
+      "org": "org/university-of-canterbury"
+    },
+    {
+      "person": "person/robert-w-lindeman",
+      "org": "org/university-of-canterbury"
+    },
+    {
+      "person": "person/stephan-lukosch",
+      "org": "org/university-of-canterbury"
+    }
+  ],
+  "funding": [],
+  "preregistered": "not reported",
+  "read": "full text",
+  "foundVia": "Targeted search for nonvisual mitigation in headset VR. Publisher full text."
+}

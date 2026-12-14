@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "finding/lochner-2021-walking",
+  "label": "Natural walking in VR showed no clear cybersickness advantage over joystick steering",
+  "paper": "paper/lochner-2021-v2",
+  "study": "lochner-2021",
+  "readFrom": "full text",
+  "comparison": "Physical walking through overlapping virtual rooms vs joystick steering, arm-swinging and teleportation",
+  "measure": "Simulator Sickness Questionnaire (SSQ)",
+  "n": 25,
+  "design": "Within-subjects comparison, 15 tested at home and 10 in person",
+  "exposure": "Until task completion",
+  "headset": "Mixed tethered and untethered headsets",
+  "task": "Complete tasks inside four virtual houses",
+  "result": "Walking had lower mean sickness than joystick and arm-swinging, with nonsignificant comparisons. Teleportation had significantly lower sickness than both joystick and arm-swinging.",
+  "evidence": [
+    {
+      "source": "paper/lochner-2021-v2",
+      "quote": "none of these NW results were significant",
+      "locator": "§6, Discussion"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "interpretation/measurement-questionnaires-evidence-2026",
+  "label": "Different cybersickness questionnaires can give different answers",
+  "about": "question/cybersickness-questionnaires",
+  "text": "The Cybersickness in Virtual Reality Questionnaire (CSQ-VR) had higher total-score internal consistency than the Simulator Sickness Questionnaire (SSQ) or the Virtual Reality Sickness Questionnaire (VRSQ) in one sample of young adults exposed to VR headset rides (Kourtesis et al. 2023). When Kelly et al. (2026) tested whether practicing one VR game reduces cybersickness in another, final ratings on the Fast Motion Sickness Scale (FMS) suggested transfer from either practice game, while the SSQ supported transfer from only one. Open comparisons include how well the instruments detect change or distinguish symptom profiles in different VR tasks and in users who are more susceptible to cybersickness.",
+  "reliesOn": [
+    "finding/kourtesis-2023-internal-consistency-v2",
+    "finding/kelly-2026-transfer-fms-v2",
+    "finding/kelly-2026-transfer-ssq-v2"
+  ]
+}

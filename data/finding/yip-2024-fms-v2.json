@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "finding/yip-2024-fms",
+  "label": "A virtual nose had no significant effect on cybersickness during up to 12 minutes in a virtual forest, in 32 people tested with and without it",
+  "paper": "paper/yip-2024-v2",
+  "study": "yip-2024",
+  "readFrom": "full text",
+  "comparison": "Virtual nose vs no nose",
+  "measure": "Fast Motion Sickness Scale (FMS), the primary measure",
+  "n": 32,
+  "design": "Within subjects, on separate days",
+  "exposure": "Up to 12 min",
+  "headset": "HTC Vive",
+  "task": "Finding targets in a virtual forest, steering with a controller",
+  "result": "Mean 7.44 with a nose and 7.53 without, dz = −0.02, 95% credible interval −0.37 to 0.33.",
+  "evidence": [
+    {
+      "source": "paper/yip-2024-v2",
+      "quote": "no significant difference in the FMS mean score was observed between the nose-present condition (M = 7.438, SD = 4.655) and nose-absent condition (M = 7.531, SD = 5.477), t(31) = − 0.105, p = 0.917, dz = − 0.019",
+      "locator": "Results"
+    },
+    {
+      "source": "paper/yip-2024-v2",
+      "quote": "The estimated effect size was close to zero, dz = − 0.02, with a 95% credible interval [− 0.37, 0.33].",
+      "locator": "abstract"
+    }
+  ]
+}

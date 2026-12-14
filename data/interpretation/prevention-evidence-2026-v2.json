@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "interpretation/prevention-evidence-2026",
+  "label": "What studies show about preventing cybersickness in headset VR",
+  "about": "question/prevent-cybersickness",
+  "text": "Instant teleportation (Clifton and Palmisano 2019) and snap turning (Kelly et al. 2025) can reduce cybersickness during controller-driven movement in VR. Some participants still felt worse with teleportation than with steering. Vignettes, which narrow the field of view during virtual movement, helped in some VR tasks but not in others (Qi and Menozzi 2024). In one VR game, adding a vignette to snap turning worsened post-game cybersickness compared with snap turning alone (Kelly et al. 2025).\n\nThe systematic review by Ang and Quarles (2023) mapped 88 papers on reducing cybersickness. The abstract of the meta-analysis by Kim and Rhiu (2026) reports an exploratory pooled effect for field-of-view restriction (six studies, Hedges’ g = 0.48) and rates none of its 59 included studies as low risk of bias overall.",
+  "reliesOn": [
+    "finding/clifton-2019-teleport-v2",
+    "finding/kelly-2025-snap-turn-v2",
+    "finding/kelly-2025-combined-v2",
+    "finding/qi-2024-vignette-blur-v2",
+    "paper/ang-quarles-2023-v2",
+    "paper/kim-rhiu-2026-v2"
+  ]
+}

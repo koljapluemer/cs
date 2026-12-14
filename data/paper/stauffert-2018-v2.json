@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "paper/stauffert-2018",
+  "label": "Stauffert et al. (2018) · Latency jitter and simulator sickness in VR",
+  "title": "Effects of Latency Jitter on Simulator Sickness in a Search Task",
+  "doi": "10.1109/VR.2018.8446195",
+  "year": 2018,
+  "venue": "venue/ieee-conference-on-virtual-reality-and-3d-user-interfaces",
+  "authors": [
+    {
+      "person": "person/jan-philipp-stauffert",
+      "org": "org/university-of-wuerzburg"
+    },
+    {
+      "person": "person/florian-niebling",
+      "org": "org/university-of-wuerzburg"
+    },
+    {
+      "person": "person/marc-erich-latoschik",
+      "org": "org/university-of-wuerzburg"
+    }
+  ],
+  "funding": "not reported",
+  "preregistered": "not reported",
+  "read": "full text",
+  "foundVia": "Backward citation from Stauffert et al. (2020) latency review. Full manuscript from the University of Würzburg HCI group."
+}

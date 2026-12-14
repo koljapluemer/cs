@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "finding/wang-2023-second-task",
+  "label": "In a VR task of reading approaching symbols, 180 fps caused less cybersickness than 60 fps",
+  "paper": "paper/wang-2023-v2",
+  "study": "wang-2023",
+  "readFrom": "full text",
+  "comparison": "VR rendered at 60, 90, 120 and 180 fps",
+  "measure": "Simulator Sickness Questionnaire (SSQ) total severity, relative to before VR",
+  "n": 32,
+  "design": "Within subjects, counterbalanced frame rates",
+  "exposure": "not reported",
+  "headset": "Pimax 5K Super",
+  "task": "Reading a symbol that flies towards you",
+  "result": "Median 11.22 at 180 fps and 20.57 at 60 fps, p = 0.001. No other pair is reported as significant, including 120 vs 60 fps.",
+  "evidence": [
+    {
+      "source": "paper/wang-2023-v2",
+      "quote": "Post-hoc tests showed significant differences between 180fps and 60fps in Total Severity (Z = −3.233, p = 0.001; 180fps: Mdn = 11.22, 60fps: Mdn = 20.57)",
+      "locator": "p. 7, section 4.2.1"
+    }
+  ]
+}

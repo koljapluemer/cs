@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "finding/palmisano-2024-yaw-and-pitch",
+  "label": "Display lag in a VR headset increased cybersickness during both yaw and pitch head movements",
+  "paper": "paper/palmisano-2024-v2",
+  "study": "palmisano-2024",
+  "readFrom": "full text",
+  "comparison": "Matching-axis yaw or pitch lag and head rotation vs baseline lag",
+  "measure": "Fast Motion Sickness Scale (FMS)",
+  "n": 30,
+  "design": "Within-subjects, lag axis and head movement axis varied independently",
+  "exposure": "not reported",
+  "headset": "Oculus Rift CV1",
+  "task": "Seated head oscillations while viewing a wireframe room",
+  "result": "Cybersickness rose with lag during matched-axis head movements. Severity was similar for yaw and pitch in this setup.",
+  "evidence": [
+    {
+      "source": "paper/palmisano-2024-v2",
+      "quote": "both types of DVP appeared to produce similar experiences of cybersickness",
+      "locator": "§4, Discussion"
+    }
+  ]
+}

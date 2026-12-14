@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "paper/clifton-2019",
+  "label": "Clifton and Palmisano (2019) · Teleportation vs steering in VR",
+  "title": "Comfortable Locomotion in VR: Teleportation is Not a Complete Solution",
+  "doi": "10.1145/3359996.3364722",
+  "year": 2019,
+  "venue": "venue/acm-symposium-on-virtual-reality-software-and-technology",
+  "authors": [
+    {
+      "person": "person/jeremy-clifton",
+      "org": "org/university-of-wollongong"
+    },
+    {
+      "person": "person/stephen-palmisano",
+      "org": "org/university-of-wollongong"
+    }
+  ],
+  "funding": "not reported",
+  "preregistered": "not reported",
+  "read": "full text",
+  "foundVia": "Citation tracing from the teleportation literature. Full proceedings paper."
+}

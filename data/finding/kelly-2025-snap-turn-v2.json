@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "finding/kelly-2025-snap-turn",
+  "label": "Snap turning alone reduced cybersickness in the VR game Jurassic World Aftermath",
+  "paper": "paper/kelly-2025-v2",
+  "study": "kelly-2025",
+  "readFrom": "full text",
+  "comparison": "Snap turning alone vs smooth turning with no mitigation",
+  "measure": "Average Discomfort Score (ADS) and Simulator Sickness Questionnaire (SSQ)",
+  "n": 104,
+  "design": "Between-subjects 2 × 2 factorial study, 201 participants overall",
+  "exposure": "Up to 20 min",
+  "headset": "Meta Quest 2",
+  "task": "Explore and solve puzzles in Jurassic World Aftermath",
+  "result": "Both in-game average discomfort and post-game SSQ were lower (p < .001 for each comparison).",
+  "evidence": [
+    {
+      "source": "paper/kelly-2025-v2",
+      "quote": "higher ADS than snap turn only",
+      "locator": "§§5.1–5.2, Table 1"
+    }
+  ]
+}

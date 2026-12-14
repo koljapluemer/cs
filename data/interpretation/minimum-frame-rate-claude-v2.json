@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "interpretation/minimum-frame-rate-claude",
+  "label": "Frame rates above 60 fps look better for avoiding cybersickness in headset VR, but 120 fps isn’t an established threshold",
+  "about": "question/minimum-frame-rate-v2",
+  "reliesOn": [
+    "finding/wang-2023-fruit-cutting-v2",
+    "finding/wang-2023-second-task-v2",
+    "finding/suwandi-2024-15-fps-v2",
+    "finding/suwandi-2024-105-fps-v2",
+    "finding/katsigiannis-2018-frame-rate-v2"
+  ],
+  "text": "Of the three studies considered, the best one (Wang et al. 2023) finds less cybersickness at 120 or 180 fps than at 60 fps, depending on the VR task. It reports no significant difference in cybersickness between 90 fps and any other rate, so it doesn’t show that 90 fps is too low.\n\nBelow 60 fps, the other two studies disagree, and both are weak for this question: I could only read Suwandi et al. (2024) as an abstract, and Katsigiannis et al. (2018) used 60-second exposures.\n\nNone of the three can say what frame rate avoids cybersickness altogether. That also depends on content, latency and the person, which these studies don’t vary."
+}

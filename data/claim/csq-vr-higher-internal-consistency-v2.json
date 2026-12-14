@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "claim/csq-vr-higher-internal-consistency",
+  "label": "For VR headset rides, the Cybersickness in Virtual Reality Questionnaire (CSQ-VR) has higher internal consistency than the Simulator Sickness Questionnaire (SSQ) and the Virtual Reality Sickness Questionnaire (VRSQ)."
+}

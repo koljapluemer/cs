@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "finding/wang-2023-fruit-cutting",
+  "label": "In a VR fruit-cutting game, 120 fps caused less cybersickness than 60 fps",
+  "paper": "paper/wang-2023-v2",
+  "study": "wang-2023",
+  "readFrom": "full text",
+  "comparison": "VR rendered at 60, 90, 120 and 180 fps",
+  "measure": "Simulator Sickness Questionnaire (SSQ) total severity, relative to before VR",
+  "n": 32,
+  "design": "Within subjects, counterbalanced frame rates",
+  "exposure": "not reported",
+  "headset": "Pimax 5K Super",
+  "task": "Cutting flying fruit",
+  "result": "Median 11.22 at 120 fps and 31.79 at 60 fps, p = 0.005. No other pair is reported as significant.",
+  "evidence": [
+    {
+      "source": "paper/wang-2023-v2",
+      "quote": "Post-hoc analyses showed significant differences between 120fps and 60fps in Total Severity (Z = −2.785, p = 0.005; 120fps: Mdn = 11.22, 60fps: Mdn = 31.79)",
+      "locator": "p. 6, section 4.1.1"
+    }
+  ]
+}

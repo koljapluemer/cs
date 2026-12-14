@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "finding/wienrich-2018-salience",
+  "label": "How salient a virtual nose was made no significant difference to cybersickness in a VR game",
+  "paper": "paper/wienrich-2018-v2",
+  "study": "wienrich-2018",
+  "readFrom": "abstract",
+  "comparison": "More vs less salient virtual nose",
+  "measure": "Simulator sickness (instrument not named in abstract)",
+  "n": "not reported",
+  "design": "not reported",
+  "exposure": "not reported",
+  "headset": "Oculus Rift DK2",
+  "task": "Virtual reality game",
+  "result": "No significant difference in simulator sickness. The abstract gives no numbers.",
+  "evidence": [
+    {
+      "source": "paper/wienrich-2018-v2",
+      "quote": "Further results showed no significant impact of the rest-frame's salience, neither on simulator sickness nor on the game experience.",
+      "locator": "abstract"
+    }
+  ]
+}

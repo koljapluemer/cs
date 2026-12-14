@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "paper/wang-2023",
+  "label": "Wang et al. (2023) · Frame rate and simulator sickness in VR",
+  "title": "Effect of Frame Rate on User Experience, Performance, and Simulator Sickness in Virtual Reality",
+  "doi": "10.1109/tvcg.2023.3247057",
+  "year": 2023,
+  "venue": "venue/ieee-transactions-on-visualization-and-computer-graphics",
+  "authors": [
+    {
+      "person": "person/jialin-wang",
+      "org": "org/xi-an-jiaotong-liverpool-university"
+    },
+    {
+      "person": "person/rongkai-shi",
+      "org": "org/xi-an-jiaotong-liverpool-university"
+    },
+    {
+      "person": "person/wenxuan-zheng",
+      "org": "org/xi-an-jiaotong-liverpool-university"
+    },
+    {
+      "person": "person/weijie-xie",
+      "org": "org/xi-an-jiaotong-liverpool-university"
+    },
+    {
+      "person": "person/dominic-kao",
+      "org": "org/purdue-university"
+    },
+    {
+      "person": "person/hai-ning-liang",
+      "org": "org/xi-an-jiaotong-liverpool-university"
+    }
+  ],
+  "funding": [
+    "XJTLU Key Program Special Fund",
+    "National Natural Science Foundation of China"
+  ],
+  "preregistered": "not reported",
+  "read": "full text",
+  "foundVia": "OpenAlex: frame rate simulator sickness virtual reality"
+}

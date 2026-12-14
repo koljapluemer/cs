@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "paper/qi-2024",
+  "label": "Qi and Menozzi (2024) · Vignette and blur against cybersickness across VR tasks",
+  "title": "Effects of cybersickness mitigation methods on behavior: a comparative study based on the skill–rule–knowledge model",
+  "doi": "10.1007/s10055-024-01071-3",
+  "year": 2024,
+  "venue": "venue/virtual-reality",
+  "authors": [
+    {
+      "person": "person/shuaixin-qi",
+      "org": "org/eth-zurich"
+    },
+    {
+      "person": "person/marino-menozzi",
+      "org": "org/eth-zurich"
+    }
+  ],
+  "funding": [
+    "Human Factors Engineering Group at ETH Zurich"
+  ],
+  "preregistered": "not reported",
+  "read": "full text",
+  "foundVia": "Forward search for dynamic field-of-view replication. Publisher full text."
+}

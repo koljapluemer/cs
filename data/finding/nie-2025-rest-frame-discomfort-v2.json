@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "finding/nie-2025-rest-frame-discomfort",
+  "label": "Keeping the peripheral view stable lowered cybersickness discomfort during joystick travel in VR",
+  "paper": "paper/nie-2025-v2",
+  "study": "nie-2025",
+  "readFrom": "full text",
+  "comparison": "Peripheral rest frame vs black vignette and unrestricted view",
+  "measure": "Average Discomfort Score (ADS)",
+  "n": 90,
+  "design": "Three between-subjects groups",
+  "exposure": "About 25 min planned",
+  "headset": "Meta Quest 2 via Oculus Link",
+  "task": "Joystick travel along paths with turns and obstacles",
+  "result": "Average discomfort was 2.89 with the peripheral rest frame, 4.63 with a black vignette and 4.53 with unrestricted view (both rest-frame contrasts p = .006).",
+  "evidence": [
+    {
+      "source": "paper/nie-2025-v2",
+      "quote": "was significantly more comfortable compared with the Restrictor condition",
+      "locator": "§5.2.1"
+    }
+  ]
+}

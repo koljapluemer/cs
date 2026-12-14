@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "finding/arcioni-2019-baseline-sway",
+  "label": "People who felt sick after headset VR had swayed more while standing still beforehand",
+  "paper": "paper/arcioni-2019-v2",
+  "study": "arcioni-2019",
+  "readFrom": "full text",
+  "comparison": "Baseline sway area in participants who later felt sick vs those who stayed well",
+  "measure": "Baseline center-of-pressure sway area and self-reported sickness",
+  "n": 20,
+  "design": "Observational comparison within a repeated-exposure VR experiment",
+  "exposure": "60 s per exposure",
+  "headset": "Oculus Rift DK1",
+  "task": "Stand still for the baseline, then turn the head while viewing simulated self-motion",
+  "result": "Mean baseline sway area was 2.07 cm² in the 10 who felt sick and 1.30 cm² in the 10 who stayed well (reported p = .02, d = 1.05).",
+  "evidence": [
+    {
+      "source": "paper/arcioni-2019-v2",
+      "quote": "We found significantly larger sway areas for the “sick”",
+      "locator": "§3.3.1, Figure 4"
+    }
+  ]
+}

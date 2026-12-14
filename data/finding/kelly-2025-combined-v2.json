@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "finding/kelly-2025-combined",
+  "label": "Adding a vignette to snap turning increased cybersickness after the VR game Jurassic World Aftermath, compared with snap turning alone",
+  "paper": "paper/kelly-2025-v2",
+  "study": "kelly-2025",
+  "readFrom": "full text",
+  "comparison": "Field-of-view restriction (vignette) plus snap turning vs either setting alone",
+  "measure": "Average Discomfort Score (ADS) and Simulator Sickness Questionnaire (SSQ)",
+  "n": 149,
+  "design": "Between-subjects 2 × 2 factorial study, 201 participants overall",
+  "exposure": "Up to 20 min",
+  "headset": "Meta Quest 2",
+  "task": "Explore and solve puzzles in Jurassic World Aftermath",
+  "result": "Post-game SSQ was higher with both settings than with snap turning alone (p = .011). Average discomfort showed no clear improvement over either setting alone.",
+  "evidence": [
+    {
+      "source": "paper/kelly-2025-v2",
+      "quote": "significantly greater cybersickness than snap turning only",
+      "locator": "§§5.1–5.2, Table 1"
+    }
+  ]
+}

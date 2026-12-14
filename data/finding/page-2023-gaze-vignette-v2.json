@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "finding/page-2023-gaze-vignette",
+  "label": "A vignette that follows the user’s gaze was associated with more cybersickness during virtual flight",
+  "paper": "paper/page-2023-v2",
+  "study": "page-2023",
+  "readFrom": "full text",
+  "comparison": "Speed-dependent, gaze-centered vignette vs unmodified flight simulator",
+  "measure": "Simulator Sickness Questionnaire (SSQ)",
+  "n": 19,
+  "design": "Randomized between-subjects trial, 37 across four groups",
+  "exposure": "Up to 15 min",
+  "headset": "HTC Vive Pro Eye",
+  "task": "Fly through hoops using a tilting and swiveling broomstick controller",
+  "result": "Total SSQ was higher with the gaze-tracked vignette (Dunnett’s test p = .063, study threshold α = .10).",
+  "evidence": [
+    {
+      "source": "paper/page-2023-v2",
+      "quote": "GV increased the total severity of SS when compared to CT",
+      "locator": "§5.2.2; Table 3"
+    }
+  ]
+}

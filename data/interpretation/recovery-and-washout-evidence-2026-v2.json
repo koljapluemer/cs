@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "interpretation/recovery-and-washout-evidence-2026",
+  "label": "Cybersickness symptoms can decline quickly and still persist after VR exposure",
+  "about": "question/cybersickness-recovery-v2",
+  "text": "Cybersickness ratings declined over the first 12 minutes after a VR task of moving toward target stars (Wang and Ujike 2025). After an HTC Vive rollercoaster, one subgroup whose eyes did not fit the headset’s lens spacing and who had a strong history of motion sickness still had elevated Simulator Sickness Questionnaire (SSQ) scores at one hour (Stanney et al. 2020). A separate meta-analysis found evidence that short breaks between conditions reduce statistical power in within-subject cybersickness experiments (Nie et al. 2026). How recovery times vary across headsets, symptom types and VR tasks remains uncertain, including for participants who stop early.",
+  "reliesOn": [
+    "finding/wang-ujike-2025-recovery-v2",
+    "finding/stanney-2020-ipd-recovery-v2",
+    "finding/nie-2026-short-washout-v2"
+  ]
+}

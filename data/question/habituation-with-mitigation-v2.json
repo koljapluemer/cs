@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "question/habituation-with-mitigation",
+  "label": "Does habituation to cybersickness persist when the VR comfort setting used during practice, such as a vignette, is switched off?"
+}

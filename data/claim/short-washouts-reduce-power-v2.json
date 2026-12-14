@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "claim/short-washouts-reduce-power",
+  "label": "In cybersickness experiments, breaks of up to 15 minutes between conditions in the same session can reduce the statistical power to detect differences in Simulator Sickness Questionnaire (SSQ) scores."
+}

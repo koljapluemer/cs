@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "paper/groth-2024",
+  "label": "Groth et al. (2024) · Gaze-contingent image warping against cybersickness",
+  "title": "Cybersickness Reduction via Gaze-Contingent Image Deformation",
+  "doi": "10.1145/3658138",
+  "year": 2024,
+  "venue": "venue/acm-transactions-on-graphics",
+  "authors": [
+    {
+      "person": "person/colin-groth",
+      "org": "org/technische-universitat-braunschweig"
+    },
+    {
+      "person": "person/marcus-magnor",
+      "org": "org/technische-universitat-braunschweig"
+    },
+    {
+      "person": "person/steve-grogorick",
+      "org": "org/technische-universitat-braunschweig"
+    },
+    {
+      "person": "person/martin-eisemann",
+      "org": "org/technische-universitat-braunschweig"
+    },
+    {
+      "person": "person/piotr-didyk",
+      "org": "org/universita-della-svizzera-italiana"
+    }
+  ],
+  "funding": [
+    "German Research Foundation (MA2555/15-1 and 491805996)",
+    "EU Horizon 2020 (804226, PERDY)"
+  ],
+  "preregistered": "not reported",
+  "read": "full text",
+  "foundVia": "Backward citation from Nie et al. (2026) washout review and targeted rendering search. Full author-hosted article."
+}

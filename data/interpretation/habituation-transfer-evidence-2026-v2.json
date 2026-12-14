@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "interpretation/habituation-transfer-evidence-2026",
+  "label": "Whether habituation to cybersickness transfers between VR experiences depends on the exposure and how sickness is measured",
+  "about": "question/vr-habituation",
+  "text": "Palmisano and Constable (2022) found no clear transfer to a VR climbing game after an extra VR rollercoaster session. In Kelly et al. (2026), three practice sessions with either of two other VR games lowered final discomfort in a VR survival game, while the total Simulator Sickness Questionnaire (SSQ) score was lower only after practice with the puzzle game. Within a single VR game, practice with a field-of-view-narrowing vignette also carried over to a session with a full view (Doty et al. 2025). A small randomized trial found transfer from watching pitch motion on a conventional screen to a VR headset rollercoaster (Chen et al. 2026). Kelly et al. (2026) and Doty et al. (2025) both had substantial attrition in the repeated-exposure groups. How long these reductions in cybersickness last remains open.",
+  "reliesOn": [
+    "finding/palmisano-constable-2022-repeat-v2",
+    "finding/palmisano-constable-2022-transfer-v2",
+    "finding/kelly-2026-transfer-fms-v2",
+    "finding/kelly-2026-transfer-ssq-v2",
+    "finding/doty-2025-full-view-transfer-v2",
+    "finding/chen-2026-headset-transfer-v2"
+  ]
+}

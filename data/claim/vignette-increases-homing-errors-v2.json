@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "claim/vignette-increases-homing-errors",
+  "label": "A vignette that narrows the field of view during controller movement in VR can make people worse at pointing back to their starting place."
+}

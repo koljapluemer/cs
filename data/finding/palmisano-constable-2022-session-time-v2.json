@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "finding/palmisano-constable-2022-session-time",
+  "label": "Cybersickness built up during both of two VR rollercoaster sessions",
+  "paper": "paper/palmisano-constable-2022-v2",
+  "study": "palmisano-constable-2022",
+  "readFrom": "full text",
+  "comparison": "Early vs late ratings during virtual rollercoaster rides",
+  "measure": "In-session sickness rating (0–20)",
+  "n": 28,
+  "design": "Repeated measures within and across two sessions",
+  "exposure": "15 min per exposure",
+  "headset": "Oculus Rift CV1",
+  "task": "Watch a virtual rollercoaster ride while seated",
+  "result": "Sickness rose within each session (time effect p = .0001, partial η² = .609) and leveled off around minute 12 in this scenario.",
+  "evidence": [
+    {
+      "source": "paper/palmisano-constable-2022-v2",
+      "quote": "sickness increased with TIME IN SESSION on both days",
+      "locator": "§3.2.1"
+    }
+  ]
+}

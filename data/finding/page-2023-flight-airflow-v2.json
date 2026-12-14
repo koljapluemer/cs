@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "finding/page-2023-flight-airflow",
+  "label": "Airflow plus vibration did not clearly reduce cybersickness during virtual flight",
+  "paper": "paper/page-2023-v2",
+  "study": "page-2023",
+  "readFrom": "full text",
+  "comparison": "Fans and vibration vs unmodified flight simulator",
+  "measure": "Simulator Sickness Questionnaire (SSQ)",
+  "n": 19,
+  "design": "Randomized between-subjects trial, 37 across four groups",
+  "exposure": "Up to 15 min",
+  "headset": "HTC Vive Pro Eye",
+  "task": "Fly through hoops using a tilting and swiveling broomstick controller",
+  "result": "Total SSQ did not differ significantly (Dunnett’s test p = .705). The study combined the two physical cues in one group.",
+  "evidence": [
+    {
+      "source": "paper/page-2023-v2",
+      "quote": "The SSQ provided no evidence that FV affects the level of SS",
+      "locator": "§5.2.4; Table 3"
+    }
+  ]
+}

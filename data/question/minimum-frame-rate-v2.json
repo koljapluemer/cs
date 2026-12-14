@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "question/minimum-frame-rate",
+  "label": "What frame rate does headset VR need to avoid cybersickness?",
+  "note": "Frame rate is what the VR application renders; the headset’s display can refresh faster than that."
+}

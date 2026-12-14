@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "question/redirected-walking",
+  "label": "How does redirected walking in VR, which alters the mapping from physical to virtual steps, change cybersickness relative to one-to-one walking?"
+}

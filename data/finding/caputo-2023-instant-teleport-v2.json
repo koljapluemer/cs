@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "finding/caputo-2023-instant-teleport",
+  "label": "In a virtual gallery, instant teleportation produced less cybersickness than animated teleportation or joystick travel",
+  "paper": "paper/caputo-2023-v2",
+  "study": "caputo-2023",
+  "readFrom": "full text",
+  "comparison": "Instant teleportation, animated teleportation and continuous joystick movement",
+  "measure": "Simulator Sickness Questionnaire (SSQ) nausea, oculomotor and disorientation subscales",
+  "n": 24,
+  "design": "Exploratory within-subjects study",
+  "exposure": "5 min per navigation condition",
+  "headset": "HTC Vive Pro Eye",
+  "task": "Navigate a virtual gallery and locate artworks",
+  "result": "Instant teleporting scored lower on all three sickness subscales. Animated teleporting and joystick movement did not differ significantly.",
+  "evidence": [
+    {
+      "source": "paper/caputo-2023-v2",
+      "quote": "the teleporting technique scores significantly lower with respect to the other two techniques",
+      "locator": "§4.1, Figure 4"
+    }
+  ]
+}

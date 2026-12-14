@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "assertion/washout-habituation-related",
+  "predicate": "related-question",
+  "subject": "question/cybersickness-washout-v2",
+  "object": "question/vr-habituation",
+  "reason": "The meta-analysis by Nie et al. (2026) identifies both residual symptoms and adaptation as influences on later trials in cybersickness experiments."
+}

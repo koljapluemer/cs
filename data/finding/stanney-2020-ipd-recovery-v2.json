@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T13:37:43Z",
+  "run": "2026-12-14-standalone-wording",
+  "supersedes": "finding/stanney-2020-ipd-recovery",
+  "label": "Users whose interpupillary distance was outside a VR headset’s lens adjustment range had more cybersickness symptoms during recovery",
+  "paper": "paper/stanney-2020-v2",
+  "study": "stanney-2020-experiment-1",
+  "readFrom": "full text",
+  "comparison": "Fit vs non-fit of measured interpupillary distance within the headset’s adjustment range",
+  "measure": "Recovery-period Simulator Sickness Questionnaire (SSQ) total",
+  "n": 26,
+  "design": "Observational regression in the headset arm of Experiment 1, adjusted for motion-sickness history",
+  "exposure": "Up to 20 min of VR, with repeated post-exposure assessments through 1 hour",
+  "headset": "HTC Vive",
+  "task": "Watch a virtual rollercoaster",
+  "result": "The coefficient for non-fit was +47.45 recovery-period SSQ points (p = .009) in the selected regression model.",
+  "evidence": [
+    {
+      "source": "paper/stanney-2020-v2",
+      "quote": "IPD Fit was a strong and significant (p = 0.009) predictor of cybersickness",
+      "locator": "Experiment 1, Results, Table 6"
+    }
+  ]
+}
