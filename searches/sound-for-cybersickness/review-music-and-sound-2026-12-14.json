@@ -1,0 +1,19 @@
+{
+  "question": "question/sound-for-cybersickness",
+  "source": "CyPVICS framework relaxing-music subsection and headset susceptibility review §4.6.3",
+  "query": "Take the primary citations for the relaxing-music and sound-on/off comparisons in CyPVICS: A framework to prevent or minimise cybersickness in immersive virtual clinical simulation (Relaxing music) and A review of cybersickness in head-mounted displays: raising attention to individual susceptibility (§4.6.3).",
+  "date": "2026-12-14T16:19:26.887Z",
+  "total": 2,
+  "hits": [
+    {
+      "title": "The influence of personality, sound, and content difficulty on virtual reality sickness",
+      "doi": "10.1007/s10055-021-00525-2",
+      "url": "https://doi.org/10.1007/s10055-021-00525-2"
+    },
+    {
+      "title": "Pleasant music as a countermeasure against visually induced motion sickness",
+      "doi": "10.1016/j.apergo.2013.07.009",
+      "url": "https://doi.org/10.1016/j.apergo.2013.07.009"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "question": "question/sound-for-cybersickness",
+  "source": "Web search, DBLP and institutional publication indexes",
+  "query": "virtual reality cybersickness auditory sound music reduce cybersickness experiment spatial audio auditory cues VR null effect; virtual reality cybersickness sound auditory music systematic review cybersickness auditory stimulation sound studies; \"Anticipatory Audio Cues\" Bao Wuensche I3D 2026 cybersickness doi; \"The Effects of False but Stable Heart Rate Feedback\" doi cybersickness sound",
+  "date": "2026-12-14T16:19:26.887Z",
+  "total": "not reported",
+  "hits": [
+    {
+      "title": "Cybersickness, Cognition, & Motor Skills: The Effects of Music, Gender, and Gaming Experience",
+      "doi": "10.1109/tvcg.2023.3247062",
+      "url": "https://doi.org/10.1109/tvcg.2023.3247062"
+    },
+    {
+      "title": "Optical Flow-Based Anticipatory Audio Cues for Cybersickness Mitigation in Passive Navigation VR Environments",
+      "doi": "10.1145/3804502",
+      "url": "https://doi.org/10.1145/3804502"
+    },
+    {
+      "title": "Anticipatory Audio Architecture for VR Cybersickness Mitigation in Serious Games Using MetaSounds",
+      "doi": "10.1109/tg.2026.3724181",
+      "url": "https://doi.org/10.1109/tg.2026.3724181"
+    },
+    {
+      "title": "The Effects of False but Stable Heart Rate Feedback on Cybersickness and User Experience in Virtual Reality",
+      "doi": "10.1145/3613904.3642072",
+      "url": "https://doi.org/10.1145/3613904.3642072"
+    },
+    {
+      "title": "Effects of anticipatory auditory cues and non-driving related tasks on motion sickness in automated vehicles",
+      "doi": "10.1016/j.apergo.2026.104748",
+      "url": "https://doi.org/10.1016/j.apergo.2026.104748"
+    },
+    {
+      "title": "Demonstrating the Potential for Dynamic Auditory Stimulation to Contribute to Motion Sickness",
+      "doi": "10.1371/journal.pone.0101016",
+      "url": "https://doi.org/10.1371/journal.pone.0101016"
+    }
+  ]
+}

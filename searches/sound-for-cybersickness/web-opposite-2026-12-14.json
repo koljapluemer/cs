@@ -1,0 +1,39 @@
+{
+  "question": "question/sound-for-cybersickness",
+  "source": "Targeted web search for null and adverse comparisons",
+  "query": "virtual reality cybersickness music no significant difference personalized game music silent control; virtual reality cybersickness spatial sound increased worse no effect auditory headset simulator sickness; virtual reality cybersickness auditory distraction no effect cybersickness Venkatakrishnan replication; virtual reality cybersickness anticipatory auditory cues no effect negative replication headset; virtual reality simulator sickness synchronized sound vibration no significant differences roller coaster; cybersickness audio worsens no effect sound audio Dicke Widyanti Siddig VR multisensory cybersickness; site:dl.acm.org OR site:ieeexplore.ieee.org cybersickness \"sound\" OR \"auditory\" OR \"audio\" OR \"music\" simulator sickness null increase",
+  "date": "2026-12-14T16:19:26.887Z",
+  "total": "not reported",
+  "hits": [
+    {
+      "title": "The Influence of Personalized Music on Sense of Presence, Motivation, and Player Experience in Virtual Reality",
+      "doi": "10.1007/978-3-031-44751-8_14",
+      "url": "https://doi.org/10.1007/978-3-031-44751-8_14"
+    },
+    {
+      "title": "Immersive 360° video user experience: impact of different variables in the sense of presence and cybersickness",
+      "doi": "10.1007/s10209-017-0581-5",
+      "url": "https://doi.org/10.1007/s10209-017-0581-5"
+    },
+    {
+      "title": "A Pilot-Study into a Novel Application for Inducing and Studying Visually-Induced Motion Sickness in a VR environment",
+      "doi": "10.1109/vrw66409.2025.00169",
+      "url": "https://doi.org/10.1109/VRW66409.2025.00169"
+    },
+    {
+      "title": "Simulator Sickness in Mobile Spatial Sound Spaces",
+      "doi": "10.1007/978-3-642-12439-6_15",
+      "url": "https://doi.org/10.1007/978-3-642-12439-6_15"
+    },
+    {
+      "title": "Evaluating the effect of multi-sensory stimulations on simulator sickness and sense of presence during HMD-mediated VR experience",
+      "doi": "10.1080/00140139.2021.1941279",
+      "url": "https://doi.org/10.1080/00140139.2021.1941279"
+    },
+    {
+      "title": "High sensitivity to multisensory conflicts in agoraphobia exhibited by virtual reality",
+      "doi": "10.1016/j.eurpsy.2004.10.004",
+      "url": "https://doi.org/10.1016/j.eurpsy.2004.10.004"
+    }
+  ]
+}
