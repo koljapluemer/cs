@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "by": "agent/codex--gpt-6",
+  "at": "2026-12-14T16:17:26.857Z",
+  "about": "question/minimum-frame-rate-v2",
+  "lookedFor": "anything",
+  "where": [
+    "Europe PMC"
+  ],
+  "query": "(TITLE_ABS:(\"virtual reality\" OR \"head-mounted display\") AND TITLE_ABS:(cybersickness OR \"simulator sickness\" OR \"motion sickness\") AND TITLE_ABS:(\"frame rate\" OR framerate OR \"refresh rate\" OR \"update rate\"))",
+  "repeatable": true,
+  "results": 4,
+  "screened": 4,
+  "added": [],
+  "leftOut": [
+    {
+      "work": "10.1109/tvcg.2023.3247057",
+      "title": "Effect of Frame Rate on User Experience, Performance, and Simulator Sickness in Virtual Reality.",
+      "reason": "Already in the graph as Wang et al. (2023), a direct frame-rate comparison in headset VR."
+    },
+    {
+      "work": "10.21203/rs.3.rs-4592110/v1",
+      "title": "Technical Feasibility of the implementation of an intensive upper-limb rehabilitation system (NeuroVirt) intervention for stroke survivors",
+      "reason": "The NeuroVirt feasibility report describes the frame rate of the rehabilitation system. It does not compare frame-rate conditions."
+    },
+    {
+      "work": "10.3389/fnhum.2020.00096",
+      "title": "Factors Associated With Virtual Reality Sickness in Head-Mounted Displays: A Systematic Review and Meta-Analysis.",
+      "reason": "Already in the graph as Saredakis et al. (2020), a review used for citation leads."
+    },
+    {
+      "work": "10.31234/osf.io/7u4hn",
+      "title": "Factors associated with virtual reality sickness in head-mounted displays: a systematic review and meta-analysis",
+      "reason": "Preprint of Saredakis et al. (2020); the published version is already in the graph."
+    }
+  ],
+  "note": "Title and abstract screening. This pilot recovered Wang et al. (2023) but missed Suwandi et al. (2024), a known frame-rate study. Search coverage in engineering sources remains open."
+}
