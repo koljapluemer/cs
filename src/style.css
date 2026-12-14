@@ -112,7 +112,7 @@ header { grid-column: 1 / -1; padding: 0.5rem 1.25rem 0.75rem; border-bottom: 1p
 .intro { margin: 0.2rem 0 0; color: var(--quiet); }
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.6rem; }
 fieldset { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.2rem; margin-right: 1rem; }
-fieldset label { display: flex; align-items: center; gap: 0.4rem; cursor: pointer; }
+fieldset label, .node-label-toggle { display: flex; align-items: center; gap: 0.4rem; cursor: pointer; }
 legend { float: left; color: var(--quiet); }
 .btn { font-weight: 500; max-width: 100%; }
 .btn-sm { font-size: 0.9rem; }

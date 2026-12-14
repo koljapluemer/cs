@@ -9,6 +9,7 @@ import { DetailsPopup } from './DetailsPopup.tsx'
 import { narrower, proposedUnder, scope, studiesUnder } from './graph.ts'
 import { Icon } from './icons.tsx'
 import { mapLayout } from './mapLayout.ts'
+import { NodeLabelToggle, type NodeLabelPreference } from './NodeLabelToggle.tsx'
 import type { RecordOf } from './model.ts'
 import { countStudies, KeyMark } from './QuestionDetails.tsx'
 import { cardOf, Sketch } from './Sketch.tsx'
@@ -19,7 +20,7 @@ import { useLayout } from './useLayout.ts'
 
 type View = 'map' | 'list'
 type Summary = { question: RecordOf<'question'>; claims: RecordOf<'claim'>[]; studies: number; keyReasons: RecordOf<'assertion'>[]; text: string }
-type MapNode = Node<{ summary: Summary; off: boolean; linked: boolean }>
+type MapNode = Node<{ summary: Summary; off: boolean; linked: boolean; longLabels: boolean }>
 
 const homeUrl = (view: View, record?: string) => `#?view=${view}${record ? `&about=${record}` : ''}`
 const evidenceUrl = (question: string) => `#${question}`
@@ -57,20 +58,21 @@ function Opportunities({ question }: { question: string }) {
 
 const sizeOf = (studies: number) => (studies <= BARELY ? 'small' : studies < 5 ? 'medium' : 'large')
 
-function MapCard({ data: { summary, off, linked }, selected }: NodeProps<MapNode>) {
+function MapCard({ data: { summary, off, linked, longLabels }, selected }: NodeProps<MapNode>) {
   const { question, studies, keyReasons } = summary
   const card = cardOf(question.id)
+  const short = longLabels ? undefined : card?.short
   const actions: Action[] = [
     { label: 'Details', icon: Info, pressed: selected, onClick: () => go(homeUrl('map', selected ? undefined : question.id)) },
     { label: 'Open on its own', icon: Maximize2, href: evidenceUrl(question.id) },
   ]
   return (
-    <div title={card && question.label} className={`record map-card ${sizeOf(studies)} ${off ? 'off' : ''} ${linked ? 'linked' : ''} ${selected ? 'selected' : ''}`}>
+    <div title={short ? question.label : undefined} className={`record map-card ${sizeOf(studies)} ${off ? 'off' : ''} ${linked ? 'linked' : ''} ${selected ? 'selected' : ''}`}>
       <Handle type="target" position={Position.Left} isConnectable={false} />
       <Sketch of={card} />
       <div>
         {keyReasons.length > 0 && <KeyMark />}
-        <strong className={card ? 'short' : ''}>{card?.short ?? question.label}</strong>
+        <strong className={short ? 'short' : ''}>{short ?? question.label}</strong>
         <span className="quiet">{countStudies(studies)}</span>
         <Dots of={summary} />
         <Opportunities question={question.id} />
@@ -87,10 +89,10 @@ const reviewClass = (id: string) => (about(id, 'disputes').length ? 'disputed' :
 
 // Only broader and narrower questions shape the map, so it looks the same on every visit.
 const graph: { nodes: MapNode[]; edges: Edge[] } = {
-  nodes: summaries.map((summary) => ({ id: summary.question.id, type: 'question', position: { x: 0, y: 0 }, data: { summary, off: false, linked: false } })),
+  nodes: summaries.map((summary) => ({ id: summary.question.id, type: 'question', position: { x: 0, y: 0 }, data: { summary, off: false, linked: false, longLabels: false } })),
   edges: narrows.map((a) => ({ id: a.id, source: a.object!, target: a.subject, type: 'map', className: reviewClass(a.id), selectable: false, focusable: false })),
 }
-function QuestionMap({ selected, matches }: { selected?: string; matches: Set<string> }) {
+function QuestionMap({ selected, matches, longLabels }: { selected?: string; matches: Set<string>; longLabels: boolean }) {
   const [hovered, setHovered] = useState<string>()
   const { place, placed, onNodesChange } = useLayout(graph, mapLayout)
   const active = hovered ?? selected
@@ -98,7 +100,7 @@ function QuestionMap({ selected, matches }: { selected?: string; matches: Set<st
   const linked = new Set(shown.flatMap((a) => [a.subject, a.object!]))
   const nodes = graph.nodes.map((n) => ({
     ...place(n),
-    data: { ...n.data, off: !matches.has(n.id), linked: linked.has(n.id) },
+    data: { ...n.data, off: !matches.has(n.id), linked: linked.has(n.id), longLabels },
     selected: n.id === selected,
   }))
   const edges: Edge[] = [
@@ -145,7 +147,7 @@ function QuestionList({ items, matches }: { items: Summary[]; matches: Set<strin
   )
 }
 
-export function HomePage({ url: { params, trail } }: { url: Url }) {
+export function HomePage({ url: { params, trail }, longLabels, setLongLabels }: { url: Url } & NodeLabelPreference) {
   const [query, setQuery] = useState('')
   const [keyOnly, setKeyOnly] = useState(false)
   const [barelyOnly, setBarelyOnly] = useState(false)
@@ -187,6 +189,7 @@ export function HomePage({ url: { params, trail } }: { url: Url }) {
           <a className="btn btn-sm view-switch" href={homeUrl(view === 'map' ? 'list' : 'map')}>
             {view === 'map' ? <><List className="icon" aria-hidden /> Show as list</> : <><Network className="icon" aria-hidden /> Show as map</>}
           </a>
+          {view === 'map' && <NodeLabelToggle longLabels={longLabels} setLongLabels={setLongLabels} />}
           <Legend grouped />
           <span className="quiet" role="status">{matches.size < summaries.length && `${matches.size} of ${summaries.length} questions`}</span>
         </div>
@@ -194,7 +197,7 @@ export function HomePage({ url: { params, trail } }: { url: Url }) {
       {view === 'map' ? (
         <div className="graph">
           <ReactFlowProvider>
-            <QuestionMap selected={selected} matches={matches} />
+            <QuestionMap selected={selected} matches={matches} longLabels={longLabels} />
             {selected && (
               <DetailsPopup key={selected} anchor={lastCard.current} close={close} back={trail.length ? () => go(homeUrl(view, trail.at(-1)), trail.slice(0, -1)) : undefined}>
                 <Details id={selected} lens={[]} select={(id) => go(homeUrl(view, id), [...trail, selected])} />

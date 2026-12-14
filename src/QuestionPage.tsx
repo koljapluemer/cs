@@ -4,6 +4,8 @@ import { createContext, useContext, useMemo, useRef, useState } from 'react'
 import { BendingEdge } from './BendingEdge.tsx'
 import { ActionRow, Pills, TOUCH, ZoomForStyles, type Action, type Pill } from './CardActions.tsx'
 import { build, claimsShowing, commentsOf, layout, questionsOn, scope, studiesUnder, type GraphNode, type Layers } from './graph.ts'
+import { NodeLabelToggle, type NodeLabelPreference } from './NodeLabelToggle.tsx'
+import { cardOf } from './Sketch.tsx'
 import { LeaveOut } from './LeaveOut.tsx'
 import { Footprint } from './Footprint.tsx'
 import { decode, encode, type Field, type Rule } from './lens.ts'
@@ -19,15 +21,16 @@ import { Legend, StudyDots } from './StudyDots.tsx'
 import { go, hashFor, type Url } from './url.ts'
 import { useLayout } from './useLayout.ts'
 
-type Actions = { fold: (id: string) => void; select: (id?: string) => void; selected?: string; lens: Rule[]; toggle: (rule: Rule) => void; allFlags: boolean }
-const CardContext = createContext<Actions>({ fold: () => {}, select: () => {}, lens: [], toggle: () => {}, allFlags: false })
+type Actions = { fold: (id: string) => void; select: (id?: string) => void; selected?: string; lens: Rule[]; toggle: (rule: Rule) => void; allFlags: boolean; longLabels: boolean }
+const CardContext = createContext<Actions>({ fold: () => {}, select: () => {}, lens: [], toggle: () => {}, allFlags: false, longLabels: false })
 
 const FIELD_OF: Partial<Record<string, Field>> = { paper: 'paper', org: 'org', venue: 'venue' }
 
 function Card({ data, selected }: NodeProps<GraphNode>) {
   const { record: r, off, flagCount, caveatCount, commentsOpen, claim, question, sameAuthors: shared, linked } = data
-  const { fold, select, lens, toggle, allFlags } = useContext(CardContext)
+  const { fold, select, lens, toggle, allFlags, longLabels } = useContext(CardContext)
   const kind = r.type === 'assertion' ? (r.check && r.answer === 'no' && checks[r.check]?.no && checks[r.check].no !== 'none' ? 'red-flag' : r.predicate) : r.type
+  const short = !longLabels && r.type === 'question' ? cardOf(r.id)?.short : undefined
   const actions: Action[] = [{ label: 'Details', icon: Info, pressed: selected, onClick: () => select(selected ? undefined : r.id) }]
   if (r.type === 'paper' && paperUrl(r)) actions.push({ label: 'Open the paper in a new tab', icon: ExternalLink, href: paperUrl(r)!, external: true })
   if (question?.relation) actions.push({ label: 'Open on its own', icon: Maximize2, href: `#${r.id}` })
@@ -52,7 +55,13 @@ function Card({ data, selected }: NodeProps<GraphNode>) {
       <Handle type="target" position={Position.Left} isConnectable={false} />
       {r.type === 'paper' && <Footprint paper={r.id} />}
       {question?.relation ? <span className="kind"><Icon of={question.relation} /><span>{question.relation} question</span></span> : <Kind record={r} />}
-      {r.type === 'assertion' ? <span className="line-clamp-4">{data.disagreement && <b>Judges disagree · </b>}{r.label ?? r.reason}</span> : <strong>{labelOf(r.id)}</strong>}
+      {r.type === 'assertion' ? (
+        <span className={longLabels ? undefined : 'line-clamp-4'}>
+          {data.disagreement && <b>Judges disagree · </b>}
+          {r.label ?? r.reason}
+          {longLabels && r.label && r.label !== r.reason && <><br />{r.reason}</>}
+        </span>
+      ) : <strong title={short ? labelOf(r.id) : undefined}>{short ?? labelOf(r.id)}</strong>}
       {r.type === 'finding' && <span className="quiet">{r.measure && `${r.measure} · `}n {r.n === NOT_REPORTED ? 'not reported' : `= ${r.n}`}</span>}
       {r.type === 'paper' && readOf(r) !== 'full text' && <span className="quiet">{readOf(r)}</span>}
       {question?.relation && <span className="quiet">{countStudies(studiesUnder(r.id))}</span>}
@@ -147,7 +156,7 @@ const LAYERS: { key: keyof Layers; label: string; icon: string }[] = [
 const NONE = 'none'
 type State = { open: string[]; layers: Layers; about?: string; lens: Rule[] }
 
-export function QuestionPage({ question, url: { params, trail } }: { question: RecordOf<'question'>; url: Url }) {
+export function QuestionPage({ question, url: { params, trail }, longLabels, setLongLabels }: { question: RecordOf<'question'>; url: Url } & NodeLabelPreference) {
   // Claims start closed, so the page opens as an overview. A single claim has nothing to be an overview of.
   const opening = useMemo(() => {
     const { claims } = scope(question.id)
@@ -237,13 +246,14 @@ export function QuestionPage({ question, url: { params, trail } }: { question: R
             <button className="btn btn-sm" onClick={() => update({ open: allOpen ? [...open].filter((id) => !openable.includes(id)) : [...new Set([...open, ...openable])] })}>{allOpen ? 'Hide all findings' : 'Show all findings'}</button>
           )}
           {params.has('open') && <button className="btn btn-sm" onClick={() => update({ open: opening, about: undefined }, [])}><RotateCcw className="icon" aria-hidden /> Start over</button>}
+          <NodeLabelToggle longLabels={longLabels} setLongLabels={setLongLabels} />
           <Legend />
           <LeaveOut findings={findings} lens={lens} toggle={toggle} clear={() => update({ lens: [] })} />
         </div>
       </header>
       <div className="graph">
         <ReactFlowProvider>
-          <CardContext value={{ fold, select, selected: about, lens, toggle, allFlags: layers.flags }}>
+          <CardContext value={{ fold, select, selected: about, lens, toggle, allFlags: layers.flags, longLabels }}>
             <Graph question={question.id} lens={lens} layers={layers} open={open} selected={about} />
           </CardContext>
           {about && (
