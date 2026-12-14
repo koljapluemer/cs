@@ -50,6 +50,7 @@
  * - Icon: what a record or stance is (icons.tsx). Colour never says it alone.
  * - Dashed: tentative, so inconclusive findings, possible explanations and disputed links.
  * - Opacity: left out or filtered out by the reader.
+ * - Hollow dot: a study nobody here has read in full.
  * - Size: how many studies a question has, on the map only.
  * - Outline: selected. Halo: the findings a reading relies on.
  * Inconclusive and mixed have no hue: six hues can't be told apart by
@@ -151,7 +152,25 @@ dt { color: var(--quiet); }
 blockquote { margin: 0.8rem 0; padding-left: 0.8rem; border-left: 3px solid var(--line); }
 blockquote footer { color: var(--quiet); font-size: 0.85rem; margin-top: 0.2rem; }
 
-.tally { display: flex; flex-wrap: wrap; gap: 0 0.8rem; font-size: 0.9rem; color: var(--quiet); }
+.tally { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.8rem; font-size: 0.9rem; color: var(--quiet); }
+
+.dots { display: inline-flex; flex-wrap: wrap; gap: 2px; }
+.dot { --stance: var(--quiet); flex: none; width: 18px; height: 18px; fill: none; stroke: var(--stance); stroke-width: 1.5; }
+.dot.supports { --stance: var(--color-supports); }
+.dot.opposes { --stance: var(--color-opposes); }
+.dot.full:is(.supports, .opposes) .ring { fill: var(--stance); }
+.dot.full .sign { stroke: var(--panel); }
+.dot .sign { stroke-width: 1.75; }
+.dot.inconclusive-on .ring { stroke-dasharray: 2.6 2.3; }
+.dot .core, .dot.full .half { fill: var(--stance); stroke: none; }
+.dot .pennant { fill: var(--color-flag); stroke: var(--color-flag); stroke-width: 1; stroke-linejoin: round; }
+.claim-dots { display: flex; flex-wrap: wrap; gap: 0.1rem 0.8rem; }
+.map-card .claim-dots { gap: 4px 20px; margin-top: 0.4rem; }
+.map-card .dot { width: 28px; height: 28px; }
+.legend { font-size: 0.9rem; }
+.legend p { margin: 0; }
+.legend ul { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; list-style: none; margin: 0.4rem 0; padding: 0; }
+.legend li { display: flex; align-items: center; gap: 0.35rem; margin: 0; }
 
 .react-flow { --xy-background-color: var(--bg); --xy-controls-button-background-color: var(--panel); --xy-controls-button-background-color-hover: var(--bg); --xy-controls-button-color: var(--text); --xy-controls-button-color-hover: var(--text); --xy-controls-button-border-color: var(--line); }
 .react-flow__handle { opacity: 0; }
@@ -159,7 +178,9 @@ blockquote footer { color: var(--quiet); font-size: 0.85rem; margin-top: 0.2rem;
 .record { width: 250px; padding: 0.55rem 0.75rem; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-box); font-size: 14px; line-height: 1.35; cursor: pointer; color: var(--text); }
 .record strong { display: block; font-weight: 600; margin-top: 0.1rem; }
 .record > .quiet, .record > .remark { display: block; font-size: 12.5px; margin-top: 0.2rem; }
-.record .tally { margin-top: 0.25rem; }
+.record > .dots { display: flex; margin-top: 0.3rem; }
+.open-claim { display: flex; align-items: center; gap: 0.2rem; margin: 0.3rem 0 0 -0.2rem; font-size: 12.5px; color: var(--quiet); cursor: pointer; }
+.open-claim:hover { color: var(--text); }
 .record:hover { border-color: var(--quiet); }
 .record.selected { outline: 3px solid var(--text); outline-offset: 1px; }
 .record.highlighted { box-shadow: 0 0 0 7px color-mix(in srgb, var(--text) 22%, transparent); }

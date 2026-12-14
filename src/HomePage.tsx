@@ -3,16 +3,16 @@ import { Background, BaseEdge, Controls, getBezierPath, Handle, Position, ReactF
 import { ArrowRight, List, Network, Search } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { ConnectedQuestions, Reviews } from './ConnectedQuestions.tsx'
-import { narrower, scope, studiesUnder, tally } from './graph.ts'
+import { narrower, scope, studiesUnder } from './graph.ts'
 import { Icon } from './icons.tsx'
 import { mapLayout } from './mapLayout.ts'
 import type { RecordOf } from './model.ts'
-import { TallyLine } from './QuestionPage.tsx'
 import { about, assertions, newest, ofType } from './store.ts'
+import { ClaimDots, Legend, TallyLine } from './StudyDots.tsx'
 import { useLayout } from './useLayout.ts'
 
 type View = 'map' | 'list'
-type Summary = { question: RecordOf<'question'>; studies: number; keyReasons: RecordOf<'assertion'>[]; text: string }
+type Summary = { question: RecordOf<'question'>; claims: RecordOf<'claim'>[]; studies: number; keyReasons: RecordOf<'assertion'>[]; text: string }
 type MapNode = Node<{ summary: Summary; off: boolean; linked: boolean }>
 
 const homeUrl = (view: View, question?: string) => `#?view=${view}${question ? `&about=${question}` : ''}`
@@ -22,6 +22,7 @@ const BARELY = 1
 const summaries: Summary[] = ofType('question')
   .map((question) => ({
     question,
+    claims: scope(question.id).claims,
     studies: studiesUnder(question.id),
     keyReasons: about(question.id, 'key-question'),
     text: [question.label, question.note, ...scope(question.id).claims.map((c) => c.label)].join(' ').toLowerCase(),
@@ -36,6 +37,10 @@ const related = links('related-question')
 const childrenOf = (id: string) => narrows.filter((a) => a.object === id).map((a) => summaryOf.get(a.subject)!).sort((a, b) => b.studies - a.studies)
 const roots = summaries.filter((s) => !narrows.some((a) => a.subject === s.question.id))
 
+// The broadest questions collect unrelated claims, so their dots wouldn't add up to anything.
+const isBroadest = (s: Summary) => roots.includes(s) && childrenOf(s.question.id).length > 0
+const Dots = ({ of }: { of: Summary }) => !isBroadest(of) && <ClaimDots claims={of.claims} />
+
 const countStudies = (n: number) => (n === 0 ? 'No studies yet' : `${n} ${n === 1 ? 'study' : 'studies'}`)
 const sizeOf = (studies: number) => (studies <= BARELY ? 'small' : studies < 5 ? 'medium' : 'large')
 const KeyMark = () => <span className="key-mark"><Icon of="key-question" /> Key question</span>
@@ -48,6 +53,7 @@ function MapCard({ data: { summary, off, linked }, selected }: NodeProps<MapNode
       {keyReasons.length > 0 && <KeyMark />}
       <strong>{question.label}</strong>
       <span className="quiet">{countStudies(studies)}</span>
+      <Dots of={summary} />
       <Handle type="source" position={Position.Right} isConnectable={false} />
     </a>
   )
@@ -128,7 +134,7 @@ function QuestionMap({ selected, matches }: { selected?: string; matches: Set<st
 }
 
 const Claims = ({ claims }: { claims: RecordOf<'claim'>[] }) => (
-  <ul className="rows">{claims.map((c) => <li key={c.id}><div>{c.label}<TallyLine tally={tally(c.id, [])} /></div></li>)}</ul>
+  <ul className="rows">{claims.map((c) => <li key={c.id}><div>{c.label}<TallyLine claim={c.id} lens={[]} /></div></li>)}</ul>
 )
 
 function About({ summary: { question, studies, keyReasons } }: { summary: Summary }) {
@@ -154,6 +160,7 @@ function Intro() {
     <>
       <p>Cybersickness is the nausea, dizziness and discomfort people can get in VR. This map shows questions about it, branching from broad to specific. Select one to see what the studies say.</p>
       <p className="quiet">Bigger cards have more studies, counting those under more specific questions. More studies doesn’t mean a clearer answer.</p>
+      <Legend grouped />
       <h2>Key questions</h2>
       <p className="quiet">Marked because an answer would change a lot, however much they have been studied.</p>
       <ul className="rows">
@@ -177,13 +184,14 @@ function QuestionList({ items, matches }: { items: Summary[]; matches: Set<strin
   const shown = items.filter(({ question }) => [question.id, ...narrower(question.id)].some((id) => matches.has(id)))
   return shown.length > 0 && (
     <ul>
-      {shown.map(({ question, studies, keyReasons }) => (
-        <li key={question.id}>
+      {shown.map((summary) => {
+        const { question, studies, keyReasons } = summary
+        return <li key={question.id}>
           <a href={evidenceUrl(question.id)}>{question.label}</a>
-          <span className="quiet">{countStudies(studies)}{keyReasons.length > 0 && <KeyMark />}</span>
+          <span className="quiet">{countStudies(studies)}<Dots of={summary} />{keyReasons.length > 0 && <KeyMark />}</span>
           <QuestionList items={childrenOf(question.id)} matches={matches} />
         </li>
-      ))}
+      })}
     </ul>
   )
 }
@@ -231,7 +239,7 @@ export function HomePage({ params }: { params: URLSearchParams }) {
           <aside key={selected?.question.id} aria-label="Details">{selected ? <About summary={selected} /> : <Intro />}</aside>
         </>
       ) : (
-        <main className="question-list">{matches.size ? <QuestionList items={roots} matches={matches} /> : <p className="quiet">No question matches.</p>}</main>
+        <main className="question-list"><Legend grouped />{matches.size ? <QuestionList items={roots} matches={matches} /> : <p className="quiet">No question matches.</p>}</main>
       )}
     </div>
   )

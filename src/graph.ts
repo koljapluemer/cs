@@ -2,12 +2,13 @@
 import type { Edge, Node } from '@xyflow/react'
 import ELK from 'elkjs/lib/elk.bundled.js'
 import { rulesAgainst, type Rule } from './lens.ts'
-import { authorsOf, NOT_REPORTED, type AnyRecord } from './model.ts'
+import { authorsOf, NOT_REPORTED, type AnyRecord, type RecordOf } from './model.ts'
 import { about, assertions, get, records } from './store.ts'
 
 export type Layers = { conflicts: boolean; flags: boolean; sources: boolean }
-export type Tally = { stance: string; total: number; counted: number }[]
-export type NodeData = { record: AnyRecord; column: number; off: boolean; highlighted?: boolean; flagCount: number; tally?: Tally }
+export type Study = { study: string; stance: string; counted: boolean; readInFull: boolean; flags: number; papers: string[] }
+export type ClaimData = { studies: Study[]; findings: number; conflicts: number; open: boolean }
+export type NodeData = { record: AnyRecord; column: number; off: boolean; highlighted?: boolean; flagCount: number; claim?: ClaimData }
 export type GraphNode = Node<NodeData>
 
 const STANCES = ['supports', 'opposes', 'inconclusive-on']
@@ -20,7 +21,8 @@ export function scope(questionId: string) {
   const claims = assertions.filter((a) => a.predicate === 'addresses' && a.object === questionId).flatMap((a) => get('claim', a.subject) ?? [])
   const findingsFor = (claimId: string) => assertions.filter((a) => STANCES.includes(a.predicate) && a.object === claimId).length
   claims.sort((a, b) => findingsFor(b.id) - findingsFor(a.id))
-  const stances = assertions.filter((a) => STANCES.includes(a.predicate) && get('finding', a.subject) && claims.some((c) => c.id === a.object))
+  // In the order of the claims, so that the findings line up with them.
+  const stances = claims.flatMap((c) => assertions.filter((a) => STANCES.includes(a.predicate) && get('finding', a.subject) && a.object === c.id))
   const findings = [...new Set(stances.map((a) => a.subject))].flatMap((id) => get('finding', id) ?? [])
   const papers = [...new Set(findings.map((f) => f.paper))].flatMap((id) => get('paper', id) ?? [])
   return { claims, stances, findings, papers }
@@ -41,27 +43,54 @@ export const studiesUnder = (questionId: string) =>
   new Set([questionId, ...narrower(questionId)].flatMap((id) => scope(id).findings.map((f) => f.study))).size
 
 /**
- * Studies per stance, not findings: two measures from the same people are one study.
- * A study whose findings point different ways is "mixed".
+ * The independent studies on a claim: two measures from the same people are one study.
+ * A study whose findings point different ways is "mixed". A study counts while any of its findings do.
  */
-export function tally(claimId: string, lens: Rule[]): Tally {
-  const count = (onlyCounted: boolean) => {
-    const stances = new Map<string, Set<string>>()
-    for (const a of assertions) {
-      const finding = get('finding', a.subject)
-      if (!STANCES.includes(a.predicate) || a.object !== claimId || !finding) continue
-      if (onlyCounted && (rulesAgainst(lens, a).length || rulesAgainst(lens, finding).length)) continue
-      stances.set(finding.study, (stances.get(finding.study) ?? new Set()).add(a.predicate))
-    }
-    const results = [...stances.values()].map((s) => (s.size > 1 ? 'mixed' : [...s][0]))
-    return (stance: string) => results.filter((r) => r === stance).length
+export function studiesOn(claimId: string, lens: Rule[]): Study[] {
+  const byStudy = new Map<string, { finding: RecordOf<'finding'>; stance: string; counted: boolean }[]>()
+  for (const a of assertions) {
+    const finding = get('finding', a.subject)
+    if (!STANCES.includes(a.predicate) || a.object !== claimId || !finding) continue
+    const counted = !rulesAgainst(lens, a).length && !rulesAgainst(lens, finding).length
+    byStudy.set(finding.study, [...(byStudy.get(finding.study) ?? []), { finding, stance: a.predicate, counted }])
   }
-  const [total, counted] = [count(false), count(true)]
-  return [...STANCES, 'mixed'].map((stance) => ({ stance, total: total(stance), counted: counted(stance) })).filter((t) => t.total || t.counted)
+  const order = [...STANCES, 'mixed']
+  return [...byStudy]
+    .map(([study, all]): Study => {
+      const counted = all.filter((x) => x.counted)
+      const stances = new Set((counted.length ? counted : all).map((x) => x.stance))
+      const papers = [...new Set(all.map((x) => x.finding.paper))]
+      return {
+        study,
+        stance: stances.size > 1 ? 'mixed' : [...stances][0],
+        counted: counted.length > 0,
+        readInFull: all.every((x) => x.finding.readFrom === 'full text'),
+        flags: [...new Set([...papers, ...all.map((x) => x.finding.id)])].flatMap((id) => about(id, 'red-flag')).length,
+        papers,
+      }
+    })
+    .sort((a, b) => order.indexOf(a.stance) - order.indexOf(b.stance))
 }
 
-export function build(questionId: string, lens: Rule[], layers: Layers): { nodes: GraphNode[]; edges: Edge[] } {
-  const { claims, stances, findings, papers } = scope(questionId)
+/** The claims of a question that have to be open for these findings or papers to show. */
+export function claimsShowing(questionId: string, ids: string[]): string[] {
+  const { stances } = scope(questionId)
+  return [...new Set(stances.filter((a) => ids.includes(a.subject) || ids.includes(get('finding', a.subject)!.paper)).map((a) => a.object!))]
+}
+
+/** `open` holds the claims whose findings are shown. */
+export function build(questionId: string, lens: Rule[], layers: Layers, open: Set<string>): { nodes: GraphNode[]; edges: Edge[] } {
+  const all = scope(questionId)
+  const { claims } = all
+  const stances = all.stances.filter((a) => open.has(a.object!))
+  const findings = all.findings.filter((f) => stances.some((a) => a.subject === f.id))
+  const papers = all.papers.filter((p) => findings.some((f) => f.paper === p.id))
+  const inScope = new Set(all.findings.map((f) => f.id))
+  const conflicts = assertions.filter((a) => a.predicate === 'contradicts' && inScope.has(a.subject) && inScope.has(a.object!))
+  const claimData = (id: string): ClaimData => {
+    const own = new Set(all.stances.filter((a) => a.object === id).map((a) => a.subject))
+    return { studies: studiesOn(id, lens), findings: own.size, conflicts: conflicts.filter((a) => own.has(a.subject) || own.has(a.object!)).length, open: open.has(id) }
+  }
   const nodes = new Map<string, GraphNode>()
   const edges: Edge[] = []
   const isOff = (id: string) => nodes.get(id)?.data.off ?? false
@@ -69,10 +98,10 @@ export function build(questionId: string, lens: Rule[], layers: Layers): { nodes
   const node = (record: AnyRecord | undefined, column: number, off = false) => {
     if (!record || nodes.has(record.id)) return
     const flagCount = about(record.id, 'red-flag').length
-    const counts = record.type === 'claim' ? tally(record.id, lens) : undefined
+    const claim = record.type === 'claim' ? claimData(record.id) : undefined
     // A claim is left out once none of its studies count any more.
-    const emptied = !!counts?.length && counts.every((t) => t.counted === 0)
-    const data: NodeData = { record, column, off: off || emptied, flagCount, tally: counts }
+    const emptied = !!claim?.studies.length && claim.studies.every((s) => !s.counted)
+    const data: NodeData = { record, column, off: off || emptied, flagCount, claim }
     nodes.set(record.id, { id: record.id, type: record.type, position: { x: 0, y: 0 }, data })
   }
   const edge = (id: string, source: string, target: string, kind: string, off = false, selectable = false) =>
@@ -98,8 +127,8 @@ export function build(questionId: string, lens: Rule[], layers: Layers): { nodes
     }
   }
   if (layers.conflicts) {
-    for (const a of assertions) {
-      if (a.predicate !== 'contradicts' || !a.object || !nodes.has(a.subject) || !nodes.has(a.object)) continue
+    for (const a of conflicts) {
+      if (!a.object || !nodes.has(a.subject) || !nodes.has(a.object)) continue
       node(a, COLUMN.rest, isOff(a.subject) || isOff(a.object) || rulesAgainst(lens, a).length > 0)
       edge(`from:${a.id}`, a.subject, a.id, 'contradicts', isOff(a.id))
       edge(`to:${a.id}`, a.object, a.id, 'contradicts', isOff(a.id))
@@ -132,6 +161,9 @@ export async function layout(nodes: GraphNode[], edges: Edge[]): Promise<Map<str
       'elk.layered.spacing.nodeNodeBetweenLayers': '70',
       'elk.spacing.nodeNode': '22',
       'elk.layered.nodePlacement.strategy': 'NETWORK_SIMPLEX',
+      // Claims keep their order when their findings open or close.
+      'elk.layered.considerModelOrder.strategy': 'NODES_AND_EDGES',
+      'elk.layered.crossingMinimization.forceNodeModelOrder': 'true',
     },
     children: nodes.map((n) => ({
       id: n.id,
