@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T14:04:25Z",
+  "predicate": "key-question",
+  "subject": "question/field-of-view",
+  "reason": "Narrowing the view during movement can be done in software. A clear answer would tell VR developers whether to offer it as a comfort setting."
+}

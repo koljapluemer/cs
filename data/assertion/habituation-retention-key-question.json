@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T14:04:25Z",
+  "predicate": "key-question",
+  "subject": "question/habituation-retention-v2",
+  "reason": "The answer would decide whether people who got used to VR, for example in a training programme, need refresher sessions, and how soon."
+}

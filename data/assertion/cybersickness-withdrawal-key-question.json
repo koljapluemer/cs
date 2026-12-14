@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T14:04:25Z",
+  "predicate": "key-question",
+  "subject": "question/cybersickness-withdrawal-v2",
+  "reason": "If the people who feel worst quit early, average cybersickness scores can look lower than they should. The answer affects how far any VR cybersickness experiment with dropouts can be trusted."
+}

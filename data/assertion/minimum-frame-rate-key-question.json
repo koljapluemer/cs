@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-14T14:04:25Z",
+  "predicate": "key-question",
+  "subject": "question/minimum-frame-rate-v2",
+  "reason": "A clear threshold would give VR developers a performance target, and would show when image quality should be reduced to keep the frame rate up."
+}
