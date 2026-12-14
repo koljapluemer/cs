@@ -38,18 +38,29 @@ const contribution = (weight: number) => !weight ? 'none' : weight < 1 ? 'barely
 
 export function RatingTrace({ id, lens, select }: { id: string; lens: Rule[]; select: (id: string) => void }) {
   const rating = rateClaim(id, ratingGraph(lens))
+  const studies = [...rating.studies].sort((a, b) => weightOf(b) - weightOf(a))
   return (
     <section>
       <h3>Evidence rating</h3>
       <ClaimRating rating={rating} />
       {rating.limits.length > 0 && <ul>{rating.limits.map((limit) => <li key={limit}>{limit}</li>)}</ul>}
-      {rating.studies.map((s, i) => (
-        <details key={i} className="rating-study">
-          <summary>{s.papers.map(labelOf).join(' · ')} · {s.ignored ?? (!weightOf(s) ? 'inconclusive' : [s.for ? `${contribution(s.for)} for` : '', s.against ? `${contribution(s.against)} against` : ''].filter(Boolean).join(', '))}</summary>
-          {s.via && <p>Via <button className="text-link" onClick={() => select(s.via!)}>{labelOf(s.via)}</button></p>}
-          <ul>{s.steps.map((step, index) => <li key={index}>{step}</li>)}</ul>
-        </details>
-      ))}
+      {studies.map((s, i) => {
+        const papers = s.papers.map(labelOf).join(' · ')
+        const distinguish = s.papers.length === 1 && studies.some((other) =>
+          other.study !== s.study && other.papers.length === 1 && other.papers[0] === s.papers[0])
+        const weight = s.ignored ?? (!weightOf(s) ? 'inconclusive' : [
+          s.for ? `${contribution(s.for)} for` : '',
+          s.against ? `${contribution(s.against)} against` : '',
+        ].filter(Boolean).join(', '))
+        return (
+          <details key={i} className="rating-study">
+            <summary>{papers}{distinguish && <span className="quiet"> · {s.steps[0]}</span>} · {weight}</summary>
+            {s.via && <p>Via <button className="text-link" onClick={() => select(s.via!)}>{labelOf(s.via)}</button></p>}
+            {s.papers.map((paper) => <p key={paper}><button className="text-link" onClick={() => select(paper)}>{labelOf(paper)}</button></p>)}
+            <ul>{s.steps.map((step, index) => <li key={index}>{step}</li>)}</ul>
+          </details>
+        )
+      })}
     </section>
   )
 }
