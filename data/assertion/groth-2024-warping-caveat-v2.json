@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-15T13:00:00Z",
+  "run": "2026-12-15-issue-cleanup",
+  "supersedes": "assertion/groth-2024-warping-caveat",
+  "predicate": "caveat",
+  "subject": "finding/groth-2024-warping",
+  "reason": "The main result selected participants using their control-condition sickness score. That selection can inflate improvement against control. The experiment used passive camera motion and a single blur strength.",
+  "label": "The main result of Groth et al. (2024) on warping the peripheral VR image selected people by their cybersickness in the control condition, which can inflate the improvement"
+}

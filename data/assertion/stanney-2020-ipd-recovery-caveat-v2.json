@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-15T13:00:00Z",
+  "run": "2026-12-15-issue-cleanup",
+  "supersedes": "assertion/stanney-2020-ipd-recovery-caveat",
+  "predicate": "caveat",
+  "subject": "finding/stanney-2020-ipd-recovery",
+  "reason": "Lens fit was observed and covariates were selected in the same small sample. The study does not isolate a causal effect of lens spacing or establish a universal fit range.",
+  "label": "Stanney et al. (2020) observed lens-spacing fit and chose covariates in the same small sample, so it can't show that a poor VR headset fit causes lingering cybersickness"
+}

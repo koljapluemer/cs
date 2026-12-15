@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-15T13:00:00Z",
+  "run": "2026-12-15-issue-cleanup",
+  "supersedes": "assertion/zhang-2025-one-sided-p",
+  "predicate": "caveat",
+  "subject": "finding/zhang-2025-strong-tunneling-day-4",
+  "reason": "Zhang et al. report p = .006 with Z = 2.521 for this comparison. A Z of 2.521 gives p of about .012 two-sided, so .006 matches a one-sided test, which the paper does not mention. Either value is below the corrected threshold of .0125 that the paper uses.",
+  "evidence": [
+    {
+      "source": "paper/zhang-2025-tunneling-novices",
+      "quote": "we used the Bonferroni correction to derive a α = 0.0125",
+      "locator": "§4"
+    }
+  ],
+  "label": "The p-value Zhang et al. (2025) report for strong tunneling, a VR vignette, on day 4 matches a one-sided test that the paper doesn't mention"
+}

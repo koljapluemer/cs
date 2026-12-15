@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-15T13:00:00Z",
+  "run": "2026-12-15-issue-cleanup",
+  "supersedes": "assertion/kim-rhiu-2026-field-of-view-caveat",
+  "predicate": "open-check",
+  "subject": "finding/kim-rhiu-2026-field-of-view",
+  "also": [
+    "paper/kelly-2025-v2"
+  ],
+  "label": "Which six studies of narrowing the field of view in VR did Kim and Rhiu (2026) pool in their meta-analysis on cybersickness?",
+  "reason": "The abstract of this meta-analysis doesn't name the six studies, and its reference list includes Kelly et al. (2025), whose vignette study on cybersickness is recorded here on its own. Settled by the full text, which is paywalled. Studies it pools that are also recorded individually get a pools link, so the pooled result doesn't count them a second time."
+}

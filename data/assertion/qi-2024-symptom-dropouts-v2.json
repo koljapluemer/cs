@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-15T13:00:00Z",
+  "run": "2026-12-15-issue-cleanup",
+  "supersedes": "assertion/qi-2024-symptom-dropouts",
+  "predicate": "caveat",
+  "subject": "finding/qi-2024-vignette-blur",
+  "reason": "Four of 22 recruits did not complete the study. Two reported discomfort and cybersickness.",
+  "label": "4 of 22 recruits did not finish the VR vignette and blur study by Qi et al. (2024), 2 of them reporting discomfort and cybersickness"
+}

@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-15T13:00:00Z",
+  "run": "2026-12-15-issue-cleanup",
+  "supersedes": "assertion/kelly-2026-transfer-caveat-v2",
+  "predicate": "caveat",
+  "subject": "paper/kelly-2026-transfer-v2",
+  "reason": "Forty-one of 114 participants assigned to repeat exposure did not complete all sessions.",
+  "label": "41 of 114 people assigned to repeated VR sessions in Kelly et al. (2026) did not complete them all"
+}

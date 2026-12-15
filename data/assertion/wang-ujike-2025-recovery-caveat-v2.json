@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-15T13:00:00Z",
+  "run": "2026-12-15-issue-cleanup",
+  "supersedes": "assertion/wang-ujike-2025-recovery-caveat",
+  "predicate": "caveat",
+  "subject": "finding/wang-ujike-2025-recovery",
+  "reason": "The measurements ended at 12 minutes. The study does not report a recovery-to-baseline duration or establish equivalence between locomotion methods.",
+  "label": "Wang and Ujike (2025) followed cybersickness for only 12 minutes after VR, and didn't test whether locomotion methods lead to equal recovery"
+}

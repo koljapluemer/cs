@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-15T13:00:00Z",
+  "run": "2026-12-15-issue-cleanup",
+  "supersedes": "assertion/van-gemert-2024-walking-caveat",
+  "predicate": "caveat",
+  "subject": "finding/van-gemert-2024-walking",
+  "reason": "Cross-study pooled condition scores do not estimate a randomized comparison. Some observations shared participants or contained possible carryover.",
+  "label": "Van Gemert et al. (2024) compared walking methods in VR by pooling cybersickness scores across studies, not within randomized comparisons"
+}

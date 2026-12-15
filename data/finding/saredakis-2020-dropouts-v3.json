@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-15T13:00:00Z",
+  "run": "2026-12-15-issue-cleanup",
+  "supersedes": "finding/saredakis-2020-dropouts-v2",
+  "label": "An average of 15.6% of participants dropped out due to cybersickness in headset VR experiments that reported it",
+  "paper": "paper/saredakis-2020-v2",
+  "study": "saredakis-2020",
+  "readFrom": "full text",
+  "comparison": "Headset VR experiments reporting sickness-related dropout",
+  "measure": "Mean experiment-level dropout rate",
+  "n": "not reported",
+  "design": "Descriptive synthesis of 46 experiments reporting dropout within a systematic review of 55 papers",
+  "exposure": "not reported",
+  "headset": "not reported",
+  "task": "not reported",
+  "result": "Mean sickness-related dropout was 15.6% in the reporting experiments. Experiments with no dropout information were excluded.",
+  "evidence": [
+    {
+      "source": "paper/saredakis-2020-v2",
+      "quote": "The mean dropout rate reported across 46 experiments due to VR sickness was 15.6%.",
+      "locator": "Results, Dropouts"
+    }
+  ],
+  "kind": "pooled"
+}

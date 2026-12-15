@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-15T13:00:00Z",
+  "run": "2026-12-15-issue-cleanup",
+  "supersedes": "assertion/kourtesis-2023-internal-consistency-caveat",
+  "predicate": "caveat",
+  "subject": "finding/kourtesis-2023-internal-consistency",
+  "reason": "The study used young adults and excluded individuals above the 75th percentile on the Motion Sickness Susceptibility Questionnaire. Internal consistency alone does not establish responsiveness or interchangeability.",
+  "label": "Kourtesis et al. (2023) compared cybersickness questionnaires only in young adults without high motion sickness susceptibility, and only on internal consistency"
+}

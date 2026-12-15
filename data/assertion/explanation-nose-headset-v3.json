@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-15T13:00:00Z",
+  "run": "2026-12-15-issue-cleanup",
+  "supersedes": "assertion/explanation-nose-headset-v2",
+  "predicate": "possible-explanation",
+  "subject": "assertion/conflict-wienrich-2018-yip-2024",
+  "reason": "Different headsets: Oculus Rift DK2 in Wienrich et al. (2018), HTC Vive in Yip et al. (2024). Neither study tests whether that matters.",
+  "label": "Wienrich et al. (2018) and Yip et al. (2024) tested a virtual nose against cybersickness in different VR headsets"
+}

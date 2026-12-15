@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-15T13:00:00Z",
+  "run": "2026-12-15-issue-cleanup",
+  "supersedes": "assertion/teixeira-2022-unexpected-vection-caveat",
+  "predicate": "caveat",
+  "subject": "finding/teixeira-2022-unexpected-vection",
+  "reason": "Participants reported unexpected motion retrospectively and received different prompts depending on whether they felt sick. Expectation and perceived loss of control were correlated.",
+  "label": "In Teixeira et al. (2022), people reported unexpected self-motion in VR afterwards, with different prompts depending on whether they felt cybersick"
+}

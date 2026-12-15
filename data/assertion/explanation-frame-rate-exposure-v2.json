@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-15T13:00:00Z",
+  "run": "2026-12-15-issue-cleanup",
+  "supersedes": "assertion/explanation-frame-rate-exposure",
+  "predicate": "possible-explanation",
+  "subject": "assertion/conflict-suwandi-2024-katsigiannis-2018",
+  "reason": "Katsigiannis et al. used 60 seconds per condition, with conditions following each other closely. That may be too short to separate frame rates.",
+  "evidence": [
+    {
+      "source": "paper/katsigiannis-2018",
+      "quote": "the users would first pedal around the virtual environment at the baseline high quality setting (HH) for 30 sec in order to allow time for any effects of the previous test setting to disappear",
+      "locator": "Section IV-B"
+    }
+  ],
+  "label": "Katsigiannis et al. (2018) may have shown each VR frame rate too briefly, 60 seconds, to separate their effects on cybersickness"
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-15T13:00:00Z",
+  "run": "2026-12-15-issue-cleanup",
+  "supersedes": "assertion/explanation-nose-attention",
+  "predicate": "possible-explanation",
+  "subject": "assertion/conflict-wienrich-2018-yip-2024",
+  "reason": "Participants may have paid more attention to the nose in the Wienrich experiments. Yip et al. raise this about the 2022 paper, then argue against it because awareness made no difference there.",
+  "evidence": [
+    {
+      "source": "paper/yip-2024",
+      "quote": "It remains possible that awareness and attention paid to the virtual nose contributed to our conflicting findings.",
+      "locator": "Discussion"
+    }
+  ],
+  "label": "People in the virtual nose experiments by Wienrich et al. may have paid more attention to the nose than those in Yip et al. (2024)"
+}

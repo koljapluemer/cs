@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-15T13:00:00Z",
+  "run": "2026-12-15-issue-cleanup",
+  "predicate": "open-check",
+  "subject": "paper/kelly-2026-transfer-v2",
+  "also": [
+    "paper/kelly-2025-v2",
+    "paper/doty-2025-v2"
+  ],
+  "label": "Did Kelly et al. (2026), Kelly et al. (2025) and Doty et al. (2025) test some of the same people in the VR game Jurassic World Aftermath?",
+  "reason": "Kelly et al. (2026) say their single-exposure group also served other ongoing projects, without saying which participants overlap with other studies using the same game. Settled by comparing recruitment and dates in the three papers, or by a statement from the authors. Overlapping samples would get may-share-data-with links, so that their results on cybersickness count as one study."
+}

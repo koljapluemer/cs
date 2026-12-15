@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-15T13:00:00Z",
+  "run": "2026-12-15-issue-cleanup",
+  "supersedes": "assertion/chen-2026-headset-transfer-caveat",
+  "predicate": "caveat",
+  "subject": "finding/chen-2026-headset-transfer",
+  "reason": "The training group started with higher mean headset SSQ. This was a small study with a no-training comparator and a single target experience.",
+  "label": "Chen et al. (2026) compared cybersickness training with no training in a small sample whose groups started at different headset cybersickness levels"
+}

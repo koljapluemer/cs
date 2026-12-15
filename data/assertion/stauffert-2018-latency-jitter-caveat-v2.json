@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-15T13:00:00Z",
+  "run": "2026-12-15-issue-cleanup",
+  "supersedes": "assertion/stauffert-2018-latency-jitter-caveat",
+  "predicate": "caveat",
+  "subject": "finding/stauffert-2018-latency-jitter",
+  "reason": "The comparator was unmodified tracking. The design did not hold average delay constant while varying the spike pattern.",
+  "label": "Stauffert et al. (2018) compared VR tracking with latency spikes against unmodified tracking, without keeping the average delay the same"
+}

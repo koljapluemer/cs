@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-15T13:00:00Z",
+  "run": "2026-12-15-issue-cleanup",
+  "supersedes": "assertion/saredakis-2020-dropouts-caveat",
+  "predicate": "caveat",
+  "subject": "finding/saredakis-2020-dropouts",
+  "reason": "The mean across reporting experiments does not estimate an overall population incidence. Selective reporting and differences in stopping criteria can affect it.",
+  "label": "The 15.6% cybersickness dropout rate from Saredakis et al. (2020) averages VR experiments that reported dropouts, and is not the share of all VR users who quit"
+}

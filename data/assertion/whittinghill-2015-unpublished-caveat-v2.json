@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-15T13:00:00Z",
+  "run": "2026-12-15-issue-cleanup",
+  "supersedes": "assertion/whittinghill-2015-unpublished-caveat",
+  "predicate": "caveat",
+  "subject": "paper/whittinghill-2015",
+  "reason": "Yip et al. (2024) describe this 2015 study of a virtual nose as unpublished. Without a written report, its methods and numbers can’t be checked.",
+  "label": "Whittinghill et al. (2015) have no written report of their virtual nose study in VR, so its methods and numbers can't be checked"
+}

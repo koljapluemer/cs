@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-15T13:00:00Z",
+  "run": "2026-12-15-issue-cleanup",
+  "supersedes": "finding/kim-rhiu-2026-measures",
+  "label": "In 5 of 13 VR studies that used two cybersickness questionnaires, only one of the questionnaires showed a significant effect",
+  "paper": "paper/kim-rhiu-2026-v2",
+  "study": "kim-rhiu-2026",
+  "readFrom": "abstract",
+  "n": "not reported",
+  "exposure": "not reported",
+  "headset": "not reported",
+  "comparison": "Fast Motion Sickness Scale (FMS) vs Simulator Sickness Questionnaire (SSQ) within the same studies",
+  "measure": "Whether each questionnaire showed a significant effect of the technique tested against cybersickness",
+  "design": "Count across 13 studies within a systematic review of 59",
+  "task": "not reported",
+  "result": "Five of 13 studies that used both questionnaires found significant effects only on the Fast Motion Sickness Scale (FMS).",
+  "evidence": [
+    {
+      "source": "paper/kim-rhiu-2026-v2",
+      "quote": "Five of 13 studies using both the Simulator Sickness Questionnaire and Fast Motion Sickness Scale found significant effects only on the latter.",
+      "locator": "Abstract"
+    }
+  ],
+  "kind": "pooled"
+}

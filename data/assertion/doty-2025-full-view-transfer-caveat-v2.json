@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-15T13:00:00Z",
+  "run": "2026-12-15-issue-cleanup",
+  "supersedes": "assertion/doty-2025-full-view-transfer-caveat",
+  "predicate": "caveat",
+  "subject": "finding/doty-2025-full-view-transfer",
+  "reason": "Twenty-two of 56 participants assigned to repeated exposure did not complete all sessions. The comparison leaves open whether training with a vignette works as well as an equal dose of unrestricted practice.",
+  "label": "22 of 56 people assigned to repeated VR exposure in Doty et al. (2025) did not finish, and vignette training was not compared with equal unrestricted practice"
+}

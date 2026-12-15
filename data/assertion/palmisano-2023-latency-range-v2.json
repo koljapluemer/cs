@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-15T13:00:00Z",
+  "run": "2026-12-15-issue-cleanup",
+  "supersedes": "assertion/palmisano-2023-latency-range",
+  "predicate": "caveat",
+  "subject": "finding/palmisano-2023-display-lag",
+  "reason": "The lowest added delay was 44 ms. The experiment leaves smaller latency changes unmeasured.",
+  "label": "Palmisano et al. (2023) added at least 44 ms of display lag, so smaller lags in VR headsets went untested for cybersickness"
+}
