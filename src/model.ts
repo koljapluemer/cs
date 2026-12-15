@@ -3,7 +3,8 @@
 import { z } from 'zod'
 import vocabulary from '../vocabulary.json' with { type: 'json' }
 
-type PredicateRule = { subject: string[]; object?: string[]; flag?: boolean; label: string }
+// A fact needs no reason, e.g. who hosts a copy. Everything else is a judgment and says why.
+type PredicateRule = { subject: string[]; object?: string[]; flag?: boolean; fact?: boolean; label: string }
 export const predicates: Record<string, PredicateRule> = vocabulary.predicates
 export const flags: Record<string, string> = vocabulary.flags
 
@@ -18,6 +19,8 @@ export type CheckRule = {
   problem: string
   on: string[]
   kinds?: string[]
+  // Which forms of paper it applies to, when asked of the paper itself. Findings are always checked as results.
+  forms?: string[]
   yes?: CheckWeight
   no?: CheckWeight
 }
@@ -26,6 +29,25 @@ export const checks: Record<string, CheckRule> = vocabulary.checks as Record<str
 export const NOT_REPORTED = 'not reported'
 const orNotReported = <T extends z.ZodType>(type: T) => z.union([type, z.literal(NOT_REPORTED)])
 const id = z.string().regex(/^[a-z-]+\/[a-z0-9.-]+$/)
+
+/** What kind of work a paper record is. "paper" covers journal and conference papers. */
+export const FORMS = ['paper', 'preprint', 'thesis', 'report', 'documentation', 'blog post', 'talk'] as const
+export type Form = (typeof FORMS)[number]
+/** Forms that report studies the way papers do, with a method, results and references. */
+export const STUDY_FORMS: readonly Form[] = ['paper', 'preprint', 'thesis', 'report']
+export const formOf = (paper: { form?: Form }): Form => paper.form ?? 'paper'
+export const isStudyForm = (form: Form) => STUDY_FORMS.includes(form)
+
+/** How the site names each form: what it is, how to open it, and what reading it means. */
+export const FORM_WORDS: Record<Form, { kind: string; open: string; read: string }> = {
+  paper: { kind: 'paper', open: 'Open the paper', read: 'Read' },
+  preprint: { kind: 'preprint', open: 'Open the preprint', read: 'Read' },
+  thesis: { kind: 'thesis', open: 'Open the thesis', read: 'Read' },
+  report: { kind: 'report', open: 'Open the report', read: 'Read' },
+  documentation: { kind: 'web page', open: 'Open the page', read: 'Read' },
+  'blog post': { kind: 'blog post', open: 'Open the post', read: 'Read' },
+  talk: { kind: 'talk', open: 'Open the talk', read: 'Watched' },
+}
 
 /** Access statuses that let anyone read the full text. */
 export const FREE = ['open', 'free copy']
@@ -54,6 +76,9 @@ const base = {
   supersedes: id.optional(),
 }
 const entity = { ...base, label: z.string().min(1) }
+// A person with their institution, or an organisation that is the author itself, such as a company.
+const author = z.union([z.strictObject({ person: id, org: orNotReported(id) }), z.strictObject({ org: id })])
+const authors = orNotReported(z.array(author).min(1))
 
 export const recordTypes = {
   question: z.strictObject({ ...entity, note: z.string().optional() }),
@@ -85,11 +110,12 @@ export const recordTypes = {
   paper: z.strictObject({
     ...entity,
     title: z.string(),
+    form: z.enum(FORMS).optional(),
     doi: orNotReported(z.string().startsWith('10.')),
     url: z.url().optional(),
     year: orNotReported(z.int()),
     venue: orNotReported(id),
-    authors: orNotReported(z.array(z.strictObject({ person: id, org: orNotReported(id) })).min(1)),
+    authors,
     funding: orNotReported(z.array(z.string())),
     preregistered: orNotReported(z.boolean()).optional(),
     // Only on papers from before "reading" records existed. Use readLevel().
@@ -155,7 +181,18 @@ export const recordTypes = {
   interpretation: z.strictObject({ ...entity, about: id, text: z.string(), reliesOn: z.array(id).min(1) }),
   person: z.strictObject(entity),
   org: z.strictObject(entity),
-  venue: z.strictObject({ ...entity, publisher: id }),
+  venue: z.strictObject({ ...entity, publisher: orNotReported(id) }),
+  // Software that measures cybersickness or implements a way to reduce it. It has versions instead of a fixed text.
+  software: z.strictObject({
+    ...entity,
+    name: z.string().min(1),
+    url: z.url(),
+    licence: orNotReported(z.string()),
+    year: orNotReported(z.int()),
+    authors,
+    foundVia: z.string(),
+    note: z.string().optional(),
+  }),
   agent: z.strictObject({ ...entity, tool: z.string(), model: z.string() }),
   assertion: z.strictObject({
     ...base,
@@ -189,8 +226,9 @@ export function parseRecord(recordId: string, json: unknown): AnyRecord {
   return { ...parsed.data, id: recordId, type } as AnyRecord
 }
 
-/** A paper's authors, or none if they are unknown. */
-export const authorsOf = (paper: RecordOf<'paper'>) => (paper.authors === NOT_REPORTED ? [] : paper.authors)
+export type Author = { person?: string; org: string }
+/** A paper's or software's authors, or none if they are unknown. An organisation can be an author by itself. */
+export const authorsOf = (work: RecordOf<'paper'> | RecordOf<'software'>): Author[] => (work.authors === NOT_REPORTED ? [] : work.authors)
 
 /** The most anyone has read of a paper. */
 export function readLevel(paper: RecordOf<'paper'>, records: Iterable<AnyRecord>) {
@@ -214,15 +252,17 @@ export function references(r: AnyRecord): string[] {
   if (r.type === 'claim' && r.origin && typeof r.origin !== 'string' && 'source' in r.origin) refs.push(r.origin.source)
   if (r.type === 'finding' || r.type === 'access' || r.type === 'reading' || r.type === 'footprint' || r.type === 'references') refs.push(r.paper)
   if (r.type === 'references') refs.push(...r.cites.filter((c) => c.startsWith('paper/')))
-  if (r.type === 'venue') refs.push(r.publisher)
+  if (r.type === 'venue' && r.publisher !== NOT_REPORTED) refs.push(r.publisher)
   if (r.type === 'card') refs.push(r.about)
   if (r.type === 'interpretation') refs.push(r.about, ...r.reliesOn)
-  if (r.type === 'paper') {
-    if (r.venue !== NOT_REPORTED) refs.push(r.venue)
-    for (const a of authorsOf(r)) refs.push(a.person, a.org === NOT_REPORTED ? undefined : a.org)
-  }
+  if (r.type === 'paper' && r.venue !== NOT_REPORTED) refs.push(r.venue)
+  if (r.type === 'paper' || r.type === 'software') for (const a of authorsOf(r)) refs.push(a.person, a.org === NOT_REPORTED ? undefined : a.org)
   return refs.filter((x) => x !== undefined)
 }
+
+/** Predicates whose assertions carry their own label: an open check's question, or a free relation's wording. */
+export const LABELLED = ['open-check', 'relation']
+const EVIDENCED = ['proposes', 'uses-software', 'relation']
 
 /** Vocabulary problems that the per-record shape can't express. */
 export function assertionProblems(a: RecordOf<'assertion'>): string[] {
@@ -238,16 +278,16 @@ export function assertionProblems(a: RecordOf<'assertion'>): string[] {
   if (!rule.flag && a.flag) problems.push(`"${a.predicate}" takes no flag`)
   if (a.strength && !isStance(a.predicate)) problems.push(`"${a.predicate}" takes no strength`)
   if (a.also && !['open-check', 'caveat'].includes(a.predicate)) problems.push(`"${a.predicate}" takes no also`)
-  if (a.label && a.predicate !== 'open-check') problems.push(`"${a.predicate}" takes no label`)
-  if (a.predicate === 'open-check' && !a.label) problems.push('an open check needs a label')
-  if (a.predicate === 'proposes' && !a.evidence?.length) problems.push('proposes needs evidence')
+  if (a.label && !LABELLED.includes(a.predicate)) problems.push(`"${a.predicate}" takes no label`)
+  if (LABELLED.includes(a.predicate) && !a.label) problems.push(`"${a.predicate}" needs a label`)
+  if (EVIDENCED.includes(a.predicate) && !a.evidence?.length) problems.push(`${a.predicate} needs evidence`)
   if (a.predicate === 'check') {
     const check = a.check && Object.hasOwn(checks, a.check) ? checks[a.check] : undefined
     if (!check) problems.push('needs a check from vocabulary.json')
     else if (!allowed(check.on, a.subject)) problems.push(`${a.check} can't have subject ${a.subject}`)
     if (!a.answer) problems.push('a check needs an answer')
   } else if (a.check !== undefined || a.answer !== undefined) problems.push(`"${a.predicate}" takes no check or answer`)
-  if (a.predicate !== 'addresses' && !a.reason) problems.push(`"${a.predicate}" needs a reason`)
+  if (!rule.fact && !a.reason) problems.push(`"${a.predicate}" needs a reason`)
   return problems
 }
 
@@ -281,13 +321,11 @@ export function currentRecords(all: AnyRecord[]): AnyRecord[] {
     if (r.type === 'references') return { ...r, paper: newest(r.paper), cites: r.cites.map(newest) }
     if (r.type === 'card') return { ...r, about: newest(r.about) }
     if (r.type === 'interpretation') return { ...r, about: newest(r.about), reliesOn: r.reliesOn.map(newest) }
-    if (r.type === 'venue') return { ...r, publisher: newest(r.publisher) }
-    if (r.type === 'paper')
-      return {
-        ...r,
-        venue: newest(r.venue),
-        authors: r.authors === NOT_REPORTED ? r.authors : r.authors.map((a) => ({ person: newest(a.person), org: a.org === NOT_REPORTED ? a.org : newest(a.org) })),
-      }
+    if (r.type === 'venue') return { ...r, publisher: r.publisher === NOT_REPORTED ? r.publisher : newest(r.publisher) }
+    const authors = (list: RecordOf<'paper'>['authors']) => list === NOT_REPORTED ? list
+      : list.map((a) => 'person' in a ? { person: newest(a.person), org: a.org === NOT_REPORTED ? a.org : newest(a.org) } : { org: newest(a.org) })
+    if (r.type === 'paper') return { ...r, venue: newest(r.venue), authors: authors(r.authors) }
+    if (r.type === 'software') return { ...r, authors: authors(r.authors) }
     return r
   })
   // A retraction can itself be retracted, so only live retractions count.

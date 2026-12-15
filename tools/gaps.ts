@@ -22,3 +22,11 @@ for (const r of current) {
       console.log(`${searches.length ? 'Stale' : 'Missing'} search for evidence ${direction} · ${r.id} · ${r.label}`)
   }
 }
+
+// Free links whose wording keeps coming back may deserve a predicate of their own.
+const wordings = new Map<string, number>()
+for (const r of current) if (r.type === 'assertion' && r.predicate === 'relation' && r.label) {
+  const wording = r.label.trim().toLowerCase()
+  wordings.set(wording, (wordings.get(wording) ?? 0) + 1)
+}
+for (const [wording, uses] of wordings) if (uses > 1) console.log(`Free link used ${uses} times, add it to vocabulary.json? · "${wording}"`)

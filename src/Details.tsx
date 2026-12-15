@@ -6,7 +6,7 @@ import { recordChecks } from './rate.ts'
 import { Footprint } from './Footprint.tsx'
 import { describe, encode, ratingGraph, rulesAgainst, type Rule } from './lens.ts'
 import { Icon, Kind } from './icons.tsx'
-import { authorsOf, checks, isStance, NOT_REPORTED, predicates, typeOf, type RecordOf } from './model.ts'
+import { authorsOf, checks, formOf, FORM_WORDS, isStance, isStudyForm, NOT_REPORTED, predicates, typeOf, type Author, type RecordOf } from './model.ts'
 import { PaperLinks } from './PaperLinks.tsx'
 import { QuestionDetails } from './QuestionDetails.tsx'
 import { about, accessOf, assertions, get, labelOf, ofType, paperUrl, readOf, records } from './store.ts'
@@ -49,7 +49,19 @@ export function Details({ id, select, lens, toggle, page }: Props) {
   const relatedClaims = r.type === 'claim' ? assertions.filter((a) => a.predicate === 'narrows-claim' && (a.subject === id || a.object === id)) : []
   const checksShown = ['paper', 'finding', 'claim', 'org', 'venue'].includes(r.type)
   const access = r.type === 'paper' ? accessOf(id) : undefined
-  const publisher = r.type === 'paper' ? get('venue', r.venue)?.publisher : undefined
+  const venuePublisher = r.type === 'paper' ? get('venue', r.venue)?.publisher : undefined
+  const publisher = venuePublisher === NOT_REPORTED ? undefined : venuePublisher
+  const form = r.type === 'paper' ? formOf(r) : undefined
+  const words = form && FORM_WORDS[form]
+  // A web page or talk has no DOI, funding or publisher to report, so leave those out instead of showing them as missing.
+  const applies = (value: unknown) => !form || isStudyForm(form) || value !== NOT_REPORTED
+  const software = assertions.filter((a) => a.predicate === 'uses-software' && a.subject === id)
+  const usedBy = assertions.filter((a) => a.predicate === 'uses-software' && a.object === id)
+  const hosts = assertions.filter((a) => a.predicate === 'hosted-by' && a.subject === id)
+  const relations = assertions.filter((a) => a.predicate === 'relation' && (a.subject === id || a.object === id))
+  const authorList = (list: Author[]) => <ul>{list.map((a) => <li key={a.person ?? a.org}>{a.person
+    ? <>{link(a.person)}, {a.org === NOT_REPORTED ? 'institution not reported' : link(a.org)}</>
+    : link(a.org)}</li>)}</ul>
   const readings = r.type === 'paper' ? ofType('reading').filter((x) => x.paper === id) : []
 
   return (
@@ -94,24 +106,45 @@ export function Details({ id, select, lens, toggle, page }: Props) {
         <>
           <p>{r.title}</p>
           <div className="buttons">
-            {paperUrl(r) && <a href={paperUrl(r)} target="_blank" rel="noreferrer" className="btn btn-sm btn-primary"><ExternalLink className="icon" aria-hidden /> Open the paper</a>}
+            {paperUrl(r) && <a href={paperUrl(r)} target="_blank" rel="noreferrer" className="btn btn-sm btn-primary"><ExternalLink className="icon" aria-hidden /> {words!.open}</a>}
             {access?.status === 'free copy' && <a href={access.url} target="_blank" rel="noreferrer" className="btn btn-sm"><ExternalLink className="icon" aria-hidden /> Open a free copy</a>}
           </div>
           <Fields rows={[
-            ['Year', r.year], ['Venue', r.venue === NOT_REPORTED ? r.venue : link(r.venue)], ['Publisher', publisher ? link(publisher) : NOT_REPORTED],
-            ['Funding', r.funding === NOT_REPORTED ? NOT_REPORTED : r.funding.join(', ')],
+            ['Year', r.year],
+            ...(applies(r.venue) ? [['Venue', r.venue === NOT_REPORTED ? r.venue : link(r.venue)] as [string, ReactNode]] : []),
+            ...(applies(publisher ?? NOT_REPORTED) ? [['Publisher', publisher ? link(publisher) : NOT_REPORTED] as [string, ReactNode]] : []),
+            ...hosts.map((a): [string, ReactNode] => ['Hosted by', link(a.object!)]),
+            ...(applies(r.funding) ? [['Funding', r.funding === NOT_REPORTED ? NOT_REPORTED : r.funding.join(', ')] as [string, ReactNode]] : []),
             ['Access', access ? <><Icon of={access.status} /> {access.status}{access.abstract === 'public' ? '' : ', no public abstract'} (checked {access.at.slice(0, 10)})</> : 'not checked'],
             ...(access?.note ? [['Access note', access.note] as [string, ReactNode]] : []),
-            ['Read', readOf(r)],
+            [words!.read, readOf(r)],
             ...readings.map((x): [string, ReactNode] => ['Copy read', `${x.level}, ${x.copy}, version: ${x.version}${x.note ? `. ${x.note}` : ''}`]),
             ['Found via', r.foundVia],
           ]} />
           <CheckDetails record={r} lens={lens} />
           <h3>Authors</h3>
           {r.authors === NOT_REPORTED && <p className="quiet">{NOT_REPORTED}</p>}
-          <ul>{authorsOf(r).map((a) => <li key={a.person}>{link(a.person)}, {a.org === NOT_REPORTED ? 'institution not reported' : link(a.org)}</li>)}</ul>
-          <PaperLinks id={id} page={page} select={select} />
+          {authorList(authorsOf(r))}
+          <PaperLinks id={id} page={page} select={select} study={isStudyForm(form!)} />
           {toggles({ field: 'paper', value: id }, ...(publisher ? [{ field: 'publisher', value: publisher } as const] : []))}
+        </>
+      )}
+      {r.type === 'software' && (
+        <>
+          <p>{r.name}</p>
+          <div className="buttons"><a href={r.url} target="_blank" rel="noreferrer" className="btn btn-sm btn-primary"><ExternalLink className="icon" aria-hidden /> Open the repository</a></div>
+          <Fields rows={[
+            ['First released', r.year], ['Licence', r.licence],
+            ...hosts.map((a): [string, ReactNode] => ['Hosted by', link(a.object!)]),
+            ['Found via', r.foundVia],
+            ...(r.note ? [['Note', r.note] as [string, ReactNode]] : []),
+          ]} />
+          <h3>Authors</h3>
+          {r.authors === NOT_REPORTED && <p className="quiet">{NOT_REPORTED}</p>}
+          {authorList(authorsOf(r))}
+          <h3>Used by</h3>
+          {usedBy.length ? <ul className="rows">{usedBy.map((a) => <li key={a.id}><Icon of="uses-software" /><div>{link(a.subject)}<p>{a.reason}</p>{a.evidence && <Evidence items={a.evidence} />}</div></li>)}</ul>
+            : <p className="quiet">No study here is recorded as using it.</p>}
         </>
       )}
       {r.type === 'person' && <>
@@ -150,6 +183,18 @@ export function Details({ id, select, lens, toggle, page }: Props) {
       )}
 
       {checksShown && r.type !== 'paper' && r.type !== 'finding' && <CheckDetails record={r} lens={lens} />}
+      {software.length > 0 && <section><h3>Software used</h3><ul className="rows">
+        {software.map((a) => <li key={a.id}><Icon of="uses-software" /><div>{link(a.object!)}<p>{a.reason}</p>{a.evidence && <Evidence items={a.evidence} />}</div></li>)}
+      </ul></section>}
+      {relations.length > 0 && <section><h3>Other links</h3><ul className="rows">
+        {relations.map((a) => {
+          const outgoing = a.subject === id
+          return <li key={a.id}><Icon of="relation" /><div>
+            <b className="stance">{outgoing ? a.label : `Incoming · ${a.label}`}</b>
+            {link(outgoing ? a.object! : a.subject)}<p>{a.reason}</p>{a.evidence && <Evidence items={a.evidence} />}
+          </div></li>
+        })}
+      </ul></section>}
       {proposals.length > 0 && <section><h3>Proposed by</h3><ul className="rows">
         {proposals.map((a) => <li key={a.id}><Icon of="proposes" /><div>{link(a.subject)}<p>{a.reason}</p>{a.evidence && <Evidence items={a.evidence} />}</div></li>)}
       </ul></section>}

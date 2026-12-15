@@ -12,7 +12,7 @@ import { decode, encode, type Field, type Rule } from './lens.ts'
 import { Icon, Kind } from './icons.tsx'
 import { CheckMarks } from './CheckMarks.tsx'
 import { ClaimRating, QuestionRating } from './Ratings.tsx'
-import { checks, isStance, NOT_REPORTED, predicates, type RecordOf } from './model.ts'
+import { checks, formOf, FORM_WORDS, isStance, NOT_REPORTED, predicates, type RecordOf } from './model.ts'
 import { Details } from './Details.tsx'
 import { DetailsPopup } from './DetailsPopup.tsx'
 import { countStudies } from './QuestionDetails.tsx'
@@ -32,7 +32,7 @@ function Card({ data, selected }: NodeProps<GraphNode>) {
   const kind = r.type === 'assertion' ? (r.check && r.answer === 'no' && checks[r.check]?.no && checks[r.check].no !== 'none' ? 'red-flag' : r.predicate) : r.type
   const short = !longLabels && r.type === 'question' ? cardOf(r.id)?.short : undefined
   const actions: Action[] = [{ label: 'Details', icon: Info, pressed: selected, onClick: () => select(selected ? undefined : r.id) }]
-  if (r.type === 'paper' && paperUrl(r)) actions.push({ label: 'Open the paper in a new tab', icon: ExternalLink, href: paperUrl(r)!, external: true })
+  if (r.type === 'paper' && paperUrl(r)) actions.push({ label: `${FORM_WORDS[formOf(r)].open} in a new tab`, icon: ExternalLink, href: paperUrl(r)!, external: true })
   if (question?.relation) actions.push({ label: 'Open on its own', icon: Maximize2, href: `#${r.id}` })
   const field = FIELD_OF[r.type]
   if (field) {

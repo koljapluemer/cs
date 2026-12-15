@@ -1,4 +1,4 @@
-import { checks, isStance, type AnyRecord, type RecordOf } from './model.ts'
+import { checks, formOf, isStance, type AnyRecord, type RecordOf } from './model.ts'
 
 // These are our choices for how recorded judgments affect ratings.
 const STRENGTH = { weak: 1, moderate: 2, strong: 4 }
@@ -60,6 +60,7 @@ export function recordChecks(record: AnyRecord, graph: Graph) {
   )) : undefined
   return Object.entries(checks).flatMap(([key, rule]) => {
     if (!rule.on.includes(record.type)) return []
+    if (record.type === 'paper' && rule.forms && !rule.forms.includes(formOf(record))) return []
     const judgments = own.filter((a) => a.check === key)
     if (record.type === 'finding' && !appliesTo(rule, comparisonKind(record))) return []
     if (kinds && rule.kinds && !judgments.length && ![...kinds].some((kind) => appliesTo(rule, kind))) return []

@@ -4,7 +4,7 @@
 //   node tools/validate.ts --history   also check every past commit that touched data/ (used by CI)
 import { execFileSync } from 'node:child_process'
 import { globSync, readFileSync } from 'node:fs'
-import { assertionProblems, checks, currentRecords, isStance, parseRecord, references, typeOf, type AnyRecord, type RecordOf } from '../src/model.ts'
+import { assertionProblems, checks, currentRecords, formOf, isStance, parseRecord, references, typeOf, type AnyRecord, type RecordOf } from '../src/model.ts'
 
 const git = (...args: string[]) => execFileSync('git', args, { encoding: 'utf8' })
 const problems: string[] = []
@@ -47,7 +47,7 @@ const unique = (key: string, r: AnyRecord) => {
 for (const r of current) {
   if (r.type === 'search') {
     if (!['claim', 'question'].includes(typeOf(r.about))) problems.push(`${r.id}: a search must be about a claim or question`)
-    if (r.added.some((id) => typeOf(id) !== 'paper')) problems.push(`${r.id}: added must list papers`)
+    if (r.added.some((id) => !['paper', 'software'].includes(typeOf(id)))) problems.push(`${r.id}: added must list papers or software`)
     if (typeof r.results === 'number' && r.screened > r.results) problems.push(`${r.id}: screened exceeds results`)
     if (r.added.length + r.leftOut.length > r.screened) problems.push(`${r.id}: added and leftOut exceed screened`)
   }
@@ -58,6 +58,9 @@ for (const r of current) {
       unique(`check ${r.subject} ${r.check} ${r.by}`, r)
       const subject = records.get(r.subject)
       const kinds = checks[r.check ?? '']?.kinds
+      const forms = checks[r.check ?? '']?.forms
+      if (subject?.type === 'paper' && forms && !forms.includes(formOf(subject)))
+        problems.push(`${r.id}: ${r.check} doesn't apply to a ${formOf(subject)}`)
       if (subject?.type === 'finding' && kinds && !kinds.includes(subject.kind ?? 'comparison'))
         problems.push(`${r.id}: ${r.check} doesn't apply to ${subject.kind ?? 'comparison'} findings`)
     }

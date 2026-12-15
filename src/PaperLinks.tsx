@@ -5,7 +5,8 @@ import { PAPER_LINKS, predicates } from './model.ts'
 import { assertions, citations, labelOf, referencesOf, sameAuthors } from './store.ts'
 import { hashFor } from './url.ts'
 
-export function PaperLinks({ id, page, select }: { id: string; page?: string; select: (id: string) => void }) {
+/** `study` is false for web pages, blog posts and talks, which have no reference list to miss. */
+export function PaperLinks({ id, page, select, study = true }: { id: string; page?: string; select: (id: string) => void; study?: boolean }) {
   const list = referencesOf(id)
   const judged = assertions.filter((a) => PAPER_LINKS.includes(a.predicate) && (a.subject === id || a.object === id))
   const cites = citations.filter((c) => c.citing === id).map((c) => ({ paper: c.cited, names: [] as string[] }))
@@ -55,8 +56,8 @@ export function PaperLinks({ id, page, select }: { id: string; page?: string; se
           </div></li>
         })}</ul>
       </section>}
-      {group('Cites', 'cites', cites, list ? 'No citation of another paper here was found.' : 'No public reference list was found.')}
-      {group('Cited by', 'cited-by', citedBy, 'No citation by another paper here was found.')}
+      {group('Cites', 'cites', cites, !study ? undefined : list ? 'No citation of another paper here was found.' : 'No public reference list was found.')}
+      {group('Cited by', 'cited-by', citedBy, study ? 'No citation by another paper here was found.' : undefined)}
       {list && <p className="quiet small">Only papers on this site are listed. {Math.min(list.cites.length, list.entries)} of this paper’s {list.entries} references could be identified, through {list.sources.join(' and ')} on {list.at.slice(0, 10)}.</p>}
       {group('Same authors', 'person', sameAuthors(id))}
     </>

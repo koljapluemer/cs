@@ -47,9 +47,10 @@ export const citations = ofType('references').flatMap((r) =>
 /** Other papers by at least one of the same people, with their names. */
 export function sameAuthors(paperId: string): { paper: string; names: string[] }[] {
   const paper = get('paper', paperId)
-  const own = new Set(paper ? authorsOf(paper).map((a) => a.person) : [])
+  const people = (work: RecordOf<'paper'>) => authorsOf(work).flatMap((a) => a.person ?? [])
+  const own = new Set(paper ? people(paper) : [])
   return papers.flatMap((p) => {
-    const names = authorsOf(p).filter((a) => own.has(a.person)).map((a) => labelOf(a.person))
+    const names = people(p).filter((person) => own.has(person)).map(labelOf)
     return p.id !== paperId && names.length ? [{ paper: p.id, names }] : []
   })
 }

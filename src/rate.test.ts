@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { type AnyRecord, type RecordOf } from './model.ts'
-import { rateClaim, rateQuestion, weightOf } from './rate.ts'
+import { rateClaim, rateQuestion, recordChecks, weightOf } from './rate.ts'
 
 const base = { schema: 1 as const, by: 'agent/test', at: '2026-12-14T00:00:00Z' }
 type A = RecordOf<'assertion'>
@@ -108,4 +108,17 @@ test('paper-only retraction excludes its findings from the weighted count', () =
   assert.equal(rating.for, 0)
   assert.equal(rating.state, "couldn't tell")
   assert.equal(rating.studies[0].ignored, 'Disqualified by a check')
+})
+
+test('checks about how a study was run apply to papers, not to talks, but still to results reported in a talk', () => {
+  const work = (form?: RecordOf<'paper'>['form']): RecordOf<'paper'> =>
+    ({ ...base, id: `paper/${form ?? 'paper'}`, type: 'paper', label: 'p', title: 't', form, doi: 'not reported', year: 2024,
+      venue: 'not reported', authors: 'not reported', funding: 'not reported', foundVia: '' })
+  const keys = (r: AnyRecord, records: AnyRecord[] = []) => recordChecks(r, graph([r, ...records])).map((c) => c.key)
+  assert.ok(keys(work()).includes('preregistered'))
+  assert.ok(!keys(work('talk')).includes('preregistered'))
+  assert.ok(keys(work('talk')).includes('no-stake'))
+  const talk = work('talk')
+  const result = finding('telemetry', 'telemetry', 'talk')
+  assert.ok(keys(result, [talk]).includes('numbers-agree'))
 })
