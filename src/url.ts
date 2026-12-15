@@ -1,5 +1,5 @@
 // The URL holds the whole view, so that any view can be shared and the browser's Back button undoes the last step:
-//   #question/virtual-nose?open=claim/nose-reduces-sickness&show=flags&about=paper/yip-2024&without=paper:paper/yip-2024
+//   #question/virtual-nose?open=claim/nose-reduces-sickness&show=sources&about=paper/yip-2024&without=paper:paper/yip-2024
 //   #?view=map&about=question/virtual-nose
 import { useEffect, useState } from 'react'
 import { newest } from './store.ts'

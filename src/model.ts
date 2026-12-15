@@ -262,6 +262,8 @@ export function references(r: AnyRecord): string[] {
 
 /** Predicates whose assertions carry their own label: an open check's question, or a free relation's wording. */
 export const LABELLED = ['open-check', 'relation']
+/** Notes that should have a label, so that their cards say what they are about. Older ones lack it, which `npm run gaps` lists. */
+export const MAY_BE_LABELLED = ['caveat', 'possible-explanation']
 const EVIDENCED = ['proposes', 'uses-software', 'relation']
 
 /** Vocabulary problems that the per-record shape can't express. */
@@ -278,7 +280,7 @@ export function assertionProblems(a: RecordOf<'assertion'>): string[] {
   if (!rule.flag && a.flag) problems.push(`"${a.predicate}" takes no flag`)
   if (a.strength && !isStance(a.predicate)) problems.push(`"${a.predicate}" takes no strength`)
   if (a.also && !['open-check', 'caveat'].includes(a.predicate)) problems.push(`"${a.predicate}" takes no also`)
-  if (a.label && !LABELLED.includes(a.predicate)) problems.push(`"${a.predicate}" takes no label`)
+  if (a.label && ![...LABELLED, ...MAY_BE_LABELLED].includes(a.predicate)) problems.push(`"${a.predicate}" takes no label`)
   if (LABELLED.includes(a.predicate) && !a.label) problems.push(`"${a.predicate}" needs a label`)
   if (EVIDENCED.includes(a.predicate) && !a.evidence?.length) problems.push(`${a.predicate} needs evidence`)
   if (a.predicate === 'check') {

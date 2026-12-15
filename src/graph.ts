@@ -6,7 +6,7 @@ import { authorsOf, checks, NOT_REPORTED, STANCES, isStance, type AnyRecord, typ
 import { checkAnswer, findingChecks, independentGroups, isProblem, rateClaim, type Rating } from './rate.ts'
 import { about, assertions, get, ofType, records } from './store.ts'
 
-export type Layers = { conflicts: boolean; flags: boolean; sources: boolean }
+export type Layers = { conflicts: boolean; sources: boolean }
 export type Study = { study: string; stance: string; counted: boolean; readInFull: boolean; flags: number; papers: string[]; pooled?: boolean }
 export type ClaimData = { studies: Study[]; findings: number; conflicts: number; open: boolean; rating: Rating; pooled: Study[] }
 export type Relation = 'Broader' | 'More specific' | 'Related'
@@ -241,7 +241,7 @@ export function build(page: string, lens: Rule[], layers: Layers, open: Readonly
     const subject = get('assertion', a.subject)
     const anchor = nodes.has(a.subject) ? a.subject : subject && isStance(subject.predicate) ? subject.subject : a.subject
     const anchors = [...new Set([anchor, ...(a.also ?? [])])].filter((id) => nodes.has(id))
-    if (!anchors.some((id) => layers.flags || nodes.get(id)?.data.commentsOpen)) continue
+    if (!anchors.some((id) => nodes.get(id)?.data.commentsOpen)) continue
     // It stacks under the first card it is about, with ordinary lines to any others.
     node(a, COLUMN.rest, anchors.every(isOff) || rulesAgainst(lens, a).length > 0, anchors[0])
     const kind = a.predicate === 'check' && a.answer === 'no' && checks[a.check!]?.no && checks[a.check!].no !== 'none' ? 'red-flag' : isStance(a.predicate) ? 'disputes' : a.predicate
@@ -310,15 +310,20 @@ export async function layout(nodes: GraphNode[], edges: Edge[]): Promise<Map<str
       'elk.layered.considerModelOrder.strategy': 'NODES_AND_EDGES',
       'elk.layered.crossingMinimization.forceNodeModelOrder': 'true',
     },
+    // A card's lines meet it halfway down the card itself, not halfway down the notes stacked under it.
     children: nodes.filter((n) => laidOut.has(n.id)).map((n) => ({
       id: n.id,
       ...stack(n),
-      layoutOptions: { 'elk.partitioning.partition': String(n.data.column) },
+      layoutOptions: { 'elk.partitioning.partition': String(n.data.column), 'elk.portConstraints': 'FIXED_POS' },
+      ports: [
+        { id: `${n.id}:in`, x: 0, y: size(n).height / 2, width: 0, height: 0, layoutOptions: { 'elk.port.side': 'WEST' } },
+        { id: `${n.id}:out`, x: stack(n).width, y: size(n).height / 2, width: 0, height: 0, layoutOptions: { 'elk.port.side': 'EAST' } },
+      ],
     })),
     // Lines between questions would push the claims into another column, and conflicts join cards in one column.
     edges: edges
       .filter((e) => e.type !== 'question' && e.type !== 'conflict' && laidOut.has(e.source) && laidOut.has(e.target))
-      .map((e) => ({ id: e.id, sources: [e.source], targets: [e.target] })),
+      .map((e) => ({ id: e.id, sources: [`${e.source}:out`], targets: [`${e.target}:in`] })),
   })
   const positions = new Map((result.children ?? []).map((c) => [c.id, { x: c.x ?? 0, y: c.y ?? 0 }]))
   const placeNotes = (host: GraphNode) => {

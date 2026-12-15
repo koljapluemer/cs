@@ -21,14 +21,14 @@ import { Legend, StudyDots } from './StudyDots.tsx'
 import { go, hashFor, type Url } from './url.ts'
 import { useLayout } from './useLayout.ts'
 
-type Actions = { fold: (id: string) => void; select: (id?: string) => void; selected?: string; lens: Rule[]; toggle: (rule: Rule) => void; allFlags: boolean; longLabels: boolean }
-const CardContext = createContext<Actions>({ fold: () => {}, select: () => {}, lens: [], toggle: () => {}, allFlags: false, longLabels: false })
+type Actions = { fold: (id: string) => void; select: (id?: string) => void; selected?: string; lens: Rule[]; toggle: (rule: Rule) => void; longLabels: boolean }
+const CardContext = createContext<Actions>({ fold: () => {}, select: () => {}, lens: [], toggle: () => {}, longLabels: false })
 
 const FIELD_OF: Partial<Record<string, Field>> = { paper: 'paper', org: 'org', venue: 'venue' }
 
 function Card({ data, selected }: NodeProps<GraphNode>) {
   const { record: r, off, flagCount, caveatCount, commentsOpen, claim, question, sameAuthors: shared, linked } = data
-  const { fold, select, lens, toggle, allFlags, longLabels } = useContext(CardContext)
+  const { fold, select, lens, toggle, longLabels } = useContext(CardContext)
   const kind = r.type === 'assertion' ? (r.check && r.answer === 'no' && checks[r.check]?.no && checks[r.check].no !== 'none' ? 'red-flag' : r.predicate) : r.type
   const short = !longLabels && r.type === 'question' ? cardOf(r.id)?.short : undefined
   const actions: Action[] = [{ label: 'Details', icon: Info, pressed: selected, onClick: () => select(selected ? undefined : r.id) }]
@@ -50,7 +50,7 @@ function Card({ data, selected }: NodeProps<GraphNode>) {
     pills.push({ key: 'findings', open: claim.open, count: claim.findings, label, toggle: () => fold(r.id) })
   }
   const remarks = [flagCount && plural(flagCount, 'problem or open check', 'problems and open checks'), caveatCount && plural(caveatCount, 'caveat')].filter(Boolean).join(' and ')
-  if (remarks && r.type !== 'assertion' && !allFlags) remarkPills.push({ key: 'comments', icon: flagCount ? 'open-check' : 'caveat', open: commentsOpen, count: flagCount + caveatCount, label: remarks, toggle: () => fold(commentsOf(r.id)) })
+  if (remarks && r.type !== 'assertion') remarkPills.push({ key: 'comments', icon: flagCount ? 'open-check' : 'caveat', open: commentsOpen, count: flagCount + caveatCount, label: remarks, toggle: () => fold(commentsOf(r.id)) })
   return (
     <div className={`record ${kind} ${off ? 'off' : ''} ${question && !question.open ? 'folded' : ''} ${selected ? 'selected' : ''}`}>
       <Handle type="target" position={Position.Left} isConnectable={false} />
@@ -152,11 +152,16 @@ const edgeTypes = { stance: StanceEdge, question: BendingEdge, cites: BendingEdg
 const nodeTypes = Object.fromEntries(['question', 'claim', 'finding', 'paper', 'org', 'venue', 'assertion'].map((t) => [t, Card]))
 
 // A broad question has so many connected ones that fitting them all would make everything unreadable.
-const isFolded = (n: GraphNode) => !!n.data.question && !n.data.question.open
+// Once claims are unfolded, the view fits them and their findings.
+const asideFrom = (nodes: GraphNode[]) => {
+  const unfolded = nodes.some((n) => n.data.claim?.open)
+  return (n: GraphNode) => (!!n.data.question && !n.data.question.open) || (unfolded && !n.data.claim?.open && n.type !== 'finding')
+}
 
 function Graph({ question, lens, layers, open, selected }: { question: string; lens: Rule[]; layers: Layers; open: ReadonlySet<string>; selected?: string }) {
   const graph = useMemo(() => build(question, lens, layers, open), [question, lens, layers, open])
-  const { place, placed, onNodesChange, onFocus } = useLayout(graph, layout, open, isFolded)
+  const aside = useMemo(() => asideFrom(graph.nodes), [graph])
+  const { place, placed, onNodesChange, onFocus } = useLayout(graph, layout, open, aside)
   // Links between papers would tangle the graph, so they only show for one paper at a time.
   const [hovered, setHovered] = useState<string>()
   const paper = hovered ?? selected
@@ -199,7 +204,6 @@ function Graph({ question, lens, layers, open, selected }: { question: string; l
 
 const LAYERS: { key: keyof Layers; label: string; icon: string }[] = [
   { key: 'conflicts', label: 'Conflicts', icon: 'contradicts' },
-  { key: 'flags', label: 'Problems and open checks', icon: 'open-check' },
   { key: 'sources', label: 'Institutions and venues', icon: 'org' },
 ]
 
@@ -221,7 +225,7 @@ export function QuestionPage({ question, url: { params, trail }, longLabels, set
   }, [part('open'), opening])
   const layers = useMemo<Layers>(() => {
     const shown = params.has('show') ? params.getAll('show') : ['conflicts']
-    return { conflicts: shown.includes('conflicts'), flags: shown.includes('flags'), sources: shown.includes('sources') }
+    return { conflicts: shown.includes('conflicts'), sources: shown.includes('sources') }
   }, [part('show')])
   const lens = useMemo(() => decode(params.getAll('without')), [part('without')])
   const asking = newest(params.get('about') ?? '')
@@ -303,7 +307,7 @@ export function QuestionPage({ question, url: { params, trail }, longLabels, set
       </header>
       <main className="graph" id="main-content" tabIndex={-1}>
         <ReactFlowProvider>
-          <CardContext value={{ fold, select, selected: about, lens, toggle, allFlags: layers.flags, longLabels }}>
+          <CardContext value={{ fold, select, selected: about, lens, toggle, longLabels }}>
             <Graph question={question.id} lens={lens} layers={layers} open={open} selected={about} />
           </CardContext>
           {about && (

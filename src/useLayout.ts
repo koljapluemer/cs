@@ -9,6 +9,8 @@ type Layout<N> = (nodes: N[], edges: Edge[]) => Promise<Positions>
 const GLIDE = 250
 const MARGIN = 40
 const FOCUS_MARGIN = 4
+/** The smallest zoom at which a card can still be read, so the view never fits beyond it. */
+const READABLE = 0.7
 const NOTHING: ReadonlySet<string> = new Set()
 
 /** How far to move the range so that it fits in the window, without pushing `keep` out of it. */
@@ -23,7 +25,7 @@ function nudge(range: Range, keep: Range, size: number) {
 /**
  * Measure the cards and lay them out. `graph`, `layout` and `open` must keep their identity between renders.
  * When a single card in `open` unfolds or folds, it stays where it is and the others glide. Any other change fits the view.
- * Cards that are `aside` may end up outside it.
+ * The view fits the cards that aren't `aside`, as far as they stay readable.
  */
 export function useLayout<N extends Node>(graph: { nodes: N[]; edges: Edge[] }, layout: Layout<N>, open: ReadonlySet<string> = NOTHING, aside?: (n: N) => boolean) {
   const [positions, setPositions] = useState<Positions>(new Map())
@@ -72,7 +74,11 @@ export function useLayout<N extends Node>(graph: { nodes: N[]; edges: Edge[] }, 
       // Worked out here, because the graph may not have moved its cards yet.
       const { x, y } = extent(graph.nodes.filter((n) => !aside?.(n)).map((n) => n.id), next)
       const bounds = { x: x[0], y: y[0], width: x[1] - x[0], height: y[1] - y[0] }
-      setViewport(getViewportForBounds(bounds, view.current.width, view.current.height, 0.15, 1.25, { left: '45px', right: '75px', y: '5%' }))
+      const fit = getViewportForBounds(bounds, view.current.width, view.current.height, READABLE, 1.25, { left: '45px', right: '75px', y: '5%' })
+      // Cards stay readable. What is too wide then starts at the left, where reading starts. What is too tall stays
+      // centred, which keeps an unfolded claim beside the middle of its findings.
+      if (bounds.width * fit.zoom > view.current.width - 120) fit.x = 45 - bounds.x * fit.zoom
+      setViewport(fit)
       return
     }
 
