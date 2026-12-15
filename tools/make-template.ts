@@ -45,8 +45,7 @@ for (const file of globSync('**/*.md', { cwd: target, exclude: ['node_modules/**
   const path = join(target, file)
   const text = readFileSync(path, 'utf8')
   const stripped = text.replace(/^[ \t]*<!-- field-specific\b[^\n]*-->\n[\s\S]*?^[ \t]*<!-- \/field-specific -->\n(\n(?=\n|#))?/gm, '')
-  const filled = repo ? stripped.replaceAll('OWNER/diy-semantic-claims-graph', repo) : stripped
-  if (filled !== text) writeFileSync(path, filled)
+  if (stripped !== text) writeFileSync(path, stripped)
 }
 
 for (const file of ['package.json', 'package-lock.json']) {
@@ -68,5 +67,13 @@ for (const file of globSync('**/*', { cwd: target, exclude: ['node_modules/**', 
 if (leftovers.length) {
   console.error(`Words from this field are still in the template:\n${leftovers.join('\n')}`)
   process.exit(1)
+}
+// After the check, because the owner's name can look like this graph's people.
+if (repo) {
+  for (const file of globSync('**/*.md', { cwd: target, exclude: ['node_modules/**', '.git/**'] })) {
+    const path = join(target, file)
+    const text = readFileSync(path, 'utf8')
+    if (text.includes('OWNER/diy-semantic-claims-graph')) writeFileSync(path, text.replaceAll('OWNER/diy-semantic-claims-graph', repo))
+  }
 }
 console.log(`Template written to ${target}`)
