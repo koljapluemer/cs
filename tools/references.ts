@@ -1,5 +1,5 @@
 // Import a paper's reference list, so that papers here can be linked to each other.
-//   node tools/references.ts --by agent/claude-code--claude-opus-5-5 [paper/yip-2024 ...]
+//   node tools/references.ts --by agent/claude-code--claude-opus-5-5 [paper/smith-2024 ...]
 // Without paper IDs, it imports every paper that has no list yet. Writes data/references/ID.json.
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { parseArgs } from 'node:util'

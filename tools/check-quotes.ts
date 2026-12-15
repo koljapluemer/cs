@@ -1,5 +1,5 @@
 // Check that every quote from a source really occurs in its text.
-//   node tools/check-quotes.ts paper/yip-2024 path/to/extracted-text.txt
+//   node tools/check-quotes.ts paper/smith-2024 path/to/extracted-text.txt
 // Leaves out superseded and retracted records. Ignores whitespace, hyphenation and typographic variants, which text extraction mangles.
 import { readFileSync } from 'node:fs'
 import { loadCurrent, newestId } from './load.ts'

@@ -1,5 +1,5 @@
 // The data model, shared by the validator and the site.
-// A record's ID is its path under data/ without ".json", e.g. "paper/yip-2024".
+// A record's ID is its path under data/ without ".json", e.g. "paper/smith-2024".
 import { z } from 'zod'
 import vocabulary from '../vocabulary.json' with { type: 'json' }
 import siteJson from '../site.json' with { type: 'json' }

@@ -1,5 +1,5 @@
 // Turn a paper's first page into a footprint: 15 by 20 cells that show only its layout.
-//   node tools/footprint.ts paper/yip-2024 file.pdf --by agent/claude-code--claude-opus-5-5 [--page 2] [--url https://...]
+//   node tools/footprint.ts paper/smith-2024 file.pdf --by agent/claude-code--claude-opus-5-5 [--page 2] [--url https://...]
 // Writes data/footprint/ID.json and prints the footprint. Needs pdftotext and pdftoppm (poppler).
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
