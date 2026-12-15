@@ -24,9 +24,9 @@ export function ActionRow({ actions }: { actions: Action[] }) {
 export type Pill = { key: string; open: boolean; count: number; label: string; toggle: () => void; icon?: string }
 
 /** Unfold more of the graph, where the lines to it start. */
-export function Pills({ pills }: { pills: Pill[] }) {
+export function Pills({ pills, className = '' }: { pills: Pill[]; className?: string }) {
   return pills.length > 0 && (
-    <div className="pills nodrag nopan">
+    <div className={`pills ${className} nodrag nopan`}>
       {pills.map((p) => {
         const label = `${p.open ? 'Hide' : 'Show'} ${p.label}`
         return (

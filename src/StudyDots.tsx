@@ -4,8 +4,10 @@ import { pooledOn, studiesOn, type Study } from './graph.ts'
 import type { Rule } from './lens.ts'
 import type { RecordOf } from './model.ts'
 import { labelOf } from './store.ts'
+import { Icon } from './icons.tsx'
 
 const noLens: Rule[] = []
+const LINKS = [['contradicts', 'Findings conflict'], ['possible-explanation', 'Possible explanations'], ['reported-in', 'Reported in'], ['published-in', 'Published in'], ['affiliation', 'An author’s institution'], ['written-by', 'Written by']]
 const STANCE_LABELS: Record<string, string> = { supports: 'for', opposes: 'against', 'inconclusive-on': 'inconclusive', mixed: 'mixed' }
 
 const tally = (studies: Study[]) =>
@@ -91,6 +93,10 @@ export function Legend({ grouped = false }: { grouped?: boolean }) {
         <p>Each circle is one study.</p>
         <ul>{LEGEND.map(([look, text]) => <li key={text}><Dot look={{ stance: 'supports', readInFull: true, flags: 0, counted: true, ...look }} /> {text}</li>)}</ul>
         <p className="quiet">Unchecked items have no pennant.{grouped && ' Each group of dots is about one claim; hover to see which. The broadest questions only show a count.'}</p>
+        {!grouped && <>
+          <p>Icons on the lines say how cards are linked.</p>
+          <ul>{LINKS.map(([icon, text]) => <li key={icon}><Icon of={icon} /> {text}</li>)}</ul>
+        </>}
         {!grouped && <p className="quiet">Point at a paper to see its links to the others. Arrows lead to the papers it cites. Public reference lists have gaps, so there may be more.</p>}
         {grouped && <p className="quiet">Bigger cards have more studies, counting those under more specific questions. More studies doesn’t mean a clearer answer.</p>}
       </div>

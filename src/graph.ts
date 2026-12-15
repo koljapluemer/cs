@@ -22,7 +22,7 @@ export { STANCES }
 const noLens: Rule[] = []
 const COMMENTS = ['possible-explanation', 'caveat', 'disputes']
 
-// Columns from left to right. Papers, conflicts and everything about them share the last part, where their links set the order.
+// Columns from left to right. Papers and everything about them share the last part, where their links set the order.
 const COLUMN = { question: 0, claim: 1, finding: 2, rest: 3 }
 
 export function scope(questions: string | string[]) {
@@ -190,6 +190,13 @@ export function build(page: string, lens: Rule[], layers: Layers, open: Readonly
   const edge = (id: string, source: string, target: string, kind: string, off = false, strength?: RecordOf<'assertion'>['strength']) =>
     edges.push({ id, source, target, type: isStance(kind) ? 'stance' : undefined, data: { kind, off, strength }, className: off ? `${kind} off` : kind })
 
+  /** A plain link that says what it is with an icon where it meets its target. */
+  const relation = (id: string, source: string, target: string, kind: string, off = false) =>
+    edges.push({ id, source, target, type: 'relation', data: { kind, off }, className: off ? 'plain off' : 'plain' })
+  /** Problems and caveats leave a card beside the line that counts them, not where its other links leave. */
+  const remark = (id: string, source: string, target: string, kind: string, off = false) =>
+    edges.push({ id, source, target, sourceHandle: 'remarks', data: { kind, off }, className: off ? `${kind} off` : kind })
+
   for (const id of questions.order) node(records.get(id), COLUMN.question)
   for (const [id, { from, to, relation }] of questions.links) edges.push({ id, source: from, target: to, type: 'question', data: { side: 'left' }, className: relation === 'Related' ? 'related' : '' })
   for (const c of claims) node(c, COLUMN.claim)
@@ -197,7 +204,7 @@ export function build(page: string, lens: Rule[], layers: Layers, open: Readonly
   for (const f of findings) node(f, COLUMN.finding, rulesAgainst(lens, f).length > 0)
   for (const a of stances) edge(a.id, a.object!, a.subject, a.predicate, isOff(a.subject) || rulesAgainst(lens, a).length > 0, a.strength)
   for (const p of papers) node(p, COLUMN.rest, findings.filter((f) => f.paper === p.id).every((f) => isOff(f.id)))
-  for (const f of findings) edge(`paper:${f.id}`, f.id, f.paper, 'plain', isOff(f.id))
+  for (const f of findings) relation(`paper:${f.id}`, f.id, f.paper, 'reported-in', isOff(f.id))
 
   // Assertions about assertions are drawn as nodes, because an edge can't point at an edge.
   const comments = (subject: string, predicates: string[]) => {
@@ -208,20 +215,21 @@ export function build(page: string, lens: Rule[], layers: Layers, open: Readonly
       comments(a.id, COMMENTS)
     }
   }
+  // A conflict is a line between its two findings. What hangs on it shows in its details.
   if (layers.conflicts) {
     for (const a of conflicts) {
       if (!a.object || !nodes.has(a.subject) || !nodes.has(a.object)) continue
-      node(a, COLUMN.rest, isOff(a.subject) || isOff(a.object) || rulesAgainst(lens, a).length > 0)
-      edge(`from:${a.id}`, a.subject, a.id, 'contradicts', isOff(a.id))
-      edge(`to:${a.id}`, a.object, a.id, 'contradicts', isOff(a.id))
-      comments(a.id, COMMENTS)
+      const off = isOff(a.subject) || isOff(a.object) || rulesAgainst(lens, a).length > 0
+      edges.push({ id: a.id, source: a.subject, target: a.object, type: 'conflict', className: off ? 'contradicts off' : 'contradicts', data: { kind: 'contradicts', off, explanations: about(a.id, 'possible-explanation').length } })
     }
   }
   if (layers.sources) {
     for (const p of papers) {
-      for (const id of new Set([...authorsOf(p).map((a) => a.org), p.venue].filter((o) => o !== NOT_REPORTED))) {
+      const authors = authorsOf(p)
+      for (const id of new Set([...authors.map((a) => a.org), p.venue].filter((o) => o !== NOT_REPORTED))) {
         node(records.get(id), COLUMN.rest)
-        edge(`${p.id}>${id}`, p.id, id, 'plain', isOff(p.id))
+        const kind = id === p.venue ? 'published-in' : authors.some((a) => a.org === id && !a.person) ? 'written-by' : 'affiliation'
+        relation(`${p.id}>${id}`, p.id, id, kind, isOff(p.id))
       }
     }
   }
@@ -232,7 +240,7 @@ export function build(page: string, lens: Rule[], layers: Layers, open: Readonly
     if (!anchors.some((id) => layers.flags || nodes.get(id)?.data.commentsOpen)) continue
     node(a, COLUMN.rest, anchors.every(isOff) || rulesAgainst(lens, a).length > 0)
     const kind = a.predicate === 'check' && a.answer === 'no' && checks[a.check!]?.no && checks[a.check!].no !== 'none' ? 'red-flag' : isStance(a.predicate) ? 'disputes' : a.predicate
-    for (const id of anchors) edge(`problem:${id}:${a.id}`, id, a.id, kind, isOff(a.id))
+    for (const id of anchors) (nodes.get(id)!.data.record.type === 'assertion' ? edge : remark)(`problem:${id}:${a.id}`, id, a.id, kind, isOff(a.id))
     comments(a.id, COMMENTS)
   }
   return { nodes: [...nodes.values()], edges }
@@ -286,8 +294,8 @@ export async function layout(nodes: GraphNode[], edges: Edge[]): Promise<Map<str
       height: n.measured?.height ?? 80,
       layoutOptions: { 'elk.partitioning.partition': String(n.data.column) },
     })),
-    // Lines between questions would push the claims into another column.
-    edges: edges.filter((e) => e.type !== 'question').map((e) => ({ id: e.id, sources: [e.source], targets: [e.target] })),
+    // Lines between questions would push the claims into another column, and conflicts join cards in one column.
+    edges: edges.filter((e) => e.type !== 'question' && e.type !== 'conflict').map((e) => ({ id: e.id, sources: [e.source], targets: [e.target] })),
   })
   const positions = new Map((result.children ?? []).map((c) => [c.id, { x: c.x ?? 0, y: c.y ?? 0 }]))
   // Folded questions are indented, so that the unfolded ones stand out.

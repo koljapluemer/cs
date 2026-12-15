@@ -1,7 +1,7 @@
 import { Background, BaseEdge, Controls, EdgeLabelRenderer, getBezierPath, Handle, MarkerType, Position, ReactFlow, ReactFlowProvider, type Edge, type EdgeProps, type NodeProps } from '@xyflow/react'
 import { ArrowLeft, ExternalLink, Eye, EyeOff, Info, Maximize2, RotateCcw } from 'lucide-react'
 import { createContext, useContext, useMemo, useRef, useState } from 'react'
-import { BendingEdge } from './BendingEdge.tsx'
+import { BendingEdge, useBendingPath } from './BendingEdge.tsx'
 import { ActionRow, Pills, TOUCH, ZoomForStyles, type Action, type Pill } from './CardActions.tsx'
 import { build, claimsShowing, commentsOf, layout, questionsOn, scope, studiesUnder, type GraphNode, type Layers } from './graph.ts'
 import { NodeLabelToggle, type NodeLabelPreference } from './NodeLabelToggle.tsx'
@@ -40,6 +40,7 @@ function Card({ data, selected }: NodeProps<GraphNode>) {
     actions.push({ label: leftOut ? 'Count again' : 'Leave out', icon: leftOut ? Eye : EyeOff, onClick: () => toggle({ field, value: r.id }) })
   }
   const pills: Pill[] = []
+  const remarkPills: Pill[] = []
   if (question?.relation && (question.open || question.claims + question.more > 0)) {
     const label = [question.claims && plural(question.claims, 'claim'), (question.open || question.more) && 'connected questions'].filter(Boolean).join(' and ')
     pills.push({ key: 'question', open: question.open, count: question.claims, label, toggle: () => fold(r.id) })
@@ -49,7 +50,7 @@ function Card({ data, selected }: NodeProps<GraphNode>) {
     pills.push({ key: 'findings', open: claim.open, count: claim.findings, label, toggle: () => fold(r.id) })
   }
   const remarks = [flagCount && plural(flagCount, 'problem or open check', 'problems and open checks'), caveatCount && plural(caveatCount, 'caveat')].filter(Boolean).join(' and ')
-  if (remarks && r.type !== 'assertion' && !allFlags) pills.push({ key: 'comments', icon: flagCount ? 'open-check' : 'caveat', open: commentsOpen, count: flagCount + caveatCount, label: remarks, toggle: () => fold(commentsOf(r.id)) })
+  if (remarks && r.type !== 'assertion' && !allFlags) remarkPills.push({ key: 'comments', icon: flagCount ? 'open-check' : 'caveat', open: commentsOpen, count: flagCount + caveatCount, label: remarks, toggle: () => fold(commentsOf(r.id)) })
   return (
     <div className={`record ${kind} ${off ? 'off' : ''} ${question && !question.open ? 'folded' : ''} ${selected ? 'selected' : ''}`}>
       <Handle type="target" position={Position.Left} isConnectable={false} />
@@ -57,7 +58,8 @@ function Card({ data, selected }: NodeProps<GraphNode>) {
       {question?.relation ? <span className="kind"><Icon of={question.relation} /><span>{question.relation} question</span></span> : <Kind record={r} />}
       {r.type === 'assertion' ? (
         <>
-          {r.label && <strong>{r.label}</strong>}
+          {/* Without a label of its own, the reason says what it is about, instead of the card only naming its kind. */}
+          {r.label ? <strong>{r.label}</strong> : r.reason && <span className="reason" title={r.reason}>{r.reason}</span>}
           {data.disagreement && <span className="remark">Judges disagree</span>}
         </>
       ) : <strong title={short ? labelOf(r.id) : undefined}>{short ?? labelOf(r.id)}</strong>}
@@ -71,9 +73,11 @@ function Card({ data, selected }: NodeProps<GraphNode>) {
       {caveatCount > 0 && <span className="remark"><Icon of="caveat" /> {plural(caveatCount, 'caveat')}</span>}
       {off && <span className="remark"><Icon of="left-out" /> Left out</span>}
       <Handle type="source" position={Position.Right} isConnectable={false} />
+      <Handle type="source" id="remarks" position={Position.Right} isConnectable={false} className="remarks-handle" />
       {shared && <span className="same-authors" title={shared.join(', ')}><Icon of="person" /> {plural(shared.length, 'shared author')}</span>}
       <ActionRow actions={actions} />
       <Pills pills={pills} />
+      <Pills pills={remarkPills} className="remarks" />
     </div>
   )
 }
@@ -100,7 +104,51 @@ function StanceEdge({ id, data, ...e }: EdgeProps<Edge<{ kind: string; off: bool
   )
 }
 
-const edgeTypes = { stance: StanceEdge, question: BendingEdge, cites: BendingEdge }
+const RELATION_WORDS: Record<string, string> = { 'reported-in': 'Reported in', 'published-in': 'Published in', affiliation: 'An author’s institution', 'written-by': 'Written by' }
+
+/** A plain link names itself with an icon where it meets its target, so that the links to one card share one icon. */
+function RelationEdge({ data, ...e }: EdgeProps<Edge<{ kind: string; off: boolean }>>) {
+  const [path] = getBezierPath(e)
+  const words = RELATION_WORDS[data!.kind]
+  return (
+    <>
+      <BaseEdge path={path} interactionWidth={0} />
+      <EdgeLabelRenderer>
+        <span className={`edge-badge nodrag nopan ${data?.off ? 'off' : ''}`} role="img" aria-label={words} title={words} style={{ transform: `translate(-50%, -50%) translate(${e.targetX - 14}px, ${e.targetY}px)` }}>
+          <Icon of={data!.kind} />
+        </span>
+      </EdgeLabelRenderer>
+    </>
+  )
+}
+
+/** A conflict is a line between two findings. Its badge opens why they conflict and the possible explanations. */
+function ConflictEdge({ id, source, target, data }: EdgeProps<Edge<{ off: boolean; explanations: number }>>) {
+  const { select, selected } = useContext(CardContext)
+  const path = useBendingPath(source, target, 'right')
+  if (!path) return null
+  const [d, x, y] = path
+  const label = `Why these findings conflict${data?.explanations ? `, and ${plural(data.explanations, 'possible explanation')}` : ''}`
+  return (
+    <>
+      <BaseEdge path={d} interactionWidth={0} />
+      <EdgeLabelRenderer>
+        <button
+          className={`stance-badge conflict-badge nodrag nopan ${data?.off ? 'off' : ''} ${selected === id ? 'selected' : ''}`}
+          style={{ transform: `translate(-50%, -50%) translate(${x}px, ${y}px)` }}
+          title={label}
+          aria-label={label}
+          onClick={() => select(selected === id ? undefined : id)}
+        >
+          <Icon of="contradicts" />
+          {!!data?.explanations && <span><Icon of="possible-explanation" />{data.explanations}</span>}
+        </button>
+      </EdgeLabelRenderer>
+    </>
+  )
+}
+
+const edgeTypes = { stance: StanceEdge, question: BendingEdge, cites: BendingEdge, relation: RelationEdge, conflict: ConflictEdge }
 const nodeTypes = Object.fromEntries(['question', 'claim', 'finding', 'paper', 'org', 'venue', 'assertion'].map((t) => [t, Card]))
 
 // A broad question has so many connected ones that fitting them all would make everything unreadable.

@@ -2,7 +2,7 @@
 import {
   Search, ClipboardCheck, CircleHelp, GitMerge, Link2, Copy, ArrowDown, ArrowDownLeft, ArrowLeftRight, ArrowUp, ArrowUpRight, Lock, LockOpen, SearchX,
   CircleDashed, CircleMinus, CirclePlus, CircleQuestionMark, Contrast, EyeOff, FileText, Flag, FlaskConical, Landmark,
-  Library, Lightbulb, MessageCircleCheck, Code, Server, Spline, MessageCircleX, MessageSquareText, Star, Swords, TriangleAlert, User, Bot, type LucideIcon,
+  Library, Lightbulb, MessageCircleCheck, Code, Server, Spline, MessageCircleX, MessageSquareText, Star, Swords, BookOpenText, Newspaper, Building2, PenLine, TriangleAlert, User, Bot, type LucideIcon,
 } from 'lucide-react'
 import { checks, formOf, FORM_WORDS, predicates, type AnyRecord } from './model.ts'
 
@@ -41,6 +41,11 @@ const ICONS: Record<string, LucideIcon> = {
   endorses: MessageCircleCheck,
   'key-question': Star,
   'left-out': EyeOff,
+  // Plain links, drawn where they meet their target
+  'reported-in': BookOpenText,
+  'published-in': Newspaper,
+  affiliation: Building2,
+  'written-by': PenLine,
   // How another question relates to this one
   Broader: ArrowUp,
   'More specific': ArrowDown,

@@ -1,10 +1,15 @@
 // A line between two cards that can be in any position to each other.
 import { BaseEdge, getBezierPath, Position, useInternalNode, type Edge, type EdgeProps } from '@xyflow/react'
 
-/** Leaves each card on the side that faces the other. Between cards in one column, it bends through the gap beside them. */
-export function BendingEdge({ source, target, data, markerEnd }: EdgeProps<Edge<{ side?: 'left' | 'right' }>>) {
+type Side = 'left' | 'right'
+
+/**
+ * Leaves each card on the side that faces the other. Between cards in one column, it bends through the gap beside them.
+ * Gives the path and the point halfway along it.
+ */
+export function useBendingPath(source: string, target: string, side?: Side): [string, number, number] | undefined {
   const [from, to] = [useInternalNode(source), useInternalNode(target)]
-  if (!from || !to) return null
+  if (!from || !to) return undefined
   const box = (n: typeof from) => {
     const { x, y } = n.internals.positionAbsolute
     const width = n.measured.width ?? 0
@@ -13,12 +18,12 @@ export function BendingEdge({ source, target, data, markerEnd }: EdgeProps<Edge<
   const [a, b] = [box(from), box(to)]
   if (a.left < b.right && b.left < a.right) {
     // The inner side faces the middle of the map. Broad questions, in the middle itself, use their right side.
-    const side = data?.side ?? (a.middle > 1 ? 'left' : 'right')
-    const bend = (side === 'left' ? Math.min(a.left, b.left) : Math.max(a.right, b.right)) + (side === 'left' ? -34 : 34)
-    return <BaseEdge path={`M ${a[side]} ${a.y} C ${bend} ${a.y}, ${bend} ${b.y}, ${b[side]} ${b.y}`} markerEnd={markerEnd} />
+    const s = side ?? (a.middle > 1 ? 'left' : 'right')
+    const bend = (s === 'left' ? Math.min(a.left, b.left) : Math.max(a.right, b.right)) + (s === 'left' ? -34 : 34)
+    return [`M ${a[s]} ${a.y} C ${bend} ${a.y}, ${bend} ${b.y}, ${b[s]} ${b.y}`, (a[s] + b[s] + 6 * bend) / 8, (a.y + b.y) / 2]
   }
   const rightwards = a.middle < b.middle
-  const [path] = getBezierPath({
+  const [path, x, y] = getBezierPath({
     sourceX: rightwards ? a.right : a.left,
     sourceY: a.y,
     sourcePosition: rightwards ? Position.Right : Position.Left,
@@ -26,5 +31,10 @@ export function BendingEdge({ source, target, data, markerEnd }: EdgeProps<Edge<
     targetY: b.y,
     targetPosition: rightwards ? Position.Left : Position.Right,
   })
-  return <BaseEdge path={path} markerEnd={markerEnd} />
+  return [path, x, y]
+}
+
+export function BendingEdge({ source, target, data, markerEnd }: EdgeProps<Edge<{ side?: Side }>>) {
+  const path = useBendingPath(source, target, data?.side)
+  return path ? <BaseEdge path={path[0]} markerEnd={markerEnd} /> : null
 }

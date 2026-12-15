@@ -190,6 +190,7 @@ blockquote footer { color: var(--quiet); font-size: 0.85rem; margin-top: 0.2rem;
 .react-flow__node.measuring { opacity: 0; }
 .record { width: 250px; padding: 0.55rem 0.75rem; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-box); font-size: 14px; line-height: 1.35; color: var(--text); overflow-wrap: anywhere; }
 .record strong { display: block; font-weight: 600; margin-top: 0.1rem; }
+.record > .reason { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; margin-top: 0.15rem; }
 .record > .quiet, .record > .remark, .map-card .quiet { display: block; font-size: 12.5px; margin-top: 0.2rem; }
 .record > .dots { display: flex; margin-top: 0.3rem; }
 
@@ -203,6 +204,9 @@ blockquote footer { color: var(--quiet); font-size: 0.85rem; margin-top: 0.2rem;
 .action-row > * { display: grid; place-items: center; width: 32px; height: 30px; border-radius: calc(var(--radius-field) - 2px); color: inherit; font-size: 15px; cursor: pointer; }
 .action-row > :hover, .action-row > [aria-pressed="true"] { background: var(--line); }
 .pills { position: absolute; left: 100%; top: 50%; translate: 0 -50%; display: grid; justify-items: start; gap: 4px; padding-left: 6px; scale: clamp(1, calc(0.8 / var(--zoom, 1)), 1.6); transform-origin: left center; }
+.pills.remarks { top: auto; bottom: 6px; translate: none; transform-origin: left bottom; }
+/* Where the lines to problems and caveats leave, beside their pill. */
+.react-flow__handle.remarks-handle { top: auto; bottom: 18px; }
 .pills button { display: flex; align-items: center; justify-content: center; min-width: 26px; height: 24px; padding: 0 5px 0 8px; background: var(--panel); color: var(--text); border: 1px solid var(--quiet); border-radius: 12px; font-size: 13px; font-weight: 600; line-height: 1; white-space: nowrap; cursor: pointer; }
 .pills button[aria-expanded="true"] { padding: 0 5px; }
 .pills button:hover { background: var(--text); color: var(--bg); }
@@ -231,6 +235,9 @@ blockquote footer { color: var(--quiet); font-size: 0.85rem; margin-top: 0.2rem;
 
 .same-authors { position: absolute; left: 10px; bottom: 100%; translate: 0 50%; padding: 1px 8px; background: var(--text); color: var(--bg); border-radius: 10px; font-size: 12px; line-height: 1.4; white-space: nowrap; }
 .stance-badge { position: absolute; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--bg); font-size: 15px; pointer-events: all; cursor: pointer; }
+.conflict-badge { width: auto; min-width: 20px; padding: 0 2px; gap: 2px; grid-auto-flow: column; border-radius: 10px; font-size: 12px; font-weight: 600; }
+.conflict-badge > span { display: flex; align-items: center; color: var(--quiet); }
+.edge-badge { position: absolute; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); color: var(--quiet); font-size: 13px; pointer-events: all; }
 .stance-badge:hover { outline: 2px solid var(--quiet); }
 .stance-badge.selected { outline: 2px solid var(--text); }
 
