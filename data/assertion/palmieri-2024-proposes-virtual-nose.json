@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-15T11:00:05Z",
+  "run": "2026-12-15-non-paper-sources",
+  "predicate": "proposes",
+  "subject": "paper/palmieri-2024-ac-nexus-comfort",
+  "object": "claim/nose-reduces-sickness-v3",
+  "reason": "Palmieri says a virtual nose gives a fixed reference and can make Assassin's Creed Nexus VR more comfortable. The talk shows no data for it.",
+  "evidence": [
+    {
+      "source": "paper/palmieri-2024-ac-nexus-comfort",
+      "quote": "so by putting a virtual nose, it can actually help to make the game more comfortable.",
+      "locator": "21:44"
+    }
+  ]
+}

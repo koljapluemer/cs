@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-15T11:00:05Z",
+  "run": "2026-12-15-non-paper-sources",
+  "about": "question/vr-habituation",
+  "lookedFor": "anything",
+  "where": [
+    "arXiv API"
+  ],
+  "query": "search_query=abs:cybersickness, sortBy=submittedDate, sortOrder=descending, max_results=25",
+  "repeatable": true,
+  "results": 25,
+  "screened": 25,
+  "added": [
+    "paper/zhang-2025-tunneling-novices"
+  ],
+  "leftOut": [],
+  "note": "A broad query for recent cybersickness preprints, screened by title for repeated exposure to VR. Only Zhang et al. matched. Results change as new preprints arrive, so it repeats only for the same date."
+}

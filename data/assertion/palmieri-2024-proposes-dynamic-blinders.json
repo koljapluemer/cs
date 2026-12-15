@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-15T11:00:05Z",
+  "run": "2026-12-15-non-paper-sources",
+  "predicate": "proposes",
+  "subject": "paper/palmieri-2024-ac-nexus-comfort",
+  "object": "claim/motion-vignette-reduces-sickness",
+  "reason": "Palmieri describes \"dynamic blinders\" that hide the periphery where motion happens, and says they make the game more comfortable. The talk shows no data for it.",
+  "evidence": [
+    {
+      "source": "paper/palmieri-2024-ac-nexus-comfort",
+      "quote": "by hiding dynamically motion where it's happening, … it helps reducing the perception of motion for the visual system. And that makes the game more comfortable.",
+      "locator": "20:48–21:02"
+    }
+  ]
+}

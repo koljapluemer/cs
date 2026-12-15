@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-15T11:00:05Z",
+  "run": "2026-12-15-non-paper-sources",
+  "label": "VR Tunnelling Pro · open-source Unity software that narrows the field of view during VR movement to reduce cybersickness",
+  "name": "VrTunnellingPro-Unity",
+  "url": "https://github.com/sigtrapgames/VrTunnellingPro-Unity",
+  "licence": "MIT",
+  "year": 2018,
+  "authors": [
+    {
+      "org": "org/sigtrap-games"
+    }
+  ],
+  "foundVia": "Cited by Nie et al. (2025). The repository was created on 2018-10-08; its latest release, v1.4.0, is from 2020-07-07. An older version is on the Unity Asset Store."
+}

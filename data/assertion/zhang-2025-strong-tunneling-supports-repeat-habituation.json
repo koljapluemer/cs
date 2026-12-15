@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-15T11:00:05Z",
+  "run": "2026-12-15-non-paper-sources",
+  "predicate": "supports",
+  "subject": "finding/zhang-2025-strong-tunneling-day-4",
+  "object": "claim/same-vr-scenario-habituation",
+  "strength": "weak",
+  "reason": "The same people played the same VR game on several days and reported less cybersickness on a later day, but only in one small subgroup using tunneling, without a significant change in the comparison group."
+}

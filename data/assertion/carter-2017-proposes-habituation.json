@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-15T11:00:05Z",
+  "run": "2026-12-15-non-paper-sources",
+  "predicate": "proposes",
+  "subject": "paper/carter-2017-crytek-locomotion",
+  "object": "claim/same-vr-scenario-habituation",
+  "reason": "Carter states from Crytek's testing that many people get used to VR quickly and their cybersickness fades. The post gives no data, and does not say whether this needs the same VR experience.",
+  "evidence": [
+    {
+      "source": "paper/carter-2017-crytek-locomotion",
+      "quote": "Many people can quickly get used to being in VR, so feelings of sickness can naturally diminish.",
+      "locator": "Challenges"
+    }
+  ]
+}

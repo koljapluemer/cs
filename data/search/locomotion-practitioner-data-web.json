@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-15T11:00:05Z",
+  "run": "2026-12-15-non-paper-sources",
+  "about": "question/vr-locomotion",
+  "lookedFor": "anything",
+  "where": [
+    "web search"
+  ],
+  "query": "GDC talk VR comfort locomotion player data percentage of players used comfort options",
+  "repeatable": false,
+  "results": "not reported",
+  "screened": 10,
+  "added": [
+    "paper/carter-2017-crytek-locomotion"
+  ],
+  "leftOut": [
+    {
+      "work": "https://developers.meta.com/horizon/blog/research-into-comfortable-locomotion/",
+      "title": "Research into Comfortable Locomotion",
+      "reason": "Read: Heath (2017) describes experimental techniques without results. Left for later."
+    },
+    {
+      "work": "https://www.vice.com/en/article/d7y38q/virtual-realitys-locomotion-problem",
+      "title": "Virtual Reality's Locomotion Problem",
+      "reason": "Press coverage, not a source of its own. Not read."
+    }
+  ],
+  "note": "Looked for practitioner sources that report player data. None of the results did."
+}

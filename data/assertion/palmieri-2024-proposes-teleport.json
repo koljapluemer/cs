@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-15T11:00:05Z",
+  "run": "2026-12-15-non-paper-sources",
+  "predicate": "proposes",
+  "subject": "paper/palmieri-2024-ac-nexus-comfort",
+  "object": "claim/instant-teleport-reduces-sickness",
+  "reason": "Palmieri calls teleport locomotion the most comfortable mode in the game, because it removes the visual motion that conflicts with the inner ear.",
+  "evidence": [
+    {
+      "source": "paper/palmieri-2024-ac-nexus-comfort",
+      "quote": "and this is the most comfortable mode, the most comfortable feature, that you can have in Nexus.",
+      "locator": "23:26"
+    }
+  ]
+}

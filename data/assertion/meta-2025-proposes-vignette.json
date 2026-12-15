@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-15T11:00:05Z",
+  "run": "2026-12-15-non-paper-sources",
+  "predicate": "proposes",
+  "subject": "paper/meta-2025-locomotion-comfort",
+  "object": "claim/motion-vignette-reduces-sickness",
+  "reason": "Meta's developer guidance recommends vignettes during movement to limit optic flow, under a heading about comfort risks. It cites no study for this.",
+  "evidence": [
+    {
+      "source": "paper/meta-2025-locomotion-comfort",
+      "quote": "Use vignettes to darken or occlude screen edges during movement, limiting visible optic flow.",
+      "locator": "Comfort risks › Reducing optic flow"
+    }
+  ]
+}

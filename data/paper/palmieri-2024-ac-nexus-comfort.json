@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-15T11:00:05Z",
+  "run": "2026-12-15-non-paper-sources",
+  "label": "Palmieri (2024) · Talk on comfort and accessibility settings in the VR game Assassin's Creed Nexus",
+  "title": "Making Assassin’s Creed Nexus VR Accessible",
+  "form": "talk",
+  "doi": "not reported",
+  "url": "https://www.youtube.com/watch?v=SG8ja_-lULE",
+  "year": 2024,
+  "venue": "venue/gaconf-usa-2024",
+  "authors": [
+    {
+      "person": "person/olivier-palmieri",
+      "org": "org/ubisoft"
+    }
+  ],
+  "funding": "not reported",
+  "foundVia": "YouTube search after finding a talk on the same topic in the GDC Vault. The recording was uploaded on 2024-10-29."
+}

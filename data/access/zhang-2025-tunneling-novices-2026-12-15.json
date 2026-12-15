@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-15T11:00:05Z",
+  "run": "2026-12-15-non-paper-sources",
+  "paper": "paper/zhang-2025-tunneling-novices",
+  "status": "free copy",
+  "abstract": "public",
+  "url": "https://arxiv.org/abs/2508.01070",
+  "note": "Three arXiv versions: v1 from 2025-08-01, v3 from 2026-01-13, after the ISMAR-Adjunct 2025 publication. Whether v3 matches the published version was not checked."
+}

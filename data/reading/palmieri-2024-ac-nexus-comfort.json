@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-15T11:00:05Z",
+  "run": "2026-12-15-non-paper-sources",
+  "paper": "paper/palmieri-2024-ac-nexus-comfort",
+  "level": "full text",
+  "copy": "publisher",
+  "version": "not reported",
+  "url": "https://www.youtube.com/watch?v=SG8ja_-lULE",
+  "note": "Read the video's English caption track, downloaded with yt-dlp on 2026-12-15. Quotes are from the captions and were not checked against the audio."
+}

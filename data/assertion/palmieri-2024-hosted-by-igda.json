@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-15T11:00:05Z",
+  "run": "2026-12-15-non-paper-sources",
+  "predicate": "hosted-by",
+  "subject": "paper/palmieri-2024-ac-nexus-comfort",
+  "object": "org/igda-game-accessibility-sig"
+}

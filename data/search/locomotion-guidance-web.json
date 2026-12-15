@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-15T11:00:05Z",
+  "run": "2026-12-15-non-paper-sources",
+  "about": "question/vr-locomotion",
+  "lookedFor": "anything",
+  "where": [
+    "web search"
+  ],
+  "query": "Meta developers VR locomotion comfort best practices vignette tunneling snap turn",
+  "repeatable": false,
+  "results": "not reported",
+  "screened": 10,
+  "added": [
+    "paper/meta-2025-locomotion-comfort"
+  ],
+  "leftOut": [
+    {
+      "work": "https://developers.meta.com/horizon/design/locomotion-best-practices/",
+      "title": "Locomotion best practices",
+      "reason": "Another of Meta's locomotion pages. Left for later; the comfort and usability page gives the cybersickness reasoning."
+    }
+  ],
+  "note": "The results were Meta developer pages, several of them copies of the same page under other addresses."
+}

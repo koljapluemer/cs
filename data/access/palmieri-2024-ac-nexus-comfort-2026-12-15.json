@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-15T11:00:05Z",
+  "run": "2026-12-15-non-paper-sources",
+  "paper": "paper/palmieri-2024-ac-nexus-comfort",
+  "status": "open",
+  "abstract": "public",
+  "url": "https://www.youtube.com/watch?v=SG8ja_-lULE",
+  "note": "Video on YouTube. The Wayback Machine has the page from 2025-07-02 but not the video."
+}

@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-15T11:00:05Z",
+  "run": "2026-12-15-non-paper-sources",
+  "paper": "paper/meta-2025-locomotion-comfort",
+  "status": "open",
+  "abstract": "none found",
+  "url": "https://developers.meta.com/horizon/design/locomotion-comfort-usability/",
+  "note": "Live page, rewritten from time to time. Wayback Machine snapshot from 2026-09-12: http://web.archive.org/web/20260912055940/https://developers.meta.com/horizon/design/locomotion-comfort-usability/"
+}

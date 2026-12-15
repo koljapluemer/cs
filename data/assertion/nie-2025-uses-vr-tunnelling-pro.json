@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-15T11:00:05Z",
+  "run": "2026-12-15-non-paper-sources",
+  "predicate": "uses-software",
+  "subject": "paper/nie-2025-v2",
+  "object": "software/vr-tunnelling-pro",
+  "reason": "Nie et al. (2025) calculated the field of view for their peripheral teleportation technique the way VR Tunnelling Pro does. They do not say which version.",
+  "evidence": [
+    {
+      "source": "paper/nie-2025-v2",
+      "quote": "We adopted the way of calculating FOV from VR Tunnelling Pro",
+      "locator": "§3.4"
+    }
+  ]
+}

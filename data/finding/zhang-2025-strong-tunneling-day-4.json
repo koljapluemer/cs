@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-15T11:00:05Z",
+  "run": "2026-12-15-non-paper-sources",
+  "label": "First-time VR users who were highly susceptible to cybersickness and played a VR jet-ski game with strong field-of-view tunneling reported significantly less cybersickness on day 4 than on day 1",
+  "paper": "paper/zhang-2025-tunneling-novices",
+  "study": "zhang-2025",
+  "readFrom": "full text",
+  "kind": "comparison",
+  "comparison": "Day 4 vs day 1 within the high-susceptibility group using strong tunneling (narrowing the field of view during movement)",
+  "measure": "Simulator Sickness Questionnaire (SSQ), described by the authors as a 10-point Likert scale",
+  "n": "not reported",
+  "design": "Five sessions within a week; tunneling conditions between groups; each day compared with day 1 by Wilcoxon signed-rank test with Bonferroni-corrected alpha of .0125",
+  "exposure": "Up to 30 minutes a day on five days",
+  "headset": "Meta Quest 3 and Meta Quest 3S",
+  "task": "Racing in VR Jetski Rush inside VRChat on days 1 to 4",
+  "result": "Cybersickness on day 4 was significantly lower than on day 1 with strong tunneling (p = .006, Z = 2.521; day 4 mean 2.87, SD 0.90). The group without tunneling did not differ significantly between day 1 and day 4 (p = .034, above the corrected alpha). 24 people took part in all; the size of this group is not reported.",
+  "evidence": [
+    {
+      "source": "paper/zhang-2025-tunneling-novices",
+      "quote": "a significant difference was observed between Day 1 and Day 4 when using the high locomotion tunneling condition (p = .006, Z = 2.521)",
+      "locator": "§4.1, Day 1 vs. Day 4"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-15T11:00:05Z",
+  "run": "2026-12-15-non-paper-sources",
+  "about": "question/vr-locomotion",
+  "lookedFor": "anything",
+  "where": [
+    "YouTube"
+  ],
+  "query": "Assassin's Creed Nexus VR comfort accessibility",
+  "repeatable": false,
+  "results": "not reported",
+  "screened": 10,
+  "added": [
+    "paper/palmieri-2024-ac-nexus-comfort"
+  ],
+  "leftOut": [
+    {
+      "work": "https://www.youtube.com/watch?v=UWHhp3x2Je4",
+      "title": "Assassins Creed Nexus Anti Nausea Comfort and Accessibility Settings",
+      "reason": "A two-minute video by a player, not by the developers. Left out by title and length."
+    }
+  ],
+  "note": "Targeted search after a web search found Ubisoft's GDC Vault session on the same topic. The other results were gameplay and soundtrack videos."
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-15T11:00:05Z",
+  "run": "2026-12-15-non-paper-sources",
+  "predicate": "caveat",
+  "subject": "paper/palmieri-2024-ac-nexus-comfort",
+  "reason": "Palmieri says Ubisoft's comfort features come from years of internal study, including for the earlier VR game Eagle Flight. The talk shows none of those results, so what they found can't be checked.",
+  "evidence": [
+    {
+      "source": "paper/palmieri-2024-ac-nexus-comfort",
+      "quote": "It's something we studied for years, and we actually developed before Nexus at Ubisoft, a game called Eagle Flight",
+      "locator": "17:25"
+    }
+  ]
+}

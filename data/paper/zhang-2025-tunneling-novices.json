@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-15T11:00:05Z",
+  "run": "2026-12-15-non-paper-sources",
+  "label": "Zhang et al. (2025) · Cybersickness over five days of VR games with field-of-view tunneling in first-time VR users",
+  "title": "How Long Does It Take to Alleviate Discomfort? A Preliminary Study on Reducing Cybersickness in Novice Users",
+  "doi": "10.1109/ismar-adjunct68609.2025.00124",
+  "url": "https://arxiv.org/abs/2508.01070",
+  "year": 2025,
+  "venue": "venue/ismar-adjunct",
+  "authors": [
+    {
+      "person": "person/zhengxin-zhang",
+      "org": "org/inner-mongolia-normal-university"
+    },
+    {
+      "person": "person/shufang-qian",
+      "org": "org/inner-mongolia-normal-university"
+    },
+    {
+      "person": "person/yi-wang",
+      "org": "org/deakin-university"
+    },
+    {
+      "person": "person/xiao-liu",
+      "org": "org/deakin-university"
+    },
+    {
+      "person": "person/thuong-hoang",
+      "org": "org/deakin-university"
+    },
+    {
+      "person": "person/chetan-arora",
+      "org": "org/monash-university"
+    },
+    {
+      "person": "person/jingjing-zhang",
+      "org": "org/inner-mongolia-normal-university"
+    },
+    {
+      "person": "person/henry-been-lirn-duh",
+      "org": "org/hong-kong-polytechnic-university"
+    }
+  ],
+  "funding": "not reported",
+  "preregistered": "not reported",
+  "foundVia": "arXiv search for recent cybersickness preprints. The arXiv entry says \"ISMAR 25\"; Crossref lists the ISMAR-Adjunct 2025 version."
+}

@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-15T11:00:05Z",
+  "run": "2026-12-15-non-paper-sources",
+  "paper": "paper/zhang-2025-tunneling-novices",
+  "level": "full text",
+  "copy": "repository",
+  "version": "preprint",
+  "url": "https://arxiv.org/abs/2508.01070v3",
+  "note": "Read arXiv v3, posted after the conference version appeared. \"preprint\" is the closest version available, but this copy may be a later revision."
+}

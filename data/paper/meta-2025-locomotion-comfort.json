@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-15T11:00:05Z",
+  "run": "2026-12-15-non-paper-sources",
+  "label": "Meta (2025) · Developer guidance on cybersickness risks of VR locomotion and how to reduce them",
+  "title": "Locomotion comfort and usability",
+  "form": "documentation",
+  "doi": "not reported",
+  "url": "https://developers.meta.com/horizon/design/locomotion-comfort-usability/",
+  "year": 2025,
+  "venue": "venue/meta-horizon-developer-documentation",
+  "authors": [
+    {
+      "org": "org/meta-platforms"
+    }
+  ],
+  "funding": "not reported",
+  "foundVia": "Web search for practitioner guidance on VR locomotion comfort. The year is from the date the page shows as its last update, 2025-12-17; when it was first published is not shown."
+}

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-15T11:00:05Z",
+  "run": "2026-12-15-non-paper-sources",
+  "predicate": "proposes",
+  "subject": "paper/meta-2025-locomotion-comfort",
+  "object": "claim/constant-vr-speed-reduces-sickness",
+  "reason": "Meta's developer guidance says brief and infrequent accelerations make discomfort less likely, and recommends fixed movement speeds. It cites no study for this.",
+  "evidence": [
+    {
+      "source": "paper/meta-2025-locomotion-comfort",
+      "quote": "By keeping accelerations brief and infrequent, the likelihood of discomfort reduces.",
+      "locator": "Comfort risks › Minimizing acceleration in fully immersive experiences"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-15T11:00:05Z",
+  "run": "2026-12-15-non-paper-sources",
+  "predicate": "caveat",
+  "subject": "finding/zhang-2025-strong-tunneling-day-4",
+  "reason": "Zhang et al. report p = .006 with Z = 2.521 for this comparison. A Z of 2.521 gives p of about .012 two-sided, so .006 matches a one-sided test, which the paper does not mention. Either value is below the corrected threshold of .0125 that the paper uses.",
+  "evidence": [
+    {
+      "source": "paper/zhang-2025-tunneling-novices",
+      "quote": "we used the Bonferroni correction to derive a α = 0.0125",
+      "locator": "§4"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "by": "agent/claude-code--claude-opus-5-5",
+  "at": "2026-12-15T11:00:05Z",
+  "run": "2026-12-15-non-paper-sources",
+  "about": "question/vr-locomotion",
+  "lookedFor": "anything",
+  "where": [
+    "YouTube"
+  ],
+  "query": "GDC VR locomotion comfort motion sickness talk",
+  "repeatable": false,
+  "results": "not reported",
+  "screened": 6,
+  "added": [],
+  "leftOut": [
+    {
+      "work": "https://www.youtube.com/watch?v=TX58AbJq-xo",
+      "title": "Half-Life: Alyx - Locomotion Deep Dive",
+      "reason": "Read the captions: Valve describes its locomotion design and playtest reactions, but says nothing about cybersickness beyond players choosing the mode most comfortable for them."
+    },
+    {
+      "work": "https://www.youtube.com/watch?v=PMSpHIHeaR0",
+      "title": "Oculus Connect 4 | Solving for Locomotion in VR",
+      "reason": "Not watched in this search."
+    },
+    {
+      "work": "https://www.youtube.com/watch?v=dBs65za8fhM",
+      "title": "Oculus Connect 5 | Integrating Locomotion in Unity, Unreal, and Native Engines",
+      "reason": "About engine integration; not watched in this search."
+    },
+    {
+      "work": "https://www.youtube.com/watch?v=fOFgAfuTtyo",
+      "title": "The Gallery Dev Reveals Blink for Nausea-Free VR Locomotion",
+      "reason": "Not watched in this search."
+    }
+  ],
+  "note": "YouTube search results depend on the account, place and date. Two of the six results were unrelated videos."
+}
