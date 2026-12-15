@@ -16,7 +16,7 @@ import { basename, join, resolve } from 'node:path'
 const LEAVE_OUT = ['data', 'searches', 'doc/issues', 'doc/media', 'template', 'tools/make-template.ts']
 const KEEP_IN_TARGET = ['.git', 'node_modules']
 // Words that only belong to this graph's field and its people. LICENSE keeps its copyright line.
-const FIELD_WORDS = /cybersick|sickness|\bVR\b|headset|virtual nose|koljasam|kolja|wienrich|saredakis|\byip\b/i
+const FIELD_WORDS = /cybersick|sickness|\bVR\b|headset|virtual[- ]nose|koljasam|kolja|wienrich|saredakis|\byip\b/i
 const NOT_SCANNED = ['LICENSE', 'package-lock.json']
 
 const args = process.argv.slice(2)

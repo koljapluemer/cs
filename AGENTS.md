@@ -206,7 +206,7 @@ Company guidance, blog posts, talks and preprints are `paper` records with a `fo
 data, its findings are checked like any other result. Everything above still applies,
 with these differences:
 
-- A company or group can be the author by itself: `{ "org": "org/meta-platforms" }`.
+- A company or group can be the author by itself: `{ "org": "org/world-health-organization" }`.
 - Write `"not reported"` for a DOI, funding or venue that such a source can't have. The
   site leaves those fields out for these forms. A venue's `publisher` may be
   `"not reported"` too.
