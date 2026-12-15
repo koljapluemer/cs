@@ -12,8 +12,9 @@ export type ClaimData = { studies: Study[]; findings: number; conflicts: number;
 export type Relation = 'Broader' | 'More specific' | 'Related'
 /** Only on questions. `relation` is to the question that brought it in; the page's own question has none. */
 export type QuestionData = { open: boolean; claims: number; more: number; relation?: Relation }
-export type NodeData = { record: AnyRecord; column: number; off: boolean; question?: QuestionData; flagCount: number; caveatCount: number; commentsOpen: boolean; disagreement?: boolean; claim?: ClaimData; sameAuthors?: string[]; linked?: boolean }
+export type NodeData = { record: AnyRecord; column: number; off: boolean; question?: QuestionData; flagCount: number; caveatCount: number; commentsOpen: boolean; disagreement?: boolean; host?: string; claim?: ClaimData; sameAuthors?: string[]; linked?: boolean }
 export type GraphNode = Node<NodeData>
+/** `host` is the card that a problem, caveat or comment is stacked under. */
 
 /** How `open` refers to a record's red flags and caveats, since a claim can also have findings to show. */
 export const commentsOf = (id: string) => `about:${id}`
@@ -175,7 +176,7 @@ export function build(page: string, lens: Rule[], layers: Layers, open: Readonly
   const edges: Edge[] = []
   const isOff = (id: string) => nodes.get(id)?.data.off ?? false
 
-  const node = (record: AnyRecord | undefined, column: number, off = false) => {
+  const node = (record: AnyRecord | undefined, column: number, off = false, host?: string) => {
     if (!record || nodes.has(record.id)) return
     const flagCount = bySubject(record.id).filter((a) => a.predicate !== 'caveat' && a.predicate !== 'disputes').length
     const claim = record.type === 'claim' ? claimData(record.id) : undefined
@@ -184,7 +185,7 @@ export function build(page: string, lens: Rule[], layers: Layers, open: Readonly
     const caveatCount = bySubject(record.id).filter((a) => a.predicate === 'caveat').length
     const question = record.type === 'question' ? questionData(record.id) : undefined
     const disagreement = record.type === 'assertion' && judgmentDisagrees(record, lens)
-    const data: NodeData = { record, column, disagreement, off: off || emptied, flagCount, caveatCount, commentsOpen: open.has(commentsOf(record.id)), claim, question }
+    const data: NodeData = { record, column, host, disagreement, off: off || emptied, flagCount, caveatCount, commentsOpen: open.has(commentsOf(record.id)), claim, question }
     nodes.set(record.id, { id: record.id, type: record.type, position: { x: 0, y: 0 }, data })
   }
   const edge = (id: string, source: string, target: string, kind: string, off = false, strength?: RecordOf<'assertion'>['strength']) =>
@@ -193,6 +194,9 @@ export function build(page: string, lens: Rule[], layers: Layers, open: Readonly
   /** A plain link that says what it is with an icon where it meets its target. */
   const relation = (id: string, source: string, target: string, kind: string, off = false) =>
     edges.push({ id, source, target, type: 'relation', data: { kind, off }, className: off ? 'plain off' : 'plain' })
+  /** A short line from a card to a note stacked under it. */
+  const note = (id: string, host: string, target: string, kind: string, off = false) =>
+    edges.push({ id, source: host, target, type: 'note', data: { kind, off }, className: off ? `${kind} off` : kind })
   /** Problems and caveats leave a card beside the line that counts them, not where its other links leave. */
   const remark = (id: string, source: string, target: string, kind: string, off = false) =>
     edges.push({ id, source, target, sourceHandle: 'remarks', data: { kind, off }, className: off ? `${kind} off` : kind })
@@ -210,8 +214,8 @@ export function build(page: string, lens: Rule[], layers: Layers, open: Readonly
   const comments = (subject: string, predicates: string[]) => {
     for (const a of about(subject, ...predicates)) {
       if (nodes.has(a.id)) continue
-      node(a, COLUMN.rest, isOff(subject) || rulesAgainst(lens, a).length > 0)
-      edge(`about:${a.id}`, subject, a.id, a.predicate, isOff(a.id))
+      node(a, COLUMN.rest, isOff(subject) || rulesAgainst(lens, a).length > 0, subject)
+      note(`about:${a.id}`, subject, a.id, a.predicate, isOff(a.id))
       comments(a.id, COMMENTS)
     }
   }
@@ -238,9 +242,13 @@ export function build(page: string, lens: Rule[], layers: Layers, open: Readonly
     const anchor = nodes.has(a.subject) ? a.subject : subject && isStance(subject.predicate) ? subject.subject : a.subject
     const anchors = [...new Set([anchor, ...(a.also ?? [])])].filter((id) => nodes.has(id))
     if (!anchors.some((id) => layers.flags || nodes.get(id)?.data.commentsOpen)) continue
-    node(a, COLUMN.rest, anchors.every(isOff) || rulesAgainst(lens, a).length > 0)
+    // It stacks under the first card it is about, with ordinary lines to any others.
+    node(a, COLUMN.rest, anchors.every(isOff) || rulesAgainst(lens, a).length > 0, anchors[0])
     const kind = a.predicate === 'check' && a.answer === 'no' && checks[a.check!]?.no && checks[a.check!].no !== 'none' ? 'red-flag' : isStance(a.predicate) ? 'disputes' : a.predicate
-    for (const id of anchors) (nodes.get(id)!.data.record.type === 'assertion' ? edge : remark)(`problem:${id}:${a.id}`, id, a.id, kind, isOff(a.id))
+    for (const id of anchors) {
+      const line = nodes.get(a.id)!.data.host === id ? note : nodes.get(id)!.data.record.type === 'assertion' ? edge : remark
+      line(`problem:${id}:${a.id}`, id, a.id, kind, isOff(a.id))
+    }
     comments(a.id, COMMENTS)
   }
   return { nodes: [...nodes.values()], edges }
@@ -272,7 +280,21 @@ export const proposedUnder = (id: string) =>
 
 const elk = new ELK()
 
+// Notes stack under their card, a little indented, so that they stay beside what they are about.
+const NOTE_INDENT = 24
+const NOTE_GAP = 8
+
 export async function layout(nodes: GraphNode[], edges: Edge[]): Promise<Map<string, { x: number; y: number }>> {
+  const ids = new Set(nodes.map((n) => n.id))
+  const notesOf = new Map<string, GraphNode[]>()
+  for (const n of nodes) if (n.data.host && ids.has(n.data.host)) notesOf.set(n.data.host, [...(notesOf.get(n.data.host) ?? []), n])
+  const isNote = (n: GraphNode) => !!n.data.host && ids.has(n.data.host)
+  const size = (n: GraphNode) => ({ width: n.measured?.width ?? 240, height: n.measured?.height ?? 80 })
+  /** The space a card takes up with everything stacked under it. */
+  const stack = (n: GraphNode): { width: number; height: number } =>
+    (notesOf.get(n.id) ?? []).map(stack).reduce((all, s) => ({ width: Math.max(all.width, NOTE_INDENT + s.width), height: all.height + NOTE_GAP + s.height }), size(n))
+  const laidOut = new Set(nodes.filter((n) => !isNote(n)).map((n) => n.id))
+
   const result = await elk.layout({
     id: 'root',
     layoutOptions: {
@@ -288,16 +310,27 @@ export async function layout(nodes: GraphNode[], edges: Edge[]): Promise<Map<str
       'elk.layered.considerModelOrder.strategy': 'NODES_AND_EDGES',
       'elk.layered.crossingMinimization.forceNodeModelOrder': 'true',
     },
-    children: nodes.map((n) => ({
+    children: nodes.filter((n) => laidOut.has(n.id)).map((n) => ({
       id: n.id,
-      width: n.measured?.width ?? 240,
-      height: n.measured?.height ?? 80,
+      ...stack(n),
       layoutOptions: { 'elk.partitioning.partition': String(n.data.column) },
     })),
     // Lines between questions would push the claims into another column, and conflicts join cards in one column.
-    edges: edges.filter((e) => e.type !== 'question' && e.type !== 'conflict').map((e) => ({ id: e.id, sources: [e.source], targets: [e.target] })),
+    edges: edges
+      .filter((e) => e.type !== 'question' && e.type !== 'conflict' && laidOut.has(e.source) && laidOut.has(e.target))
+      .map((e) => ({ id: e.id, sources: [e.source], targets: [e.target] })),
   })
   const positions = new Map((result.children ?? []).map((c) => [c.id, { x: c.x ?? 0, y: c.y ?? 0 }]))
+  const placeNotes = (host: GraphNode) => {
+    const at = positions.get(host.id)!
+    let y = at.y + size(host).height + NOTE_GAP
+    for (const n of notesOf.get(host.id) ?? []) {
+      positions.set(n.id, { x: at.x + NOTE_INDENT, y })
+      placeNotes(n)
+      y += stack(n).height + NOTE_GAP
+    }
+  }
+  for (const n of nodes) if (laidOut.has(n.id)) placeNotes(n)
   // Folded questions are indented, so that the unfolded ones stand out.
   const questions = nodes.filter((n) => n.data.question)
   const left = Math.min(...questions.map((n) => positions.get(n.id)!.x))

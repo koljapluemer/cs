@@ -1,7 +1,7 @@
 import { Background, BaseEdge, Controls, EdgeLabelRenderer, getBezierPath, Handle, MarkerType, Position, ReactFlow, ReactFlowProvider, type Edge, type EdgeProps, type NodeProps } from '@xyflow/react'
 import { ArrowLeft, ExternalLink, Eye, EyeOff, Info, Maximize2, RotateCcw } from 'lucide-react'
 import { createContext, useContext, useMemo, useRef, useState } from 'react'
-import { BendingEdge, useBendingPath } from './BendingEdge.tsx'
+import { BendingEdge, NoteEdge, useBendingPath } from './BendingEdge.tsx'
 import { ActionRow, Pills, TOUCH, ZoomForStyles, type Action, type Pill } from './CardActions.tsx'
 import { build, claimsShowing, commentsOf, layout, questionsOn, scope, studiesUnder, type GraphNode, type Layers } from './graph.ts'
 import { NodeLabelToggle, type NodeLabelPreference } from './NodeLabelToggle.tsx'
@@ -148,7 +148,7 @@ function ConflictEdge({ id, source, target, data }: EdgeProps<Edge<{ off: boolea
   )
 }
 
-const edgeTypes = { stance: StanceEdge, question: BendingEdge, cites: BendingEdge, relation: RelationEdge, conflict: ConflictEdge }
+const edgeTypes = { stance: StanceEdge, question: BendingEdge, cites: BendingEdge, relation: RelationEdge, conflict: ConflictEdge, note: NoteEdge }
 const nodeTypes = Object.fromEntries(['question', 'claim', 'finding', 'paper', 'org', 'venue', 'assertion'].map((t) => [t, Card]))
 
 // A broad question has so many connected ones that fitting them all would make everything unreadable.

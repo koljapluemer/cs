@@ -38,3 +38,14 @@ export function BendingEdge({ source, target, data, markerEnd }: EdgeProps<Edge<
   const path = useBendingPath(source, target, data?.side)
   return path ? <BaseEdge path={path[0]} markerEnd={markerEnd} /> : null
 }
+
+/** From a card down its left margin to a note stacked under it. */
+export function NoteEdge({ source, target }: EdgeProps) {
+  const [from, to] = [useInternalNode(source), useInternalNode(target)]
+  if (!from || !to) return null
+  const a = from.internals.positionAbsolute
+  const b = to.internals.positionAbsolute
+  const x = a.x + 12
+  const y = b.y + (to.measured.height ?? 0) / 2
+  return <BaseEdge path={`M ${x} ${a.y + (from.measured.height ?? 0)} L ${x} ${y - 6} Q ${x} ${y} ${x + 6} ${y} L ${b.x} ${y}`} interactionWidth={0} />
+}
