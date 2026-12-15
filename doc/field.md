@@ -47,4 +47,5 @@ its data, as a template for other fields. Keep this field's words in `site.json`
 `searches/` and `data/`. Wrap anything else that only fits this graph, such as an example in
 a design note, in `<!-- field-specific -->` and `<!-- /field-specific -->`. The template's
 own README, `site.json`, this file and the icon are in `template/`. The script refuses to
-finish if words from this field are left over.
+finish if words from this field are left over, except between `<!-- example -->` and
+`<!-- /example -->`, for links that name this graph on purpose.

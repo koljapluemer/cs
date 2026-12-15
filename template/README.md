@@ -4,6 +4,11 @@ A website that grows into a living meta-analysis of a research field. You and yo
 agents add papers, findings, claims and checks as small JSON files. The site rates each
 claim from them, and every rating traces back to the studies behind it.
 
+<!-- example -->
+Example: the [Cybersickness Evidence Graph](https://cs.koljasam.com/), built from
+[this repository](https://github.com/koljapluemer/cs).
+<!-- /example -->
+
 ## Get started
 
 1. Click **Use this template** on GitHub, then clone your new repository.

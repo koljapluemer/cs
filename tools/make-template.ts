@@ -7,7 +7,7 @@
 // - Copies template/ over the result: its own README, site.json, doc/field.md and icon.
 // - Drops blocks between <!-- field-specific --> and <!-- /field-specific --> in Markdown.
 // - Names the package after TARGET, and fills in --repo where the docs say OWNER/NAME.
-// - Refuses to finish if words from this field are left anywhere.
+// - Refuses to finish if words from this field are left anywhere, except in <!-- example --> blocks.
 // TARGET keeps its .git and node_modules, so it can be a repository already.
 import { execFileSync } from 'node:child_process'
 import { cpSync, existsSync, globSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -62,7 +62,13 @@ for (const file of globSync('**/*', { cwd: target, exclude: ['node_modules/**', 
   if (!existsSync(path) || !/\.(md|json|ts|tsx|html|css|svg|toml|yml|txt)$|^\.?[\w-]+$/.test(basename(file))) continue
   let text: string
   try { text = readFileSync(path, 'utf8') } catch { continue }
-  text.split('\n').forEach((line, i) => { if (FIELD_WORDS.test(line)) leftovers.push(`${file}:${i + 1}: ${line.trim()}`) })
+  // Lines between <!-- example --> and <!-- /example --> may name this graph on purpose.
+  let example = false
+  text.split('\n').forEach((line, i) => {
+    if (/<!-- example -->/.test(line)) example = true
+    if (!example && FIELD_WORDS.test(line)) leftovers.push(`${file}:${i + 1}: ${line.trim()}`)
+    if (/<!-- \/example -->/.test(line)) example = false
+  })
 }
 if (leftovers.length) {
   console.error(`Words from this field are still in the template:\n${leftovers.join('\n')}`)
