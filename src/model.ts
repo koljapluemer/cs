@@ -2,6 +2,7 @@
 // A record's ID is its path under data/ without ".json", e.g. "paper/yip-2024".
 import { z } from 'zod'
 import vocabulary from '../vocabulary.json' with { type: 'json' }
+import siteJson from '../site.json' with { type: 'json' }
 
 // A fact needs no reason, e.g. who hosts a copy. Everything else is a judgment and says why.
 type PredicateRule = { subject: string[]; object?: string[]; flag?: boolean; fact?: boolean; label: string }
@@ -28,6 +29,19 @@ export const checks: Record<string, CheckRule> = vocabulary.checks as Record<str
 
 export const NOT_REPORTED = 'not reported'
 const orNotReported = <T extends z.ZodType>(type: T) => z.union([type, z.literal(NOT_REPORTED)])
+
+/** What site.json says about this graph's field: its wording, and the extra fields a finding has. */
+export const site = z.strictObject({
+  title: z.string().min(1),
+  heading: z.string().min(1),
+  topic: z.string().min(1),
+  intro: z.string().min(1),
+  description: z.string().min(1),
+  url: z.union([z.url(), z.literal('')]),
+  findingFields: z.array(z.strictObject({ key: z.string().regex(/^[a-z][a-zA-Z]*$/), label: z.string().min(1) })),
+}).parse(siteJson)
+// Read through findingField(), because the TypeScript type can't know which fields site.json names.
+const findingFields = Object.fromEntries(site.findingFields.map(({ key }) => [key, orNotReported(z.string())])) as {}
 const id = z.string().regex(/^[a-z-]+\/[a-z0-9.-]+$/)
 
 /** What kind of work a paper record is. "paper" covers journal and conference papers. */
@@ -171,9 +185,7 @@ export const recordTypes = {
     measure: z.string().optional(),
     n: orNotReported(z.int().positive()),
     design: orNotReported(z.string()),
-    exposure: orNotReported(z.string()),
-    headset: orNotReported(z.string()),
-    task: orNotReported(z.string()),
+    ...findingFields,
     result: z.string(),
     evidence: z.array(evidence).min(1),
   }),
@@ -182,7 +194,7 @@ export const recordTypes = {
   person: z.strictObject(entity),
   org: z.strictObject(entity),
   venue: z.strictObject({ ...entity, publisher: orNotReported(id) }),
-  // Software that measures cybersickness or implements a way to reduce it. It has versions instead of a fixed text.
+  // Software that measures the topic or implements an intervention. It has versions instead of a fixed text.
   software: z.strictObject({
     ...entity,
     name: z.string().min(1),
@@ -228,6 +240,9 @@ export function parseRecord(recordId: string, json: unknown): AnyRecord {
 
 export type Author = { person?: string; org: string }
 /** A paper's or software's authors, or none if they are unknown. An organisation can be an author by itself. */
+/** A finding's value for one of the extra fields that site.json names. */
+export const findingField = (finding: RecordOf<'finding'>, key: string) => (finding as unknown as Record<string, string | undefined>)[key] ?? NOT_REPORTED
+
 export const authorsOf = (work: RecordOf<'paper'> | RecordOf<'software'>): Author[] => (work.authors === NOT_REPORTED ? [] : work.authors)
 
 /** The most anyone has read of a paper. */

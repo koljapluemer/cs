@@ -1,0 +1,13 @@
+{
+  "title": "Cybersickness Evidence Graph",
+  "heading": "Cybersickness evidence",
+  "topic": "Cybersickness",
+  "intro": "Cybersickness is the nausea, dizziness and discomfort people can get in VR. These are questions about it, from broad to specific, with what studies say.",
+  "description": "Explore research on cybersickness in VR and how to prevent it. Trace evidence ratings back to the studies and checks behind each claim.",
+  "url": "https://cs.koljasam.com/",
+  "findingFields": [
+    { "key": "exposure", "label": "Exposure" },
+    { "key": "headset", "label": "Headset" },
+    { "key": "task", "label": "Task" }
+  ]
+}

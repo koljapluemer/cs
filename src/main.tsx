@@ -3,11 +3,12 @@ import { createRoot } from 'react-dom/client'
 import './style.css'
 import { HomePage } from './HomePage.tsx'
 import { QuestionPage } from './QuestionPage.tsx'
+import { site } from './model.ts'
 import { get } from './store.ts'
 import { useUrl } from './url.ts'
 
 const LABEL_PREFERENCE = 'cs.longNodeLabels'
-const SITE_TITLE = 'Cybersickness Evidence Graph'
+const SITE_TITLE = site.title
 
 function readLongLabels() {
   try {

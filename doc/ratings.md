@@ -30,6 +30,7 @@ At any point, the graph shows a rating of each node, calculated from small recor
 - No numeric effect sizes in the model: they would favour A/B tests over exploratory work.
   Numbers stay in a finding's `result` text and can inform a judgment there.
 
+<!-- field-specific: tools/make-template.ts leaves this out -->
 ## Decisions made while planning
 
 The user went through these on 2026-12-15. 4 and 5 stand for now, with possible
@@ -45,6 +46,7 @@ These weren't discussed with the user. Mention them when reporting back.
 5. Checks on publishers are shown but have no weight yet. The agreed weak effect, which fades
    once the paper itself is checked, can follow when there is a first case.
 6. `finding.kind` defaults to `comparison`, so only about 12 findings need a new version.
+<!-- /field-specific -->
 
 ## Calculation
 

@@ -6,7 +6,7 @@ import { recordChecks } from './rate.ts'
 import { Footprint } from './Footprint.tsx'
 import { describe, encode, ratingGraph, rulesAgainst, type Rule } from './lens.ts'
 import { Icon, Kind } from './icons.tsx'
-import { authorsOf, checks, formOf, FORM_WORDS, isStance, isStudyForm, NOT_REPORTED, predicates, typeOf, type Author, type RecordOf } from './model.ts'
+import { authorsOf, checks, findingField, formOf, FORM_WORDS, isStance, isStudyForm, NOT_REPORTED, predicates, site, typeOf, type Author, type RecordOf } from './model.ts'
 import { PaperLinks } from './PaperLinks.tsx'
 import { QuestionDetails } from './QuestionDetails.tsx'
 import { about, accessOf, assertions, get, labelOf, ofType, paperUrl, readOf, records } from './store.ts'
@@ -94,7 +94,7 @@ export function Details({ id, select, lens, toggle, page }: Props) {
             ['Paper', link(r.paper)], ['Read from', r.readFrom], ['Kind of finding', r.kind ?? 'comparison'],
             ...(r.comparison ? [['Comparison', r.comparison] as [string, ReactNode]] : []),
             ...(r.measure ? [['Measure', r.measure] as [string, ReactNode]] : []),
-            ['Participants', r.n], ['Design', r.design], ['Exposure', r.exposure], ['Headset', r.headset], ['Task', r.task],
+            ['Participants', r.n], ['Design', r.design], ...site.findingFields.map(({ key, label }) => [label, findingField(r, key)] as [string, ReactNode]),
           ]} />
           <Evidence items={r.evidence} />
           <CheckDetails record={r} lens={lens} />

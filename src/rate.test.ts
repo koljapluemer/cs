@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { type AnyRecord, type RecordOf } from './model.ts'
+import { site, type AnyRecord, type RecordOf } from './model.ts'
 import { rateClaim, rateQuestion, recordChecks, weightOf } from './rate.ts'
 
 const base = { schema: 1 as const, by: 'agent/test', at: '2026-12-14T00:00:00Z' }
@@ -10,7 +10,7 @@ const link = (predicate: string, subject: string, object?: string, extra?: Parti
   ({ ...base, id: `assertion/${predicate}-${subject}-${object}`, type: 'assertion', predicate, subject, object, ...extra })
 const finding = (name: string, study = name, paper = study, kind?: RecordOf<'finding'>['kind']): RecordOf<'finding'> =>
   ({ ...base, id: `finding/${name}`, type: 'finding', label: name, paper: `paper/${paper}`, study, kind, n: 100,
-    readFrom: 'full text', design: 'not reported', exposure: 'not reported', headset: 'not reported', task: 'not reported', result: '', evidence: [] })
+    readFrom: 'full text', design: 'not reported', ...Object.fromEntries(site.findingFields.map(({ key }) => [key, 'not reported'])), result: '', evidence: [] })
 const evidence = (f: RecordOf<'finding'>, predicate = 'supports', target = claim) =>
   [f, link(predicate, f.id, target, { strength: 'strong' })] as const
 const graph = (records: AnyRecord[], leftOut: string[] = []) =>

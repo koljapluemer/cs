@@ -10,7 +10,7 @@ import { narrower, proposedUnder, scope, studiesUnder } from './graph.ts'
 import { Icon } from './icons.tsx'
 import { mapLayout } from './mapLayout.ts'
 import { NodeLabelToggle, type NodeLabelPreference } from './NodeLabelToggle.tsx'
-import type { RecordOf } from './model.ts'
+import { site, type RecordOf } from './model.ts'
 import { countStudies, KeyMark } from './QuestionDetails.tsx'
 import { cardOf, Sketch } from './Sketch.tsx'
 import { about, assertions, newest, ofType, records } from './store.ts'
@@ -109,7 +109,7 @@ function QuestionMap({ selected, matches, longLabels }: { selected?: string; mat
   ]
   return (
     <ReactFlow
-      aria-label="Cybersickness question map"
+      aria-label={`${site.topic} question map`}
       nodes={nodes}
       edges={edges}
       nodeTypes={nodeTypes}
@@ -176,8 +176,8 @@ export function HomePage({ url: { params, trail }, longLabels, setLongLabels }: 
   return (
     <div className={view === 'map' ? 'page' : ''}>
       <header>
-        <h1 id="page-title" tabIndex={-1}>Cybersickness evidence</h1>
-        <p className="intro">Cybersickness is the nausea, dizziness and discomfort people can get in VR. These are questions about it, from broad to specific, with what studies say.</p>
+        <h1 id="page-title" tabIndex={-1}>{site.heading}</h1>
+        <p className="intro">{site.intro}</p>
         <div className="toolbar">
           <label className="input input-sm search">
             <Search className="icon" aria-hidden />

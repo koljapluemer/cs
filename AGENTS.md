@@ -1,6 +1,8 @@
-# Cybersickness evidence graph
+# Evidence graph
 
-An interactive, growing meta-analysis of cybersickness and its prevention.
+An interactive, growing meta-analysis. What this graph is about, and the field's own
+wording, examples and conventions, are in [doc/field.md](doc/field.md). Read it too:
+the rules below apply to every field, and it says how they apply to this one.
 
 ## Setup
 
@@ -22,7 +24,7 @@ Make sure latest state is cleanly on main, with no leftover branches.
 
 ## Data model
 
-Each file in `data/` is one record. Its ID is its path, e.g. `paper/yip-2024`.
+Each file in `data/` is one record. Its ID is its path, e.g. `paper/smith-2024`.
 `src/model.ts` defines the record types. `vocabulary.json` defines the
 predicates and checks; add to it when nothing fits.
 
@@ -35,7 +37,7 @@ predicates and checks; add to it when nothing fits.
   match the git author.
 - Don't write summaries or conclusions: the graph should show them by itself. Add
   the findings, claims and links that are missing instead. The `interpretation`
-  records are from before this rule, and all retracted.
+  type is from before this rule: don't use it.
 - Write `"not reported"` when a paper doesn't say. Never guess.
 
 ### Linking questions
@@ -54,7 +56,7 @@ again. Skip pairs you can't judge, and never cite the similarity score as a reas
 - Use `narrows-claim` when a claim is a specific case whose evidence bears on the broader claim. Use `proposes` with a quote when a paper puts forward an idea. Use `pools`, `replicates`, `responds-to` and `may-share-data-with` to record relationships between papers with reasons.
 - Use `open-check` for a consequential unknown. Give it a standalone label, and say what would settle it and what would change. Give a `caveat` or `possible-explanation` a standalone label too. Use `also` on an open check or caveat if several records are involved. Add `settles` to link an answer to the open check.
 - Give a claim an `origin` with its source and wording, or mark it `worded by us`. Use `clear`, `can-lose` and `fair` to check it. A claim should specify what evidence would count against it. Supersede unclear wording that we introduced. Preserve a documented source claim and record the wording problem as a check.
-- Record searches, including ones that found nothing. Give the direction, index, exact query, repeatability, and how many results you screened. List papers added and title-relevant works you left out, with reasons. Record a search for the opposite evidence when assessing a claim.
+- Record searches, including ones that found nothing. Give the direction, index, exact query, repeatability, and how many results you screened. List papers added and title-relevant works you left out, with reasons. Record a search for the opposite evidence when assessing a claim. [doc/searches.md](doc/searches.md) says how to capture and combine search results.
 - The application calculates ratings from these judgments. Store the records behind a rating and let the graph show the rating.
 
 ### Key questions
@@ -69,9 +71,10 @@ total, and retract one before adding a sixth.
 A `card` is how a question looks on the map: a `short` name, and a `sketch` if the
 topic can be drawn. Leave the sketch out when nothing recognisable comes to mind.
 
-- The short name may rely on the map around it, so skip "cybersickness" and "VR"
-  where they're obvious. The full question still shows when it's selected.
-- Draw the topic, never the answer. No happy or sick faces, ticks or crosses: the
+- The short name may rely on the map around it, so skip the words that
+  [doc/field.md](doc/field.md) says are obvious there. The full question still shows
+  when it's selected.
+- Draw the topic, never the answer. No happy or unhappy faces, ticks or crosses: the
   sketch has no source, so it must not claim anything.
 - Make it an icon drawn by a steady hand: one idea, recognisable at a glance, as few
   lines as possible. Ten is the limit, and most topics need four to eight.
@@ -80,7 +83,8 @@ topic can be drawn. Leave the sketch out when nothing recognisable comes to mind
 - Lines only, on a 100 by 100 square: no fills, polygons or text. The site sets one
   colour and one thickness for all sketches, so leave about 8 between lines, or they
   merge when small. Don't draw over a line to make it thicker.
-- Reuse what other cards use for the same thing, such as the headset or the arrows.
+- Reuse what other cards use for the same thing, such as the arrows or the recurring
+  objects that [doc/field.md](doc/field.md) lists.
 - `alt` says what is drawn, not what it means.
 - Look at it on the map, in light and dark, before committing. It's small there.
 
@@ -96,19 +100,17 @@ Write each record for someone who sees only its text: not this site, not the
 question it hangs under, not the paper, not other records. Labels get the
 strictest test, because they are often shown alone. Only a card's `short` name is exempt.
 
-- Name the topic. "How long do habituation and transfer persist after practice
-  stops?" could be about medication or language learning. Write "How long does
-  habituation to cybersickness last after someone stops practicing in VR?"
-- Say "cybersickness", not "sickness", and say that it's about VR if the rest
-  doesn't make that obvious.
-- A finding's label says what was compared, where, and what came out. Not "No
-  effect on sickness during VR", but "A virtual nose had no significant effect
-  on cybersickness during 10 minutes in a virtual city, in 110 people".
+- Name the topic. A label that could just as well be about another field is not
+  enough. [doc/field.md](doc/field.md) has examples.
+- Use the topic's full name, not a vaguer word for it, and name the setting if the
+  rest doesn't make it obvious. [doc/field.md](doc/field.md) says which words.
+- A finding's label says what was compared, where, and what came out, including
+  how long and in how many people or units.
 - A paper's label is `Authors (year) · topic`, and the topic follows these rules too.
-- Name studies: "Yip et al. (2024)", not "the other study", "the best study here"
+- Name studies: "Smith et al. (2024)", not "the other study", "the best study here"
   or "the review".
-- Spell out abbreviations the first time in each record, and explain jargon such
-  as "vignette" or "homing" where it fits. Common ones like VR and fps are fine.
+- Spell out abbreviations the first time in each record, and explain jargon where
+  it fits. [doc/field.md](doc/field.md) lists the common ones that need no explaining.
   Labels may use a short form if another field spells it out.
 - An assertion's `reason` may rely on its own subject and object, but on nothing else.
 - Don't pay for clarity with precision: keep "can", "not significantly" and other limits.
@@ -170,7 +172,7 @@ one yourself. Without paper IDs, it imports every list that is still missing:
 
 ### Papers we can't get
 
-People can put PDFs in `inbox/`, named after the paper: `inbox/wienrich-2022.pdf`.
+People can put PDFs in `inbox/`, named after the paper: `inbox/smith-2024.pdf`.
 Everything in there is ignored by git. Keep extracted text there too.
 
 1. Check that the title and authors match the record, and which version it is.
@@ -219,9 +221,9 @@ with these differences:
 
 ### Software
 
-`software` is for tools that measure cybersickness or implement a way to reduce it. It
-has a repository `url`, `licence`, `year` of first release and `authors`, and no
-`access`, `reading` or footprint. Link a paper or finding that used it with
+`software` is for tools that measure the topic or implement an intervention, as
+[doc/field.md](doc/field.md) defines them. It has a repository `url`, `licence`, `year`
+of first release and `authors`, and no `access`, `reading` or footprint. Link a paper or finding that used it with
 `uses-software`, quoting the methods, and give the version in the reason if the paper
 does. Software claims nothing by itself; if its documentation does, record that with
 `proposes` like any other source.

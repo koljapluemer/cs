@@ -15,7 +15,7 @@ const titleKey = (title: string) => title.normalize('NFKC').toLowerCase().replac
 const doiKey = (doi?: string) => doi?.trim().toLowerCase().replace(/^https?:\/\/doi\.org\//, '')
 const json = <T>(file: string): T => JSON.parse(readFileSync(file, 'utf8'))
 
-async function capture(question: string, query: string): Promise<Run> {
+async function europePmc(question: string, query: string): Promise<Run> {
   const run: Run = { question, query, source: 'Europe PMC', date: new Date().toISOString(), total: 0, hits: [] }
   let cursor = '*'
   do {
@@ -41,6 +41,38 @@ async function capture(question: string, query: string): Promise<Run> {
   return run
 }
 
+// OpenAlex covers every field, not only the life sciences. Its full-text search is broad, so
+// narrow the query until the count is small enough to screen. Set OPENALEX_API_KEY for a
+// personal daily budget; without one, requests share a small budget per IP address.
+const OPENALEX_MAX = 2000
+async function openAlex(question: string, query: string): Promise<Run> {
+  const run: Run = { question, query, source: 'OpenAlex', date: new Date().toISOString(), total: 0, hits: [] }
+  let cursor: string | null = '*'
+  do {
+    const url = new URL('https://api.openalex.org/works')
+    url.search = new URLSearchParams({ search: query, 'per-page': '200', cursor, select: 'id,doi,display_name' }).toString()
+    if (process.env.OPENALEX_API_KEY) url.searchParams.set('api_key', process.env.OPENALEX_API_KEY)
+    const response = await fetch(url, { signal: AbortSignal.timeout(30_000) })
+    if (!response.ok) throw new Error(`OpenAlex returned HTTP ${response.status}`)
+    const { meta, results } = await response.json() as {
+      meta: { count: number; next_cursor: string | null }
+      results: { id: string; doi: string | null; display_name: string | null }[]
+    }
+    run.total = meta.count
+    if (meta.count > OPENALEX_MAX) throw new Error(`OpenAlex found ${meta.count} works, more than ${OPENALEX_MAX}. Narrow the query.`)
+    for (const { id, doi, display_name } of results) {
+      run.hits.push({ title: display_name ?? '', doi: doi?.replace(/^https:\/\/doi\.org\//, '') ?? undefined, url: id })
+    }
+    cursor = results.length ? meta.next_cursor : null
+  } while (cursor && run.hits.length < run.total)
+  if (run.hits.length !== run.total || new Set(run.hits.map((hit) => hit.url)).size !== run.total) {
+    throw new Error('OpenAlex result set changed during retrieval. Run the query again.')
+  }
+  return run
+}
+
+const SOURCES = { 'europe-pmc': europePmc, openalex: openAlex }
+
 function queue(question: string) {
   const papers = loadCurrent().filter((record) => record.type === 'paper')
   const candidates: (Hit & { key: string; runs: string[]; paperMatches: string[] })[] = []
@@ -64,9 +96,12 @@ function queue(question: string) {
   return candidates
 }
 
-const [mode, question, query] = process.argv.slice(2)
-if (!question?.startsWith('question/') || !(mode === 'queue' && !query || mode === 'capture' && query)) {
-  throw new Error('Usage: evidence-search.ts queue question/ID | capture question/ID "Europe PMC query"')
+const args = process.argv.slice(2)
+const sourceAt = args.indexOf('--source')
+const source = sourceAt === -1 ? 'europe-pmc' : args.splice(sourceAt, 2)[1]
+const [mode, question, query] = args
+if (!question?.startsWith('question/') || !(mode === 'queue' && !query || mode === 'capture' && query) || !Object.hasOwn(SOURCES, source)) {
+  throw new Error('Usage: evidence-search.ts queue question/ID | capture question/ID "query" [--source europe-pmc|openalex]')
 }
-const result = mode === 'capture' ? await capture(question, query!) : queue(question)
+const result = mode === 'capture' ? await SOURCES[source as keyof typeof SOURCES](question, query!) : queue(question)
 console.log(JSON.stringify(result, null, 2))

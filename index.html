@@ -3,20 +3,21 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Cybersickness Evidence Graph</title>
-    <meta name="description" content="Explore research on cybersickness in VR and how to prevent it. Trace evidence ratings back to the studies and checks behind each claim." />
-    <link rel="canonical" href="https://cs.koljasam.com/" />
+    <!-- The {{...}} values come from site.json, see vite.config.ts. -->
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}" />
+    <link rel="canonical" href="{{url}}" />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://cs.koljasam.com/" />
-    <meta property="og:title" content="Cybersickness Evidence Graph" />
-    <meta property="og:description" content="Explore research on cybersickness in VR and how to prevent it. Trace evidence ratings back to the studies and checks behind each claim." />
+    <meta property="og:url" content="{{url}}" />
+    <meta property="og:title" content="{{title}}" />
+    <meta property="og:description" content="{{description}}" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   </head>
   <body>
     <div id="root">
       <main>
-        <h1>Cybersickness evidence</h1>
-        <p>Explore research on cybersickness in VR and how to prevent it. Trace evidence ratings back to the studies and checks behind each claim.</p>
+        <h1>{{heading}}</h1>
+        <p>{{description}}</p>
         <noscript><p>Enable JavaScript to explore the question map and evidence.</p></noscript>
       </main>
     </div>

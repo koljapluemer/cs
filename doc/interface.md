@@ -31,8 +31,11 @@ Decided on 2026-12-15:
 - **A note about several records** stacks under the first of them, with ordinary lines to
   the others, even where those run back up the page. There are only a few.
 - **Lines meet the card, not its stack.** Each laid-out card has fixed ELK ports halfway
-  down the card itself. On the virtual nose question with every note open, this made 6 of
-  14 lines from findings to papers straight instead of 2.
+  down the card itself.
+  <!-- field-specific -->
+  On the virtual nose question with every note open, this made 6 of 14 lines from
+  findings to papers straight instead of 2.
+  <!-- /field-specific -->
 - **Fitting the view stops at a readable zoom** (`READABLE` in `src/useLayout.ts`). Once
   claims are unfolded, it fits them and their findings. Too wide starts at the left, too
   tall stays centred, so an unfolded claim stays beside the middle of its findings.

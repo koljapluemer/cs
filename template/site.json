@@ -1,0 +1,9 @@
+{
+  "title": "Evidence Graph",
+  "heading": "Evidence",
+  "topic": "Research",
+  "intro": "These are questions about this field, from broad to specific, with what studies say. Change this text in site.json.",
+  "description": "Explore research questions and trace evidence ratings back to the studies and checks behind each claim.",
+  "url": "",
+  "findingFields": []
+}
