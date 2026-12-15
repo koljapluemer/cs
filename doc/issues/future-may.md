@@ -47,6 +47,17 @@ Needs the ratings to have settled first.
   Record it after the methods, before results or abstract. To solve: what a prediction
   record holds, and how to score one made in words.
 
+## Rating rules to revisit
+
+- **Pooled results only count on claims without an individual study.** Once `pools` links
+  exist (`npm run gaps` lists the pooled findings without them), a pooled result could also
+  count for the studies it pools that aren't recorded here. This matters: since five pooled
+  findings got `kind: "pooled"` on 2026-12-15, "Narrowing the field of view during virtual
+  movement reduces cybersickness" is conflicting rather than leaning for, because Kim and
+  Rhiu's (2026) meta-analysis no longer counts.
+- **Checks on publishers have no weight.** The agreed weak effect, which fades once the paper
+  itself is checked, needs a first case: no `sound-publisher` check is recorded yet.
+
 ## Finding newer papers
 
 A script that finds new papers citing ours, as `npm run often-cited` does for what ours

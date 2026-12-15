@@ -30,9 +30,10 @@ At any point, the graph shows a rating of each node, calculated from small recor
 - No numeric effect sizes in the model: they would favour A/B tests over exploratory work.
   Numbers stay in a finding's `result` text and can inform a judgment there.
 
-## Decisions made without the user
+## Decisions made while planning
 
-Made while planning, and not discussed yet:
+The user went through these on 2026-12-15. 4 and 5 stand for now, with possible
+improvements in [issues/future-may.md](issues/future-may.md).
 These weren't discussed with the user. Mention them when reporting back.
 
 1. The 11 red flags are converted with superseding records, instead of code that reads them
